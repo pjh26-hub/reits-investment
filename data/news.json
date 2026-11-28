@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-28T23:50:19+09:00",
+  "as_of": "2026-11-29T07:45:28+09:00",
   "source": "언론사 부동산 RSS (한국경제·헤럴드경제, 제목·링크만)",
   "feeds": [
     {
@@ -21,6 +21,14 @@
   ],
   "note": "제목·언론사·시간·링크만 저장해요. 기사 본문과 의견은 각 언론사의 것이에요.",
   "items": [
+    {
+      "id": "a24621077e61",
+      "category": "residential",
+      "title": "“3억 맡기면 월 109만원” 전월세안심신탁 내달 1호 계약자 나온다 [부동산360]",
+      "link": "https://biz.heraldcorp.com/article/10952264",
+      "source": "헤럴드경제",
+      "published": "2026-11-29T07:00:00+09:00"
+    },
     {
       "id": "5dc5628492f0",
       "category": "residential",
@@ -254,12 +262,12 @@
       "published": "2026-11-27T09:14:23+09:00"
     },
     {
-      "id": "29b05ba9a864",
-      "category": "residential",
-      "title": "'디에이치 반포124' 출격…12월 전국 2.4만 가구 일반분양",
-      "link": "https://www.hankyung.com/article/2026112738156",
-      "source": "한국경제",
-      "published": "2026-11-27T08:53:24+09:00"
+      "id": "3f5ba999ab2f",
+      "category": "commercial",
+      "title": "6m 트리에 핀란드 산타까지…호텔가 크리스마스 이벤트 ‘풍성’",
+      "link": "https://biz.heraldcorp.com/article/10952633",
+      "source": "헤럴드경제",
+      "published": "2026-11-29T06:32:00+09:00"
     },
     {
       "id": "bc0731d2fc83",
