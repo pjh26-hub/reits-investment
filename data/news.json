@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-29T07:45:28+09:00",
+  "as_of": "2026-11-29T08:43:32+09:00",
   "source": "언론사 부동산 RSS (한국경제·헤럴드경제, 제목·링크만)",
   "feeds": [
     {
@@ -260,6 +260,14 @@
       "link": "https://biz.heraldcorp.com/article/10951211",
       "source": "헤럴드경제",
       "published": "2026-11-27T09:14:23+09:00"
+    },
+    {
+      "id": "b4f0b6d1708d",
+      "category": "commercial",
+      "title": "이규복 사장 “현대차그룹 글로벌 경쟁력은 물류…中 자동차 운송 1위 굳힌다” [글로비스 해운패권③]",
+      "link": "https://biz.heraldcorp.com/article/10952486",
+      "source": "헤럴드경제",
+      "published": "2026-11-29T08:30:00+09:00"
     },
     {
       "id": "3f5ba999ab2f",
