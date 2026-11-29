@@ -64,6 +64,44 @@
     .home-faq-question:hover { color: var(--color-primary); }
     .home-faq-answer { padding: 0 var(--space-4) var(--space-4); font-size: var(--fs-sm); color: var(--color-text-sub); }
 
+    
+/* 사용자 만족도 설문 카드 */
+.home-survey-card {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.home-survey-card:hover {
+  border-color: var(--color-primary);
+}
+.home-survey-kicker {
+  margin: 0 0 8px;
+  color: var(--color-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.home-survey-title {
+  margin: 0 0 10px;
+  color: var(--color-primary);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.home-survey-desc {
+  margin: 0;
+  color: var(--color-text-sub);
+  font-size: var(--fs-sm);
+  line-height: 1.7;
+}
+
   </style>
 </head>
 <body>
@@ -175,13 +213,13 @@
     <span class="sec-no">05</span> 사용자 만족도 조사
   </h2>
 
-  <a class="card"
+  <a class="home-survey-card"
      href="https://docs.google.com/forms/d/e/1FAIpQLSd8FQ3HbgbFVCwNtVfX3MbyNMqnFfCipA7SsDhGvxa6rbzSug/viewform?usp=publish-editor"
      target="_blank"
      rel="noopener noreferrer">
-    <p class="home-link-step">SURVEY</p>
-    <p class="card-title">사이트 이용 경험을 들려주세요 ↗</p>
-    <p class="card-sub">
+    <p class="home-survey-kicker">SURVEY</p>
+    <p class="home-survey-title">사이트 이용 경험을 들려주세요 ↗</p>
+    <p class="home-survey-desc">
       약 1분 동안 설문에 참여하고 사이트 개선을 위한 의견을 남겨주세요.
       카드를 클릭하면 설문조사 페이지가 열립니다.
     </p>
