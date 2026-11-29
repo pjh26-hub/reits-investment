@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-29T08:43:32+09:00",
+  "as_of": "2026-11-29T10:06:24+09:00",
   "source": "언론사 부동산 RSS (한국경제·헤럴드경제, 제목·링크만)",
   "feeds": [
     {
@@ -268,6 +268,14 @@
       "link": "https://biz.heraldcorp.com/article/10952486",
       "source": "헤럴드경제",
       "published": "2026-11-29T08:30:00+09:00"
+    },
+    {
+      "id": "71a3eacaf9e9",
+      "category": "commercial",
+      "title": "美 데이터센터는 전선을 왜 韓보다 더 많이 쓸까…'캠퍼스형'의 비밀",
+      "link": "https://www.hankyung.com/article/202611286279i",
+      "source": "한국경제",
+      "published": "2026-11-29T08:00:12+09:00"
     },
     {
       "id": "3f5ba999ab2f",
