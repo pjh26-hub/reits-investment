@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-29T14:06:42+09:00",
+  "as_of": "2026-11-29T15:00:05+09:00",
   "source": "언론사 부동산 RSS (한국경제·헤럴드경제, 제목·링크만)",
   "feeds": [
     {
@@ -21,6 +21,14 @@
   ],
   "note": "제목·언론사·시간·링크만 저장해요. 기사 본문과 의견은 각 언론사의 것이에요.",
   "items": [
+    {
+      "id": "de694b4264ae",
+      "category": "residential",
+      "title": "강남 3구에 ‘하락 심리’ 퍼졌다…‘대장주’ 아파트 시총 줄줄이 하락 [부동산360]",
+      "link": "https://biz.heraldcorp.com/article/10952878",
+      "source": "헤럴드경제",
+      "published": "2026-11-29T14:51:42+09:00"
+    },
     {
       "id": "4a778dda18b1",
       "category": "residential",
@@ -254,12 +262,20 @@
       "published": "2026-11-27T10:42:21+09:00"
     },
     {
-      "id": "1de05d29dc73",
-      "category": "residential",
-      "title": "바다 조망 품은 하이엔드 아파트 ‘일광 더 에스(THE S)’, 27일 갤러리 개관",
-      "link": "https://biz.heraldcorp.com/article/10951346",
-      "source": "헤럴드경제",
-      "published": "2026-11-27T10:01:47+09:00"
+      "id": "80955ab485c4",
+      "category": "commercial",
+      "title": "K팝 무료 공연까지 즐긴다…영종도 호텔에 무슨 일이 [권용훈의 트렌드워치]",
+      "link": "https://www.hankyung.com/article/202611296962i",
+      "source": "한국경제",
+      "published": "2026-11-29T14:13:04+09:00"
+    },
+    {
+      "id": "a68a7529bdf2",
+      "category": "commercial",
+      "title": "“개인톡 금지”…AI 탓에 입 닫은 직장인들 [한명현의 오피스로그]",
+      "link": "https://www.hankyung.com/article/202611247406i",
+      "source": "한국경제",
+      "published": "2026-11-29T14:00:03+09:00"
     },
     {
       "id": "b5f0380b5323",
