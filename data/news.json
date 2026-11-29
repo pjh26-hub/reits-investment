@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-29T17:53:21+09:00",
+  "as_of": "2026-11-29T18:54:40+09:00",
   "source": "언론사 부동산 RSS (한국경제·헤럴드경제, 제목·링크만)",
   "feeds": [
     {
@@ -21,6 +21,22 @@
   ],
   "note": "제목·언론사·시간·링크만 저장해요. 기사 본문과 의견은 각 언론사의 것이에요.",
   "items": [
+    {
+      "id": "9d313b29267a",
+      "category": "residential",
+      "title": "군포·용인 기흥…경기 남부 아파트값 강세 지속",
+      "link": "https://www.hankyung.com/article/2026112973071",
+      "source": "한국경제",
+      "published": "2026-11-29T18:09:06+09:00"
+    },
+    {
+      "id": "7014df6cda5e",
+      "category": "residential",
+      "title": "같은 층인데 호가 10억 벌어져…재건축 덮친 '이중가격'",
+      "link": "https://www.hankyung.com/article/2026112971811",
+      "source": "한국경제",
+      "published": "2026-11-29T17:29:05+09:00"
+    },
     {
       "id": "7be5d3455708",
       "category": "residential",
@@ -244,22 +260,6 @@
       "link": "https://www.hankyung.com/article/202611274667i",
       "source": "한국경제",
       "published": "2026-11-27T13:52:42+09:00"
-    },
-    {
-      "id": "7e84e271ac43",
-      "category": "residential",
-      "title": "LH, 영주귀국 사할린 동포 140가구에 임대주택 공급",
-      "link": "https://www.hankyung.com/article/202611274654i",
-      "source": "한국경제",
-      "published": "2026-11-27T13:49:57+09:00"
-    },
-    {
-      "id": "371a1d57245e",
-      "category": "residential",
-      "title": "구로 고척동 모아주택 3곳 함께 재개발…627가구 아파트 단지로",
-      "link": "https://www.hankyung.com/article/202611274213i",
-      "source": "한국경제",
-      "published": "2026-11-27T13:39:48+09:00"
     },
     {
       "id": "00e458219fa3",
