@@ -52,6 +52,18 @@
     .home-fav-price { display: block; margin-top: var(--dim-2); font-size: var(--fs-sm); color: var(--color-text-sub); }
     .home-fav-row .fav-btn { margin-left: 0; }
     .home-info-note { grid-column: 1 / -1; font-size: var(--fs-xxs); color: var(--color-text-sub); text-align: center; }
+    
+    /* 자주 묻는 질문: 클릭하면 답변이 펼쳐지는 영역 */
+    .home-faq-list { display: grid; gap: var(--space-2); }
+    .home-faq-item { min-width: 0; border: var(--dim-1) solid var(--color-line); border-radius: var(--radius-sm); background: var(--color-surface); overflow: hidden; }
+    .home-faq-item[open] { border-color: var(--color-primary); background: var(--color-surface-2); }
+    .home-faq-question { display: flex; align-items: center; gap: var(--space-3); min-height: var(--dim-56); padding: var(--space-3) var(--space-4); font-size: var(--fs-md); font-weight: 700; cursor: pointer; list-style: none; }
+    .home-faq-question::-webkit-details-marker { display: none; }
+    .home-faq-question::after { content: "+"; margin-left: auto; color: var(--color-primary); font-size: var(--fs-lg); font-weight: 700; }
+    .home-faq-item[open] .home-faq-question::after { content: "−"; }
+    .home-faq-question:hover { color: var(--color-primary); }
+    .home-faq-answer { padding: 0 var(--space-4) var(--space-4); font-size: var(--fs-sm); color: var(--color-text-sub); }
+
   </style>
 </head>
 <body>
@@ -123,6 +135,38 @@
           <p class="card-sub">타깃에 맞는 문구로 인스타 카드를 만들어요. 쓰면 안 되는 표현은 자동으로 걸러요.</p>
         </a>
       </div>
+    </section>
+
+    <!-- 자주 묻는 질문 -->
+    <section class="stack home-faq" aria-label="자주 묻는 질문" id="home-faq">
+      <h2 class="sec-title"><span class="sec-no">04</span> 자주 묻는 질문</h2>
+      <div class="home-faq-list">
+        <details class="home-faq-item">
+          <summary class="home-faq-question">리츠(REITs)가 뭔가요?</summary>
+          <div class="home-faq-answer"><p>여러 투자자의 자금을 모아 부동산과 부동산 관련 자산에 투자하는 회사예요. 상장 리츠는 주식처럼 거래할 수 있지만, 가격이 변하고 원금 손실이 발생할 수 있어요.</p></div>
+        </details>
+
+        <details class="home-faq-item">
+          <summary class="home-faq-question">리츠와 은행 적금은 무엇이 다른가요?</summary>
+          <div class="home-faq-answer"><p>은행 적금은 약정한 금리와 예금자보호 제도가 적용되지만, 상장 리츠의 주가와 배당금은 달라질 수 있어요. 리츠에는 원금 손실 위험이 있으므로 두 상품을 같은 것으로 보면 안 돼요.</p></div>
+        </details>
+
+        <details class="home-faq-item">
+          <summary class="home-faq-question">리츠는 매달 배당금을 주나요?</summary>
+          <div class="home-faq-answer"><p>아니에요. 배당 시기와 횟수는 리츠마다 달라요. 배당금도 상황에 따라 바뀌거나 지급되지 않을 수 있으니, 각 리츠의 실제 배당 기록과 공시를 확인해 주세요.</p></div>
+        </details>
+
+        <details class="home-faq-item">
+          <summary class="home-faq-question">지도에 안 나오는 리츠는 건물이 없는 건가요?</summary>
+          <div class="home-faq-answer"><p>꼭 그렇지는 않아요. 자회사 등을 통해 부동산을 보유하거나 건물 위치 데이터가 제공되지 않으면 지도에 표시되지 않을 수 있어요.</p></div>
+        </details>
+
+        <details class="home-faq-item">
+          <summary class="home-faq-question">사이트의 리츠 가격은 실시간인가요?</summary>
+          <div class="home-faq-answer"><p>아니에요. 국내 리츠와 리츠 ETF는 최근 거래일의 종가를 보여줘요. 휴장일이나 거래가 없는 종목은 이전 거래일 가격일 수 있으니, 상품에 표시된 기준일을 함께 확인해 주세요.</p></div>
+        </details>
+      </div>
+      <p class="source-note">이 설명은 리츠 이해를 돕기 위한 일반 정보예요. 실제 투자 판단 전에는 각 상품의 공시와 위험을 확인해 주세요.</p>
     </section>
 
     <!-- ============================================================
