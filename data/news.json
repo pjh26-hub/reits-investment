@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-29T11:14:57+09:00",
+  "as_of": "2026-11-29T12:58:06+09:00",
   "source": "언론사 부동산 RSS (한국경제·헤럴드경제, 제목·링크만)",
   "feeds": [
     {
@@ -21,6 +21,14 @@
   ],
   "note": "제목·언론사·시간·링크만 저장해요. 기사 본문과 의견은 각 언론사의 것이에요.",
   "items": [
+    {
+      "id": "dd8022b082d8",
+      "category": "residential",
+      "title": "'여기서 왜 멧돼지가…' 강동 '숲세권' 아파트서 벌어진 일 [이송렬의 부동산한입]",
+      "link": "https://www.hankyung.com/article/2026112738596",
+      "source": "한국경제",
+      "published": "2026-11-29T12:00:05+09:00"
+    },
     {
       "id": "dc17e1ca8981",
       "category": "residential",
@@ -254,12 +262,12 @@
       "published": "2026-11-27T09:39:12+09:00"
     },
     {
-      "id": "caece4244054",
-      "category": "residential",
-      "title": "분양 상담 넘어 미래 주거생활 체험까지…GS건설, 견본주택의 진화",
-      "link": "https://www.hankyung.com/article/202611274001i",
-      "source": "한국경제",
-      "published": "2026-11-27T09:29:10+09:00"
+      "id": "b5f0380b5323",
+      "category": "commercial",
+      "title": "CJ대한통운, 국내 최초 해상 기반 전자상거래 복합물류센터 오픈…亞 물류 허브 도약 가속",
+      "link": "https://biz.heraldcorp.com/article/10952803",
+      "source": "헤럴드경제",
+      "published": "2026-11-29T12:01:40+09:00"
     },
     {
       "id": "b4f0b6d1708d",
