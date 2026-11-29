@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-29T16:10:17+09:00",
+  "as_of": "2026-11-29T17:53:21+09:00",
   "source": "언론사 부동산 RSS (한국경제·헤럴드경제, 제목·링크만)",
   "feeds": [
     {
@@ -21,6 +21,118 @@
   ],
   "note": "제목·언론사·시간·링크만 저장해요. 기사 본문과 의견은 각 언론사의 것이에요.",
   "items": [
+    {
+      "id": "7be5d3455708",
+      "category": "residential",
+      "title": "광주 도심의 역사 담아낸 '주거 명작'…4300가구 미니신도시",
+      "link": "https://www.hankyung.com/article/2026112968531",
+      "source": "한국경제",
+      "published": "2026-11-29T16:42:08+09:00"
+    },
+    {
+      "id": "febe659b68f8",
+      "category": "residential",
+      "title": "더샵의 설계 역량 총동원…공원을 주거 공간에 연결",
+      "link": "https://www.hankyung.com/article/2026112968561",
+      "source": "한국경제",
+      "published": "2026-11-29T16:38:55+09:00"
+    },
+    {
+      "id": "4b6055eeb09d",
+      "category": "residential",
+      "title": "힐스테이트 주거 철학 집약…쾌적한 환경과 편리함 조화",
+      "link": "https://www.hankyung.com/article/2026112968611",
+      "source": "한국경제",
+      "published": "2026-11-29T16:31:47+09:00"
+    },
+    {
+      "id": "90351dea8944",
+      "category": "residential",
+      "title": "현대건설은 79년 전통의 글로벌 건설 명가…압구정3구역 재건축 수주",
+      "link": "https://www.hankyung.com/article/2026112968601",
+      "source": "한국경제",
+      "published": "2026-11-29T16:31:29+09:00"
+    },
+    {
+      "id": "de0dccd0f786",
+      "category": "residential",
+      "title": "GS건설은 AI 홈·기후 변화에 맞춘 주거 비전 '비욘드 리빙' 공개",
+      "link": "https://www.hankyung.com/article/2026112968681",
+      "source": "한국경제",
+      "published": "2026-11-29T16:28:25+09:00"
+    },
+    {
+      "id": "92c77df1e366",
+      "category": "residential",
+      "title": "DL이앤씨는 'e편한세상' 이어 고급 주거 브랜드 '아크로' 주력",
+      "link": "https://www.hankyung.com/article/2026112968671",
+      "source": "한국경제",
+      "published": "2026-11-29T16:28:16+09:00"
+    },
+    {
+      "id": "de143194b7d1",
+      "category": "residential",
+      "title": "두산건설은 '위브' 핵심가치와 독창적 아이콘으로 주거상품 공급",
+      "link": "https://www.hankyung.com/article/2026112968751",
+      "source": "한국경제",
+      "published": "2026-11-29T16:26:24+09:00"
+    },
+    {
+      "id": "ed87d18364fc",
+      "category": "residential",
+      "title": "황세훈 지엘산업개발 회장 \"풍부한 주거 경험으로 돈의문 재개발 완성\"",
+      "link": "https://www.hankyung.com/article/2026112968791",
+      "source": "한국경제",
+      "published": "2026-11-29T16:24:53+09:00"
+    },
+    {
+      "id": "54c68e7e8607",
+      "category": "residential",
+      "title": "금호건설은 59년간 쌓은 건축 기술로 고급 주거 브랜드 구현",
+      "link": "https://www.hankyung.com/article/2026112968901",
+      "source": "한국경제",
+      "published": "2026-11-29T16:22:54+09:00"
+    },
+    {
+      "id": "c29831fd22a0",
+      "category": "residential",
+      "title": "제일건설은 국내 1위 조경 시공능력 살려 신도시 분양 확대",
+      "link": "https://www.hankyung.com/article/2026112968891",
+      "source": "한국경제",
+      "published": "2026-11-29T16:22:28+09:00"
+    },
+    {
+      "id": "8778e87dedab",
+      "category": "residential",
+      "title": "자율주행·로봇 서비스 누릴 '세종 미래형 아파트'",
+      "link": "https://www.hankyung.com/article/2026112968931",
+      "source": "한국경제",
+      "published": "2026-11-29T16:21:41+09:00"
+    },
+    {
+      "id": "4354c6745831",
+      "category": "residential",
+      "title": "강민석 IPARK현대산업개발 대표 \"깊이 있는 기획이 만든, 작지만 완전한 아파트\"",
+      "link": "https://www.hankyung.com/article/2026112968911",
+      "source": "한국경제",
+      "published": "2026-11-29T16:21:11+09:00"
+    },
+    {
+      "id": "7203d3e13051",
+      "category": "residential",
+      "title": "동문건설은 6년 연속 수상…주거의 가치 높이는 '디 이스트'의 힘",
+      "link": "https://www.hankyung.com/article/2026112969021",
+      "source": "한국경제",
+      "published": "2026-11-29T16:17:33+09:00"
+    },
+    {
+      "id": "5829aaca30fb",
+      "category": "residential",
+      "title": "국내 첫 목조아파트…조합·시공사 간 협업 조율",
+      "link": "https://www.hankyung.com/article/2026112969051",
+      "source": "한국경제",
+      "published": "2026-11-29T16:16:16+09:00"
+    },
     {
       "id": "1213dd7b4420",
       "category": "residential",
@@ -150,116 +262,44 @@
       "published": "2026-11-27T13:39:48+09:00"
     },
     {
-      "id": "9ab36c230403",
-      "category": "residential",
-      "title": "세종 국가시범도시 첫 대단지 견본주택…'엘 수자인' 2191가구",
-      "link": "https://www.hankyung.com/article/202611274321i",
+      "id": "00e458219fa3",
+      "category": "commercial",
+      "title": "신도시는 주거와 공원·상가 연결…구도심은 역사성 살린 품격 돋보여",
+      "link": "https://www.hankyung.com/article/2026112968491",
       "source": "한국경제",
-      "published": "2026-11-27T13:38:22+09:00"
+      "published": "2026-11-29T16:42:44+09:00"
     },
     {
-      "id": "ef304b3a4acf",
-      "category": "residential",
-      "title": "집 안 사고 버텼는데 어쩌나…전세족 '뜻밖의 복병' [분석+]",
-      "link": "https://www.hankyung.com/article/2026112620816",
+      "id": "98ed310dc0d5",
+      "category": "commercial",
+      "title": "동간 거리 넓혀 개방감 확보…단지 안에 현대백화점 유치",
+      "link": "https://www.hankyung.com/article/2026112968521",
       "source": "한국경제",
-      "published": "2026-11-27T13:30:01+09:00"
+      "published": "2026-11-29T16:41:09+09:00"
     },
     {
-      "id": "edf8407363de",
-      "category": "residential",
-      "title": "집값 ‘천정부지’ 전세도 없어…내집 찾아 脫서울 4.3만명",
-      "link": "https://biz.heraldcorp.com/article/10951700",
-      "source": "헤럴드경제",
-      "published": "2026-11-27T11:41:36+09:00"
+      "id": "a7b69bfac0c7",
+      "category": "commercial",
+      "title": "포스코이앤씨는 제철소 건설 경험 바탕 신도시·초고층 빌딩 시공…고객 신뢰 탄탄",
+      "link": "https://www.hankyung.com/article/2026112968551",
+      "source": "한국경제",
+      "published": "2026-11-29T16:38:36+09:00"
     },
     {
-      "id": "57791e1f1d64",
-      "category": "residential",
-      "title": "무주택자 ‘생존매수’ 행렬…100명 중 29명 ‘내 집 소유’ 역대 최고",
-      "link": "https://biz.heraldcorp.com/article/10951699",
+      "id": "5e82af584e02",
+      "category": "commercial",
+      "title": "제니가 깨운 백화점 모델 시장…롯데의 승부수 적중할까",
+      "link": "https://biz.heraldcorp.com/article/10952741",
       "source": "헤럴드경제",
-      "published": "2026-11-27T11:40:48+09:00"
+      "published": "2026-11-29T16:30:00+09:00"
     },
     {
-      "id": "f4112a8bf761",
-      "category": "residential",
-      "title": "종부세 덮친 한강벨트…월세인상 부메랑 되나 [이슈&뷰]",
-      "link": "https://biz.heraldcorp.com/article/10951685",
-      "source": "헤럴드경제",
-      "published": "2026-11-27T11:36:17+09:00"
-    },
-    {
-      "id": "a4307768bf33",
-      "category": "residential",
-      "title": "“소비자물가론 못맞춰” 정비사업 공사비 조정기준 필요",
-      "link": "https://biz.heraldcorp.com/article/10951679",
-      "source": "헤럴드경제",
-      "published": "2026-11-27T11:34:01+09:00"
-    },
-    {
-      "id": "02c8fd6a911e",
-      "category": "residential",
-      "title": "포스코이앤씨 ‘더샵 퍼스트월드’ 분양",
-      "link": "https://biz.heraldcorp.com/article/10951677",
-      "source": "헤럴드경제",
-      "published": "2026-11-27T11:33:46+09:00"
-    },
-    {
-      "id": "d0284d06b10d",
-      "category": "residential",
-      "title": "“금리 올라도 10억이하 아파트 더 오를 수도”",
-      "link": "https://biz.heraldcorp.com/article/10951676",
-      "source": "헤럴드경제",
-      "published": "2026-11-27T11:33:36+09:00"
-    },
-    {
-      "id": "8f6909dbf643",
-      "category": "residential",
-      "title": "구로구 고척동 모아주택 3곳, 한 단지처럼…최고 25층·627가구 조성 [부동산360]",
-      "link": "https://biz.heraldcorp.com/article/10951094",
-      "source": "헤럴드경제",
-      "published": "2026-11-27T11:15:00+09:00"
-    },
-    {
-      "id": "632d0a95a772",
-      "category": "residential",
-      "title": "HUG, 제11회 국제주택도시금융포럼 개최…주택도시금융 혁신 방안 논의",
-      "link": "https://biz.heraldcorp.com/article/10951531",
-      "source": "헤럴드경제",
-      "published": "2026-11-27T11:11:11+09:00"
-    },
-    {
-      "id": "d5e2254f70bd",
-      "category": "residential",
-      "title": "LH, 영주귀국 사할린 동포에 임대주택 지원한다",
-      "link": "https://biz.heraldcorp.com/article/10951522",
-      "source": "헤럴드경제",
-      "published": "2026-11-27T11:09:35+09:00"
-    },
-    {
-      "id": "c31ac6bd7e6e",
-      "category": "residential",
-      "title": "국가시범도시 선도지구 첫 분양…‘세종스마트시티 엘 수자인’ 27일 견본주택 개관",
-      "link": "https://biz.heraldcorp.com/article/10951479",
-      "source": "헤럴드경제",
-      "published": "2026-11-27T10:54:49+09:00"
-    },
-    {
-      "id": "618787462b5a",
-      "category": "residential",
-      "title": "금리오르면 집값 하락? 10억 이하엔 ‘전세 대신 매수’ 몰릴 수 [부동산360]",
-      "link": "https://biz.heraldcorp.com/article/10951465",
-      "source": "헤럴드경제",
-      "published": "2026-11-27T10:50:25+09:00"
-    },
-    {
-      "id": "168a65156c64",
-      "category": "residential",
-      "title": "세종 스마트시티 첫 분양…‘세종스마트시티 엘 수자인’ 견본주택 개관",
-      "link": "https://biz.heraldcorp.com/article/10951452",
-      "source": "헤럴드경제",
-      "published": "2026-11-27T10:46:00+09:00"
+      "id": "37a78e36f32d",
+      "category": "commercial",
+      "title": "지엘산업개발은 종로·용산·중구…서울 주요 도심 오피스·주택 개발",
+      "link": "https://www.hankyung.com/article/2026112968841",
+      "source": "한국경제",
+      "published": "2026-11-29T16:24:24+09:00"
     },
     {
       "id": "80955ab485c4",
