@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-29T15:00:05+09:00",
+  "as_of": "2026-11-29T16:10:17+09:00",
   "source": "언론사 부동산 RSS (한국경제·헤럴드경제, 제목·링크만)",
   "feeds": [
     {
@@ -22,12 +22,28 @@
   "note": "제목·언론사·시간·링크만 저장해요. 기사 본문과 의견은 각 언론사의 것이에요.",
   "items": [
     {
+      "id": "1213dd7b4420",
+      "category": "residential",
+      "title": "'역주행' 아이콘, 현금 55억 매입…한강변 아파트 어디길래 [집코노미-핫!부동산]",
+      "link": "https://www.hankyung.com/article/2026112970117",
+      "source": "한국경제",
+      "published": "2026-11-29T15:14:11+09:00"
+    },
+    {
       "id": "de694b4264ae",
       "category": "residential",
       "title": "강남 3구에 ‘하락 심리’ 퍼졌다…‘대장주’ 아파트 시총 줄줄이 하락 [부동산360]",
       "link": "https://biz.heraldcorp.com/article/10952878",
       "source": "헤럴드경제",
       "published": "2026-11-29T14:51:42+09:00"
+    },
+    {
+      "id": "59a31c52c253",
+      "category": "residential",
+      "title": "'똘똘한 한 채'도 커진 종부세 부담…1주택자 세액 비중, 27.5%",
+      "link": "https://www.hankyung.com/article/2026112969867",
+      "source": "한국경제",
+      "published": "2026-11-29T14:38:54+09:00"
     },
     {
       "id": "4a778dda18b1",
@@ -244,22 +260,6 @@
       "link": "https://biz.heraldcorp.com/article/10951452",
       "source": "헤럴드경제",
       "published": "2026-11-27T10:46:00+09:00"
-    },
-    {
-      "id": "e17c302f1a17",
-      "category": "residential",
-      "title": "서울 종부세 1년 새 2배…세입자 ‘월세 폭탄’으로 돌아오나 [부동산360]",
-      "link": "https://biz.heraldcorp.com/article/10951448",
-      "source": "헤럴드경제",
-      "published": "2026-11-27T10:44:22+09:00"
-    },
-    {
-      "id": "e76e62aaa846",
-      "category": "residential",
-      "title": "“집 파는 곳에서 경험하는 곳으로”…GS건설 ‘자이’ 견본주택의 변신",
-      "link": "https://biz.heraldcorp.com/article/10951441",
-      "source": "헤럴드경제",
-      "published": "2026-11-27T10:42:21+09:00"
     },
     {
       "id": "80955ab485c4",
