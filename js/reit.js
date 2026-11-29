@@ -33,7 +33,7 @@
   var PIE_COLORS = ["--chart-1", "--chart-2", "--chart-3", "--chart-4", "--chart-5", "--chart-6"];
   var PIE_OTHER = "--chart-other";
 
-  var state = { product: null, profile: null, assets: [], global: null, mixKind: null, map: null, dividend: null, dividendSource: null };
+  var state = { product: null, profile: null, assets: [], global: null, mixKind: null, map: null, dividend: null, dividendSource: null, dividendAsOf: null };
 
   function $(id) { return document.getElementById(id); }
   function esc(value) { return Common.escapeHtml(value); }
@@ -69,6 +69,10 @@
       $("reit-status").innerHTML = "주의: " + esc(note.text) +
         (note.source ? ' <span class="reit-sources">(' + esc(note.source) + (note.date ? " " + esc(Common.formatDate(note.date)) : "") + ")</span>" : "") +
         (/^https:\/\//.test(note.source_url || "") ? ' <a href="' + esc(note.source_url) + '" target="_blank" rel="noopener noreferrer">기사 보기</a>' : "");
+      $("reit-status").classList.remove("is-hidden");
+    }
+    if (Common.tradingHalt(p)) {
+      $("reit-status").innerHTML += ($("reit-status").innerHTML ? "<br>" : "") + esc(Common.haltText(p));
       $("reit-status").classList.remove("is-hidden");
     }
 
@@ -215,11 +219,19 @@
     return state.product.type === "etf" ? "분배금" : "배당";
   }
 
+  /** 배당락일 기록의 출처와 받은 날짜. DART 자동 갱신 뒤에는 종목마다 따로 적혀 있다 (periods_source·periods_as_of) */
+  function dividendOrigin() {
+    var d = state.dividend || {};
+    return { source: d.periods_source || state.dividendSource || Common.NA, asOf: d.periods_as_of || state.dividendAsOf || null };
+  }
+
   function renderDividends() {
     var p = state.product;
     var word = dividendWord();
     var all = dividendPeriods();
+    var origin = dividendOrigin();
     var end = p.priceDate || isoDay(new Date());
+    if (origin.asOf && origin.asOf < end) { end = origin.asOf; }      // 기록을 받은 날 뒤는 배당이 있었는지 모르므로 빼고 말한다
     var start = monthsBefore(end, 12);
     var recent = all.filter(function (d) { return d.period_end > start && d.period_end <= end; });
     var byMonth = {};
@@ -260,7 +272,8 @@
     $("reit-div-note").textContent = all.length
       ? "날짜는 " + (basis || "배당락일 기준") + "이에요. 이 날짜 전까지 주식을 가지고 있어야 " + word + "을 받고, 돈이 실제로 들어오는 날(지급일)은 이보다 늦어요. " +
         "지난 기록이라 앞으로도 같은 달·같은 금액이 나온다는 뜻은 아니에요. 금액은 세금 떼기 전이에요." +
-        (p.type === "global" ? " 해외 리츠는 달러 금액이에요." : "") + " 출처: " + ((state.dividendSource) || Common.NA) + "."
+        (p.type === "global" ? " 해외 리츠는 달러 금액이에요." : "") + " 출처: " + origin.source +
+        (origin.asOf ? ", " + Common.formatDate(origin.asOf) + "까지 받은 기록" : "") + "."
       : "";
     $("reit-div-sec").classList.remove("is-hidden");
   }
@@ -317,11 +330,13 @@
         if (share && share.share > SPECIAL_SHARE) { special = true; }
       }
     });
+    var asOf = dividendOrigin().asOf;
     var lastPrice = list[list.length - 1][1];
     var stockValue = shares * lastPrice;
     var total = stockValue + cash + dividends;
     return { amount: amount, months: buys.length, from: buys[0][0], to: end, invested: invested, shares: shares, cash: cash,
       lastPrice: lastPrice, stockValue: stockValue, dividends: dividends, divCount: divCount, total: total, special: special,
+      hasDividendData: dividendPeriods().length > 0, dividendsUntil: asOf && asOf < end ? asOf : null,
       pct: invested > 0 ? (total - invested) / invested * 100 : null };
   }
 
@@ -330,6 +345,11 @@
     var box = $("reit-sim");
     if (p.type === "global") {
       box.innerHTML = '<p class="notice">해외 리츠는 지난 1년 환율 기록이 없어서 원화로 모은 기록을 계산하지 않았어요.</p>';
+      $("reit-sim-sec").classList.remove("is-hidden");
+      return;
+    }
+    if (Common.tradingHalt(p)) {
+      box.innerHTML = '<p class="notice">거래가 멈춘 것으로 보여서 "매달 모았다면"을 계산하지 않았어요. 멈춘 가격으로는 살 수 없었을 수 있어서예요.</p>';
       $("reit-sim-sec").classList.remove("is-hidden");
       return;
     }
@@ -359,10 +379,12 @@
       '<dl class="reit-kv reit-sim-kv">' +
         "<dt>모은 주식</dt><dd>" + esc(Common.formatNumber(r.shares)) + "주 × 지금 가격 " + esc(Common.formatWon(r.lastPrice)) + " = " + esc(Common.formatWon(r.stockValue)) + "</dd>" +
         "<dt>못 쓰고 남은 돈</dt><dd>" + esc(Common.formatWon(r.cash)) + "</dd>" +
-        "<dt>받은 " + esc(dividendWord()) + "</dt><dd>" + esc(Common.formatWon(r.dividends)) + (r.divCount ? " (" + r.divCount + "번, 세전)" : "") + "</dd>" +
+        "<dt>받은 " + esc(dividendWord()) + "</dt><dd>" + (r.hasDividendData ? esc(Common.formatWon(r.dividends)) + (r.divCount ? " (" + r.divCount + "번, 세전)" : "")
+          : '<span class="na">' + Common.NA + "</span> (계산에서 빠졌어요)") + "</dd>" +
       "</dl>" +
       (r.special ? '<p class="caution-note">이 기간에 평소와 다른 큰 특별 분배가 있어서, 결과가 주가 흐름과 크게 달라요. 위 배당 달력을 함께 봐 주세요.</p>' : "");
     $("reit-sim-note").textContent = "지난 1년 실제 종가로 계산한 기록이에요. 매달 처음 기록된 날 종가에 1주 단위로 샀다고 보고, 1주 값이 안 되는 남은 돈은 다음 달로 넘겼어요. " +
+      (r.dividendsUntil ? dividendWord() + "은 " + Common.formatDate(r.dividendsUntil) + "까지 받은 기록만 더했어요. " : "") +
       "수수료·세금은 빼지 않았어요. 지난 기록일 뿐 앞으로도 같다는 뜻이 아니고, 원금 손실이 날 수 있어요.";
     $("reit-sim-sec").classList.remove("is-hidden");
   }
@@ -619,6 +641,9 @@
     } else if (p.type === "reit") {
       notes.push("가진 건물 목록: " + Common.NA + ". 아래 '공시' 링크의 투자보고서에서 확인할 수 있어요.");
     }
+    (prof.sold_assets || []).forEach(function (s) {
+      notes.push(s.name + ": " + Common.formatDate(s.date) + "에 팔았다는 보도(" + s.source + ")가 있어서 목록과 지도에서 뺐어요.");
+    });
     if (prof.holdings_count_note) { notes.push(prof.holdings_count_note + "."); }
     if (prof.holdings_note) { notes.push(prof.holdings_note); }
     $("reit-assets-note").textContent = notes.join(" ");
@@ -741,7 +766,9 @@
       lines.push({ title: "건물 값에 비해 (" + Common.termHtml("pnav", "P/NAV") + ")", line: Common.translatePNav(p.pNav) });
       lines.push({ title: "세입자 계약 (" + Common.termHtml("wale", "WALE") + ")", line: Common.translateWale(p.waleYears) });
     }
-    $("reit-numbers").innerHTML = lines.map(function (item) {
+    var haltHtml = Common.tradingHalt(p)
+      ? '<p class="notice">거래가 멈춘 것으로 보여서 배당수익률·P/NAV·WALE은 보여주지 않아요. 지금 상황과 다를 수 있어서예요.</p>' : "";
+    $("reit-numbers").innerHTML = haltHtml + lines.map(function (item) {
       var l = item.line;
       return '<article class="card"><p class="card-sub">' + item.title + "</p>" +
         '<p class="translated' + (l.text === Common.NA ? " na" : "") + '">' + esc(l.text) + "</p>" +
@@ -820,10 +847,11 @@
       if (!product) { showMissing("이 종목(" + id + ")의 정보를 찾지 못했어요."); return; }
       state.product = product;
       state.profile = Common.findById((data.reit_profiles && data.reit_profiles.items) || [], product.id);
-      state.assets = ((data.assets && data.assets.items) || []).filter(function (a) { return a.reit_id === product.id; });
+      state.assets = Common.ownedAssets(data.assets, data.reit_profiles).filter(function (a) { return a.reit_id === product.id; });
       state.global = Common.findById((data.global_properties && data.global_properties.items) || [], product.id);
       state.dividend = Common.findById((data.dividends && data.dividends.items) || [], product.id);
       state.dividendSource = data.dividends && data.dividends.source;
+      state.dividendAsOf = data.dividends && data.dividends.as_of;
       renderHead();
       renderFav();
       renderDividends();

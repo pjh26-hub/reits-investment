@@ -72,7 +72,7 @@
   function start() {
     Common.initPage({ active: "learn", sources: ["metrics", "prices", "dividends"] });
 
-    Common.loadAll(["glossary", "reits", "metrics", "prices", "dividends"]).then(function (data) {
+    Common.loadAll(["glossary", "reits", "metrics", "prices", "dividends", "history"]).then(function (data) {
       if (!data.glossary || !data.glossary.items) {
         document.getElementById("learn-list").innerHTML = '<p class="notice">용어 파일(data/glossary.json)을 불러오지 못했어요.</p>';
         return;

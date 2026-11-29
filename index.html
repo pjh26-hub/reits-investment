@@ -72,8 +72,8 @@
   width: 100%;
   min-width: 0;
   padding: var(--space-4);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-md);
+  border: var(--dim-1) solid var(--color-line);
+  border-radius: var(--radius);
   background: var(--color-surface);
   color: inherit;
   text-decoration: none;
@@ -83,15 +83,15 @@
   border-color: var(--color-primary);
 }
 .home-survey-kicker {
-  margin: 0 0 8px;
+  margin: 0 0 var(--space-2);
   color: var(--color-primary);
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
 }
 .home-survey-title {
-  margin: 0 0 10px;
+  margin: 0 0 var(--dim-10);
   color: var(--color-primary);
-  font-size: 1.15rem;
+  font-size: var(--fs-lg);
   font-weight: 700;
   text-decoration: none;
 }
@@ -201,7 +201,7 @@
 
         <details class="home-faq-item">
           <summary class="home-faq-question">사이트의 리츠 가격은 실시간인가요?</summary>
-          <div class="home-faq-answer"><p>아니에요. 국내 리츠와 리츠 ETF는 최근 거래일의 종가를 보여줘요. 휴장일이나 거래가 없는 종목은 이전 거래일 가격일 수 있으니, 상품에 표시된 기준일을 함께 확인해 주세요.</p></div>
+          <div class="home-faq-answer"><p>아니에요. 국내 리츠와 리츠 ETF는 공공데이터의 전 영업일 종가를 평일 오후에 받아 보여줘요. 해외 리츠는 저장해 둔 종가를 원으로 바꾼 값이에요. 휴장일이나 거래가 멈춘 종목은 더 오래된 가격일 수 있으니, 상품에 표시된 기준일을 함께 확인해 주세요.</p></div>
         </details>
       </div>
       <p class="source-note">이 설명은 리츠 이해를 돕기 위한 일반 정보예요. 실제 투자 판단 전에는 각 상품의 공시와 위험을 확인해 주세요.</p>
@@ -214,19 +214,19 @@
   </h2>
 
   <a class="home-survey-card"
-     href="https://docs.google.com/forms/d/e/1FAIpQLSd8FQ3HbgbFVCwNtVfX3MbyNMqnFfCipA7SsDhGvxa6rbzSug/viewform?usp=publish-editor"
+     href="https://docs.google.com/forms/d/e/1FAIpQLSd8FQ3HbgbFVCwNtVfX3MbyNMqnFfCipA7SsDhGvxa6rbzSug/viewform"
      target="_blank"
      rel="noopener noreferrer">
     <p class="home-survey-kicker">SURVEY</p>
     <p class="home-survey-title">사이트 이용 경험을 들려주세요 ↗</p>
     <p class="home-survey-desc">
       약 1분 동안 설문에 참여하고 사이트 개선을 위한 의견을 남겨주세요.
-      카드를 클릭하면 설문조사 페이지가 열립니다.
+      카드를 누르면 설문조사 페이지가 열려요.
     </p>
   </a>
 
   <p class="source-note">
-    이메일 주소는 수집하지 않으며, 응답은 수업 발표 및 사이트 개선에 활용됩니다.
+    이메일 주소는 받지 않아요. 응답은 수업 발표와 사이트 개선에 써요.
   </p>
 </section>
 
@@ -260,7 +260,7 @@
   <!-- 타깃을 바꾸면 잠깐 뜨는 알림 ("정렬 기준을 ○○으로 바꿨어요") -->
   <p class="home-toast" id="home-toast" role="status" aria-live="polite"></p>
 
-  <script src="js/common.js?v=20261128e"></script>
+  <script src="js/common.js?v=20261130"></script>
   <script>
     /* 첫 화면 스크립트: 타깃 선택 → 정렬 기준대로 목록 표시 */
     (function () {
@@ -319,6 +319,7 @@
 
       // 타깃마다 카드에서 가장 크게 보여줄 번역 문구 하나
       function mainLine(p) {
+        if (Common.tradingHalt(p)) { return { text: "지금은 거래가 멈춘 것으로 보여요", raw: Common.haltText(p) }; }
         if (state.target === "rookie") {
           if (p.type === "etf") { return { text: Common.NA_ETF, raw: "WALE" }; }
           if (p.type === "global") { return { text: Common.NA_GLOBAL, raw: "WALE" }; }

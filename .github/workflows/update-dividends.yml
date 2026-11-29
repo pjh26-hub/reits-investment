@@ -1,7 +1,7 @@
 # 국내 리츠 배당 자동 갱신 (일주일에 한 번)
 #   금융감독원 OpenDART "배당에 관한 사항"으로 국내 상장 리츠의 최근 1년 주당배당금을 받아
 #   data/dividends.json (+ data/meta.json 의 dividends 출처·기준일)을 고쳐서 자동으로 커밋·푸시한다.
-#   리츠 ETF·해외 리츠 배당은 DART 에 없어서 그대로 둔다. (한 달에 한 번 사람이 build_public.py --dividends-only 로 갱신)
+#   리츠 ETF·해외 리츠 배당과 배당락일 기록(배당 달력용)은 DART 에 없어서 그대로 둔다.
 #
 #   필요한 Secret: DART_API_KEY  (opendart.fss.or.kr 에서 무료 발급)
 #   Secret 이 없으면 아무것도 하지 않고 성공으로 끝난다. (매주 빨간 실패 표시가 뜨지 않게)

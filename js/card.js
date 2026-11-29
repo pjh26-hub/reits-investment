@@ -113,7 +113,13 @@
 
   function renderProducts() {
     var select = document.getElementById("cardgen-product");
-    var reits = state.products.filter(function (p) { return p.type === "reit"; })
+    // 거래가 멈춘 것으로 보이는 리츠는 홍보 카드를 만들지 않는다
+    var halted = state.products.filter(function (p) { return p.type === "reit" && Common.tradingHalt(p); });
+    var haltNote = document.getElementById("cardgen-halt");
+    haltNote.textContent = halted.length
+      ? "거래가 멈춘 것으로 보이는 " + halted.map(function (p) { return p.name; }).join(", ") + "는 목록에서 뺐어요." : "";
+    haltNote.classList.toggle("is-hidden", !halted.length);
+    var reits = state.products.filter(function (p) { return p.type === "reit" && !Common.tradingHalt(p); })
       .sort(function (a, b) { return a.name.localeCompare(b.name, "ko"); });
     select.innerHTML = reits.map(function (p) {
       return '<option value="' + Common.escapeHtml(p.key) + '">' + Common.escapeHtml(p.name) + "</option>";
@@ -426,7 +432,7 @@
   function start() {
     Common.initPage({ active: "card", sources: ["reits", "prices", "dividends", "metrics"] });
     renderTargets();
-    Common.loadAll(["reits", "metrics", "prices", "dividends", "meta"]).then(function (data) {
+    Common.loadAll(["reits", "metrics", "prices", "dividends", "history", "meta"]).then(function (data) {
       state.products = Common.buildProducts(data);
       state.meta = Common.metaForPrices(data.meta, data.prices);   // 시세 저장본을 쓰는 중이면 출처·기준일도 저장본 것으로
       renderProducts();

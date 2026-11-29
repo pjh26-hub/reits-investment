@@ -14,6 +14,10 @@ scripts/fetch_dividends.py — OpenDART "배당에 관한 사항" → data/divid
   4) 지금 data/dividends.json 에 합친다 (2026-11-23부터)
        - DART 로 합계를 구한 국내 리츠만 DART 값으로 바꾸고 "source": "OpenDART" 를 붙인다
        - DART 로 못 구한 국내 리츠, 리츠 ETF, 해외 리츠는 지금 값을 그대로 둔다
+       - DART 값이 이상하면(직전 값과 2배 넘게 차이, 결산기가 너무 오래됨 등) 바꾸지 않고 이유를 dart_note 에 적는다
+       - DART 에는 배당락일이 없다(결산기 'YYYY-MM'만 있음). 화면의 배당 달력·'매달 모았다면'은 배당락일이 필요하므로
+         지금 있는 배당락일 기록(periods)은 지우지 않고 남기고, DART 결산기별 값은 periods_dart 에 따로 넣는다.
+         periods 가 어디서 온 언제까지의 기록인지는 periods_source·periods_as_of 에 적는다 (2026-11-30부터)
      GitHub Actions(.github/workflows/update-dividends.yml)가 일주일에 한 번 실행한다. (Secret: DART_API_KEY)
 
   "주가 기준 배당수익률"은 여기서 저장하지 않는다.
@@ -29,6 +33,7 @@ scripts/fetch_dividends.py — OpenDART "배당에 관한 사항" → data/divid
 """
 
 import argparse
+import re
 
 from _util import (
     Stop, dart_error, get_key, http_get, load_dart_corps, load_json, now_kst, peek, run,
@@ -156,6 +161,68 @@ def summarize(reports, hint_per_year):
     return result
 
 
+MAX_RATIO = 2.0            # 직전 값의 2배를 넘거나 절반보다 작으면 사람이 확인하기 전에는 바꾸지 않는다
+MAX_YIELD = 0.3            # 비교할 직전 값이 없을 때, 주가의 30%를 넘는 합계는 쓰지 않는다
+DATED = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def reject_reason(item, prev, close, this_month):
+    """DART 합계를 화면에 쓰면 안 되는 이유 (괜찮으면 None)"""
+    total = item["dps_annual"]
+    latest, period = item.get("latest_period_end"), item.get("period_months")
+    if total <= 0:
+        return f"DART 합계가 {total:g}원"
+    # 사업보고서는 결산 뒤 3개월 안에 나온다. 넉넉히 잡아 (결산 주기 + 6개월)보다 오래되면 '최근 1년'이 아니다
+    if latest and period and month_gap(latest, this_month) > period + 6:
+        return f"DART의 마지막 결산기가 {latest}라 최근 1년 값이 아님"
+    old = prev.get("dps_annual")
+    if isinstance(old, (int, float)) and old > 0:
+        if not 1 / MAX_RATIO <= total / old <= MAX_RATIO:
+            return f"DART 합계 {total:g}원이 직전 값 {old:g}원과 {MAX_RATIO:g}배 넘게 차이 남"
+    elif close and total / close > MAX_YIELD:
+        return f"DART 합계 {total:g}원이 주가 {close:g}원의 {MAX_YIELD:.0%}를 넘음"
+    return None
+
+
+def keep_dated_periods(prev, current):
+    """배당락일이 적힌 기록(YYYY-MM-DD)만 골라 출처·받은 날짜와 함께 돌려준다 (화면의 배당 달력이 쓰는 값)"""
+    return {
+        "periods": [d for d in prev.get("periods") or [] if DATED.match(str(d.get("period_end") or ""))],
+        "periods_source": prev.get("periods_source") or current.get("source"),
+        "periods_as_of": prev.get("periods_as_of") or current.get("as_of"),
+    }
+
+
+def merge_items(items, current, closes, this_month):
+    """DART 결과(items)를 지금 dividends.json(current)에 합친다 → (합친 목록, 바꾼 이름, 둔 이름, 안 쓴 이유)"""
+    # 파일 전체 기준일이 오늘로 바뀌어도, 야후에서 받은 배당락일 기록이 언제 것인지 잃지 않게 먼저 적어 둔다
+    merged = {i.get("id"): dict({k: v for k, v in i.items() if k != "dart_note"}, **keep_dated_periods(i, current))
+              for i in current.get("items", [])}
+    order = [i.get("id") for i in current.get("items", [])]
+    replaced, kept, rejected = [], [], []
+    for item in items:
+        code = item["id"]
+        prev = merged.get(code)
+        if item["dps_annual"] is not None:
+            reason = reject_reason(item, prev or {}, closes.get(code), this_month)
+            if reason is None:
+                dated = {k: (prev or {}).get(k) for k in ("periods", "periods_source", "periods_as_of")}
+                merged[code] = {**item, "source": "OpenDART", "periods_dart": item["periods"], **dated,
+                                "periods": dated["periods"] or []}
+                replaced.append(item["name"])
+            else:
+                rejected.append(f"{item['name']}: {reason}")
+                base = prev or {**item, "dps_annual": None, "dps_basis": reason, "periods": []}
+                merged[code] = {**base, "dart_note": reason}
+        elif prev is not None:
+            kept.append(item["name"])
+        else:
+            merged[code] = {**item, "periods": [], "periods_dart": item["periods"]}
+        if code not in order:
+            order.append(code)
+    return [merged[i] for i in order if i in merged], replaced, kept, rejected
+
+
 def main():
     parser = argparse.ArgumentParser(description="OpenDART 배당 → dividends.json")
     parser.add_argument("--peek", action="store_true", help="DART 원본 응답(첫 리츠)을 그대로 출력")
@@ -203,27 +270,19 @@ def main():
     #   - DART 로 최근 1년 합계를 구한 국내 리츠만 DART 값으로 바꾼다
     #   - DART 로 못 구한 국내 리츠는 지금 값(야후)을 그대로 둔다 (값을 지우거나 지어내지 않음)
     #   - 리츠 ETF·해외 리츠는 DART 에 없으니 그대로 둔다
+    #   - 배당락일 기록(periods)은 어느 경우에도 지우지 않는다 (배당 달력이 비지 않게)
     current = load_json("dividends") or {}
-    merged = {i.get("id"): i for i in current.get("items", [])}
-    order = [i.get("id") for i in current.get("items", [])]
-    replaced, kept = [], []
-    for item in items:
-        if item["dps_annual"] is not None:
-            merged[item["id"]] = dict(item, source="OpenDART")
-            replaced.append(item["name"])
-        elif item["id"] in merged:
-            kept.append(item["name"])
-        else:
-            merged[item["id"]] = item
-        if item["id"] not in order:
-            order.append(item["id"])
-    merged_items = [merged[i] for i in order if i in merged]
+    closes = {p["id"]: p.get("close") for p in (load_json("prices") or {}).get("items", [])}
+    merged_items, replaced, kept, rejected = merge_items(items, current, closes, today[:7])
     source = SOURCE if not merged_items or all(i.get("source") == "OpenDART" for i in merged_items) else MIXED_SOURCE
     save_json("dividends", today, source, merged_items)
     update_meta("dividends", source, SOURCE_URL, today, len(merged_items),
                 "기준일은 조회한 날짜. 국내 리츠는 OpenDART 사업보고서의 최근 1년 결산기 주당 현금배당금(보통주) 합계. "
                 "DART 로 못 구한 국내 리츠와 리츠 ETF·해외 리츠는 직전 값(야후 파이낸스, 비공식)을 그대로 둠. "
+                "배당 달력의 배당락일 기록은 DART 에 없어서 야후 파이낸스 값을 씀(기준일은 종목마다 periods_as_of). "
                 "과거 지급 실적이며 앞으로의 배당을 뜻하지 않음.")
+    for line in rejected:
+        print("  [안 씀] " + line)
     print(f"\n  DART 값으로 바꾼 리츠 {len(replaced)}개 / DART 로 못 구해 직전 값을 둔 리츠 {len(kept)}개 {kept if kept else ''}")
 
     # ---------- 요약 ----------

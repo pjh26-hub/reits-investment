@@ -371,10 +371,10 @@
       },
       "homepage": "http://www.jrglobalreit.com",
       "status_note": {
-        "text": "2026년 5월 기업회생절차(법정관리)를 신청했다는 보도가 있어요. 거래와 배당이 평소와 다를 수 있으니 최신 공시를 꼭 확인하세요.",
-        "date": "2026-05-04",
-        "source": "머니투데이",
-        "source_url": "https://www.mt.co.kr/stock/2026/05/04/2026050322240573093"
+        "text": "2026년 4월 27일 기업회생절차(법정관리)를 신청했고, 그날 장이 끝난 뒤 한국거래소가 매매거래를 정지했다는 보도가 있어요. 최신 상태는 공시를 꼭 확인하세요.",
+        "date": "2026-04-30",
+        "source": "비즈워치",
+        "source_url": "https://news.bizwatch.co.kr/article/market/2026/04/30/0045"
       },
       "summary": "벨기에 브뤼셀 파이낸스타워와 미국 뉴욕 맨해튼 오피스에 투자한 해외 오피스 리츠예요.",
       "holdings": [
@@ -420,10 +420,26 @@
         "source_url": "https://www.koramco.com/ko/index"
       },
       "homepage": null,
-      "summary": "여의도 하나증권 빌딩을 기초자산으로 상장한 리츠예요. 이 빌딩 매각을 마쳤다는 보도가 있어서 최신 보유 자산은 공시로 확인해 주세요.",
+      "summary": "여의도 하나증권빌딩을 기초자산으로 상장했던 리츠예요. 2026년 6월 이 빌딩을 팔았고, 판 돈을 주주에게 돌려준 뒤 청산하는 절차를 밟는다는 보도가 있어요.",
       "sources": [
         "https://seoulpi.io/article/00565702649745793024",
-        "https://seoulpi.io/article/00424400042771918848"
+        "https://seoulpi.io/article/00424400042771918848",
+        "https://supple.kr/news/cms5axbal004wrffcgth7xi2l"
+      ],
+      "status_note": {
+        "text": "2026년 6월 9일 하나증권빌딩을 팔고, 판 돈을 주주에게 돌려준 뒤 청산하는 절차를 밟는다는 보도가 있어요. 거래와 배당이 평소와 다를 수 있으니 최신 공시를 꼭 확인하세요.",
+        "date": "2026-07-29",
+        "source": "뉴스프리존",
+        "source_url": "https://supple.kr/news/cms5axbal004wrffcgth7xi2l"
+      },
+      "sold_assets": [
+        {
+          "asset_id": "417310-01",
+          "name": "하나증권빌딩",
+          "date": "2026-06-09",
+          "source": "뉴스프리존 2026.07.29",
+          "source_url": "https://supple.kr/news/cms5axbal004wrffcgth7xi2l"
+        }
       ]
     },
     {

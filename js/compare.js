@@ -88,7 +88,7 @@
       return '<button type="button" class="cmp-row' + (on ? " is-on" : "") + '" data-pick="' + Common.escapeHtml(p.key) + '" aria-pressed="' + on + '"' +
         (!on && full ? ' aria-disabled="true"' : "") + ">" +
         '<span class="cmp-row-main"><span class="cmp-row-name">' + Common.escapeHtml(p.name) + "</span>" +
-        '<span class="cmp-row-sub">' + Common.escapeHtml(kindText(p)) + "</span></span>" +
+        '<span class="cmp-row-sub">' + Common.escapeHtml(kindText(p) + (Common.tradingHalt(p) ? " · 거래 멈춤으로 보임" : "")) + "</span></span>" +
         '<span class="cmp-row-price">' + (typeof p.price === "number" ? Common.formatWon(p.price) : Common.NA) +
           (change.text ? '<span class="' + change.cls + '">' + change.text + "</span>" : "") + "</span>" +
         '<span class="cmp-row-add">' + (on ? "✓ 담김" : "+ 담기") + "</span></button>";
@@ -123,6 +123,7 @@
 
   // ---------- 한눈에 보기: 매달 ○만 원씩 1년 모으면 받는 돈 (배당·이자) 막대 ----------
   function dividendWhy(p) {
+    if (Common.tradingHalt(p)) { return "거래가 멈춘 것으로 보여서 계산하지 않았어요"; }
     if (typeof priceOf(p) !== "number") { return "시세를 받지 못했어요"; }
     var m = /최근 1년 배당 (\d+)건.*결산 횟수\(([^)]+)\)/.exec(p.dpsBasis || "");
     if (!m) { return "최근 1년 배당 기록을 받지 못했어요"; }
@@ -136,7 +137,7 @@
     var rows = picked.map(function (p, i) {
       var price = priceOf(p);
       var live = state.live[p.key];
-      var yieldPct = live ? Common.calcPriceYield(p.dpsAnnual, price) : p.priceYield;
+      var yieldPct = live && !Common.tradingHalt(p) ? Common.calcPriceYield(p.dpsAnnual, price) : p.priceYield;
       var value = Common.calcInstallmentIncome(state.monthly, yieldPct, 12);
       return { name: p.name, color: SERIES_COLORS[i], value: value, safe: false,
         note: typeof yieldPct === "number" ? "주가 기준 배당수익률 연 " + Common.formatPercent(yieldPct, 2) + " (지난 1년 배당 기준)" : "이유: " + dividendWhy(p) };
@@ -302,7 +303,7 @@
     var noLocal = isEtf ? Common.NA_ETF : (isGlobal ? Common.NA_GLOBAL : null);   // 국내 공시 지표가 없는 상품
     var price = priceOf(p);
     var live = state.live[p.key];
-    var priceYield = live ? Common.calcPriceYield(p.dpsAnnual, price) : p.priceYield;
+    var priceYield = live && !Common.tradingHalt(p) ? Common.calcPriceYield(p.dpsAnnual, price) : p.priceYield;
     var pNav = noLocal ? { text: noLocal, raw: "P/NAV" } : Common.translatePNav(p.pNav);
     var wale = noLocal ? { text: noLocal, raw: "WALE" } : Common.translateWale(p.waleYears);
     var capital = noLocal
@@ -337,7 +338,7 @@
           (chart.changePct > 0 ? "+" : "") + chart.changePct.toFixed(1) + "%</span>" +
           (isGlobal ? " (달러 기준)" : "") + "</p></div>" : ""), cls),
       cell("참고 (" + Common.termHtml("capital-yield", "자본금 기준") + ")", lineHtml(capital), cls),
-      cell("좋은 점", pointsHtml(isEtf ? "etf" : (isGlobal ? "global" : "reit")), "cmp-cell--last " + cls)
+      cell(Common.tradingHalt(p) ? "알아둘 점" : "좋은 점", Common.tradingHalt(p) ? '<p class="notice">' + Common.escapeHtml(Common.haltText(p)) + "</p>" : pointsHtml(isEtf ? "etf" : (isGlobal ? "global" : "reit")), "cmp-cell--last " + cls)
     ].join("");
   }
 

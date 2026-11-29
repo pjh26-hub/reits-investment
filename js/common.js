@@ -202,6 +202,7 @@ var Common = (function () {
           hq: null, hqLat: null, hqLng: null, hqNote: null,
           properties: [],                // 해외 리츠의 대표 보유 자산 (data/global_properties.json)
           history: null,                 // 최근 1년 종가 기록 [["2026-01-02", 5600], ...] (그래프용)
+          halt: null,                    // 거래가 멈춘 것으로 보이면 { kind, since } (findHalt 참고)
           marketCap: null, dpsAnnual: null, dpsBasis: null, priceYield: null,
           capitalYield: null, capitalYieldAnnualized: null, pNav: null, pNavReported: null,
           navMillionWon: null, waleYears: null, baseIndex: null
@@ -278,8 +279,63 @@ var Common = (function () {
         ? calcPriceYield(p.dpsAnnualLocal, p.priceLocal)
         : calcPriceYield(p.dpsAnnual, p.price);
       p.pNav = p.type === "reit" ? calcPNav(p.marketCap, p.navMillionWon) : null;
+      // 거래가 멈춘 것으로 보이면, 멈춘 가격으로 계산한 값(배당수익률·P/NAV·전일 대비)과 지난 지표(WALE·자본금 기준 배당률)는 쓰지 않는다
+      p.halt = findHalt(p, data.prices && data.prices.as_of);
+      if (p.halt) {
+        p.priceYield = null; p.pNav = null; p.changePct = null;
+        p.waleYears = null; p.capitalYield = null; p.capitalYieldAnnualized = null;   // 건물을 팔거나 회생 중이라 지난 지표가 지금과 다를 수 있다
+      }
     });
     return products;
+  }
+
+  // ---------------------------------------------------------------------
+  // 거래가 멈춘 것으로 보이는 종목
+  //   공공데이터·야후는 거래가 정지된 종목도 멈춘 가격을 '오늘 종가'처럼 주거나, 시세를 아예 주지 않는다.
+  //   거래 정지 여부를 알려 주는 자료가 없어서 시세 모양으로만 판단하고, 화면에는 "멈춘 것으로 보여요"라고 쓴다.
+  //     flat  : 종가가 14일 넘게, 8번 넘게 이어서 똑같음 (data/history.json 이 있어야 알 수 있다)
+  //     stale : 국내 종목인데 마지막 시세가 다른 종목보다 7일 넘게 오래됨
+  // ---------------------------------------------------------------------
+  var HALT_FLAT_POINTS = 8;
+  var HALT_FLAT_DAYS = 14;
+  var HALT_STALE_DAYS = 7;
+
+  function daysBetween(from, to) { return (Date.parse(to) - Date.parse(from)) / 86400000; }
+
+  function findHalt(p, pricesAsOf) {
+    if (p.type !== "global" && p.priceDate && pricesAsOf && daysBetween(p.priceDate, pricesAsOf) >= HALT_STALE_DAYS) {
+      return { kind: "stale", since: p.priceDate };
+    }
+    var pts = (p.history || []).filter(function (pt) { return pt && typeof pt[0] === "string" && isNum(pt[1]); });
+    if (!pts.length) { return null; }
+    var last = pts[pts.length - 1];
+    var count = 0;
+    while (count < pts.length && pts[pts.length - 1 - count][1] === last[1]) { count += 1; }
+    var since = pts[pts.length - count][0];
+    return count >= HALT_FLAT_POINTS && daysBetween(since, last[0]) >= HALT_FLAT_DAYS ? { kind: "flat", since: since } : null;
+  }
+
+  /** 거래가 멈춘 것으로 보이면 { kind: "flat"|"stale", since: "2026-04-28" }, 아니면 null */
+  function tradingHalt(p) { return (p && p.halt) || null; }
+
+  /** 화면에 쓰는 설명. 멈추지 않았으면 "" */
+  function haltText(p) {
+    var halt = tradingHalt(p);
+    if (!halt) { return ""; }
+    return (halt.kind === "flat" ? "종가가 " + formatDate(halt.since) + "부터 그대로라" : formatDate(halt.since) + " 뒤로 새 시세가 없어서") +
+      " 거래가 멈춘 것으로 보여요. 지금은 사고팔지 못할 수 있으니 최신 공시를 확인해 주세요.";
+  }
+
+  /**
+   * 리츠가 지금도 가진 건물만. data/assets.json 에는 있지만 팔았다고 확인한 건물
+   * (data/reit_profiles.json 의 sold_assets)을 뺀다
+   */
+  function ownedAssets(assets, profiles) {
+    var sold = {};
+    itemsOf(profiles).forEach(function (prof) {
+      (prof.sold_assets || []).forEach(function (s) { if (s && s.asset_id) { sold[s.asset_id] = true; } });
+    });
+    return itemsOf(assets).filter(function (a) { return !sold[a.asset_id]; });
   }
 
   // ---------------------------------------------------------------------
@@ -369,6 +425,11 @@ var Common = (function () {
    */
   function formatPriceBasis(p) {
     if (!p || !p.priceDate) { return ""; }
+    var halt = tradingHalt(p);
+    if (halt) {
+      return halt.kind === "flat" ? "거래 멈춤으로 보임, " + formatDate(halt.since) + "부터 같은 값"
+        : "거래 멈춤으로 보임, 마지막 시세 " + formatDate(halt.since);
+    }
     var time = p.priceKind === "현재가" ? formatDateTime(p.priceTime) : "";
     return time ? time + " 현재가" : formatDate(p.priceDate) + " 종가";
   }
@@ -568,6 +629,7 @@ var Common = (function () {
     var field = targetKey === "student" ? "price" : (targetKey === "rookie" ? "waleYears" : "priceYield");
     var ascending = targetKey === "student";
     return products.slice().sort(function (a, b) {
+      if (!!a.halt !== !!b.halt) { return a.halt ? 1 : -1; }      // 거래가 멈춘 것으로 보이면 맨 뒤
       var av = a[field], bv = b[field];
       if (!isNum(av) && !isNum(bv)) { return a.name.localeCompare(b.name, "ko"); }
       if (!isNum(av)) { return 1; }
@@ -857,7 +919,7 @@ var Common = (function () {
     return kakaoPromise;
   }
 
-  var TOUR_VERSION = "20261128d";   // js/tour.js 를 고치면 바꾼다 (방문자 브라우저가 옛 파일을 쓰지 않게)
+  var TOUR_VERSION = "20261130";   // js/tour.js 를 고치면 바꾼다 (방문자 브라우저가 옛 파일을 쓰지 않게)
 
   /** 발표 투어 모드: 주소에 ?tour=숫자 가 있을 때만 js/tour.js 를 불러온다 (평소에는 안 불러옴) */
   function loadTour() {
@@ -878,7 +940,7 @@ var Common = (function () {
     loadData: loadData, loadAll: loadAll, findById: findById, buildProducts: buildProducts,
     formatNumber: formatNumber, formatWon: formatWon, formatPercent: formatPercent, formatDate: formatDate,
     formatDateTime: formatDateTime, formatPriceBasis: formatPriceBasis, priceKindLabel: priceKindLabel,
-    metaForPrices: metaForPrices,
+    metaForPrices: metaForPrices, tradingHalt: tradingHalt, haltText: haltText, ownedAssets: ownedAssets,
     calcPriceYield: calcPriceYield, calcPNav: calcPNav, calcInstallmentIncome: calcInstallmentIncome,
     distanceKm: distanceKm,
     translatePNav: translatePNav, translateWale: translateWale, translateDividend: translateDividend,

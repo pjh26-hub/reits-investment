@@ -255,6 +255,7 @@
         '<span class="badge">' + Common.escapeHtml(asset.asset_type || "유형 " + Common.NA) + "</span> " +
         Common.escapeHtml(asset.address || "") + kmText(km) + "</p>" +
       linesHtml + hqNote +
+      (p && Common.tradingHalt(p) ? '<p class="caution-note">' + Common.escapeHtml(Common.haltText(p)) + "</p>" : "") +
       '<p class="raw-note"><span class="label-risk">원금 손실 가능</span></p>' +
       '<div class="map-asset-actions"><a class="btn" href="compare.html?ids=' + encodeURIComponent(asset.reit_id) + '">적금과 비교하기</a>' +
         '<a class="btn btn-ghost" href="' + Common.detailHref(asset.reit_id) + '">리츠 자세히 보기</a>' +
@@ -1097,7 +1098,7 @@
     Common.initPage({ active: "map", sources: ["assets", "prices", "global_properties", "dividends", "metrics", "assumptions"] });
 
     Promise.all([
-      Common.loadAll(["assets", "reits", "metrics", "prices", "dividends", "global_properties", "assumptions", "meta"]),
+      Common.loadAll(["assets", "reits", "metrics", "prices", "dividends", "history", "reit_profiles", "global_properties", "assumptions", "meta"]),
       loadKakao()
     ]).then(function (loaded) {
       var data = loaded[0];
@@ -1107,7 +1108,7 @@
         : "지도와 장소 검색: OpenStreetMap.";
       Common.applyAssumptions(data.assumptions);           // 배당 번역 문구의 커피 잔수 계산용 (없으면 "데이터 없음")
       state.meta = Common.metaForPrices(data.meta, data.prices);   // 동선 카드 출처·기준일 (저장본을 쓰면 저장본 것으로)
-      var assets = (data.assets && data.assets.items) || [];
+      var assets = Common.ownedAssets(data.assets, data.reit_profiles);   // 팔았다고 확인한 건물은 뺀다
       state.assets = assets.filter(function (a) { return typeof a.lat === "number" && typeof a.lng === "number"; });
       state.noCoordCount = assets.length - state.assets.length;
       var products = Common.buildProducts(data);

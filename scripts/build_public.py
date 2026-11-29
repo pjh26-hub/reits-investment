@@ -144,7 +144,7 @@ def geocode_city(city):
     time.sleep(1.1)
     try:
         res = requests.get(NOMINATIM_URL, params={"format": "jsonv2", "limit": 1, "q": city},
-                           headers={"User-Agent": "coffee-landlord-class-project/1.0"}, timeout=30)
+                           headers={"User-Agent": "python-geocoder/1.0"}, timeout=30)
         hit = res.json()[0]
         return round(float(hit["lat"]), 4), round(float(hit["lon"]), 4)
     except (requests.RequestException, ValueError, KeyError, IndexError, TypeError):

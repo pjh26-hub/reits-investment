@@ -43,7 +43,7 @@
 | `reit.html` + `js/reit.js` | **리츠 상세** (`reit.html?id=종목코드`, 첫 화면·비교·지도의 "자세히 보기"에서 들어옴). 머리: 가격 + 그래프([1개월][3개월][1년], 손가락·마우스로 훑으면 그날 종가) + ♥. **배당 달력**(지난 1년 몇 월에 1주당 얼마, `dividends.json` periods, 배당락일 기준, 직전 종가의 20% 넘는 배당은 '특별 분배' 주의 문구) · **매달 커피값으로 모았다면**(지난 1년 실제 종가로 매달 커피값/1만/5만 원씩 1주 단위로 산 기록, 남은 돈 이월, 배당 세전 포함, 해외 리츠는 환율 기록이 없어 계산 안 함) · 운용사(이름·운용 방식·운용사/리츠 홈페이지, `data/reit_profiles.json`) · 02 가진 건물(국내는 `assets.json` 연면적으로 유형별/건물별 도넛 그래프 + 목록 + 작은 지도(국내 카카오맵, 해외 Leaflet), 6칸 넘으면 기타로 묶음 / 해외는 `global_properties.json` 대표 자산 + 본사, 비율 없음 / 지도에 건물 없는 리츠는 `reit_profiles.json` 의 holdings) · 03 숫자 번역 · 04 자료(한경 컨센서스 최근 2년 리포트 목록, DART 종목코드 검색, 리츠정보시스템, 미국 SEC 10-K). 리포트 PDF는 저작권 때문에 링크로만. `status_note` 가 있으면 빨간 주의 상자(제이알글로벌리츠 기업회생) |
 | `compare.html` + `js/compare.js` | 토스식(2026-11-28): 담은 상품 칩(최대 3, ×로 빼기) + 이름 검색·종류 필터 목록에서 담기, 매달 넣는 돈 버튼 / **한눈에 보기**(매달 ○만 원씩 1년 배당·이자 막대, 원금 손실 가능·원금 보장 같은 크기) / **주가 흐름 겹쳐 보기**(1개월·3개월·1년 등락률, 훑으면 그날 값, 배당 제외) / 자세히 나란히 보기(기존 표) / 계산 방법. 주소 `compare.html?ids=` |
 | `map.html` + `js/map.js` | 국내: 카카오맵(지도·장소 검색·건물 누르면 로드뷰 + "이 건물, ○○리츠가 가지고 있어요"·1주 가격). 해외: Leaflet + OpenStreetMap(장소 검색 Nominatim). 카카오 키가 없거나 못 불러오면 국내도 Leaflet. 반경 원, 가까운 순 카드. **03 내 동선 건물주 카드**: 집 근처·학교·회사·자주 가는 곳 3곳 → 곳마다 가장 가까운 리츠 건물 → 인스타 스토리(1080×1920) PNG (집 칸은 장소 이름 안 씀, 장소 저장 안 함) |
-| `news.html` + `js/news.js` | **부동산 뉴스** (2026-11-28): [주거용]/[상업용] 최신 기사 제목·언론사·시간·원문 링크 (`data/news.json`, 한국경제·헤럴드경제 RSS, 본문 저장 안 함. 서울경제·아시아경제는 RSS가 비상업적 사용만 허용, 연합뉴스는 재배포 금지라 안 씀). 처음 칸은 첫 화면 타깃(월세 1인가구 → 주거용, 나머지 → 상업용). 많이 나온 말 세기. 기사마다 '관련 리츠'(제목에 나온 리츠, 아니면 같은 건물 유형 오피스·물류·리테일 리츠) → 상세 화면 |
+| `news.html` + `js/news.js` | **부동산 뉴스 찾아보기** (2026-11-30): [주거용]/[상업용] 주제 카드(팀이 쓴 '왜 보나요' + 말 풀이 + 네이버 뉴스 검색 최신순 링크 + 같은 자산 유형·업종의 리츠 최대 3개). 처음 칸은 첫 화면 타깃(월세 1인가구 → 주거용, 나머지 → 상업용). 기사 제목·본문은 가져오지 않아 |
 | `learn.html` + `js/learn.js` | 용어 20개 (쉬운 뜻·계산식·조심할 점·실제 숫자 예시) |
 | `card.html` + `js/card.js` | 타깃·리츠 선택 → 문구 → 1080×1080 카드 → PNG 받기, 금지어가 들어가면 빨간 경고 + 받기 버튼 꺼짐 |
 | `js/tour.js` | **발표 투어 모드**: 주소에 `?tour=1`(첫 화면 "사용법 간단 안내" 버튼) → 화면 7개(상세·뉴스 포함)를 15단계로 강조하며 설명. ← → / Esc. `Common.initPage` 가 tour 가 있을 때만 불러옴. 고치면 common.js 의 `TOUR_VERSION` 도 바꾸기 |
@@ -66,13 +66,17 @@
 |---|---|---|---|
 | `update-prices.yml` "리츠 시세 자동 갱신" | 평일 14:30·18:30 (한국 시간), 수동 실행 가능 | `scripts/update_prices.py` → `prices.json`, `history.json`, `meta.json` 커밋 | `DATA_GO_KR_KEY` (필수), `FINNHUB_API_KEY` (선택) |
 | `update-dividends.yml` "국내 리츠 배당 자동 갱신" | 매주 월 07:00, 수동 실행 가능 | `scripts/fetch_dividends.py` → `dividends.json`, `meta.json` 커밋 | `DART_API_KEY` (없으면 건너뜀) |
-| `update-news.yml` "부동산 뉴스 자동 수집" | 매일 07:10~23:10 1시간마다, 수동 실행 가능 | `scripts/fetch_news.py` (한국경제·헤럴드경제 부동산 RSS + 두 곳 전체 기사 중 상업용, 14일 보관) → `news.json` 커밋 (`meta.json` 은 안 건드림) | 필요 없음 |
 
 - **Secrets 는 레포 주인(pjh26-hub)만 넣을 수 있어.** Settings → Secrets and variables → Actions → New repository secret.
 - 전일 종가는 다음 영업일 오후 1시 이후에 올라와. 그래서 화면에는 보통 "어제 종가"가 보여.
 - **아직 실제 키로 한 번도 안 돌려봤어**(가짜 응답 시험만 통과). 키를 넣고 처음 돌릴 때 로그를 꼭 봐.
 
 ### 알고 있어야 하는 한계
+- **시세 데이터 이용 조건 (2026-11-30 확인)**: 공공데이터포털 두 시세 API(15094808·15094806)는 공공누리 제4유형(출처표시·상업적 이용금지·변경금지)이고, 설명에 "상업적 목적 여부와 상관없이 제3자 무단 제공 및 재배포 금지"라고 적혀 있어. 이 사이트에는 쿠팡 광고가 있고 시세 파일이 공개 저장소에 있어. 쿠팡 광고는 유지하기로 정했어(2026-11-30). 이 조건에서 써도 되는지는 아직 교수님·담당 기관에 확인하지 못했어.
+- **거래가 멈춘 리츠**: 시세 자료에 거래 정지 표시가 없어서 시세 모양으로만 판단해(`Common.tradingHalt`, common.js 의 `findHalt`: 종가가 14일·8번 넘게 똑같거나, 마지막 시세가 다른 종목보다 7일 넘게 오래됨). 2026-11-30 기준 제이알글로벌리츠·코람코더원리츠. 멈춘 것으로 보이면 목록 맨 뒤, 배당수익률·P/NAV·WALE·"매달 모았다면" 숨김, 홍보 카드·뉴스 주제에서 제외. 화면 글은 "멈춘 것으로 보여요"(단정하지 않음).
+- **판 건물**: `assets.json` 은 11/14~15 자료라 그 뒤(또는 그 전)에 판 건물이 남아 있을 수 있어. 팔았다고 확인한 건물은 `reit_profiles.json` 의 `sold_assets` 에 적으면 지도·상세·동선 카드에서 빠져(`Common.ownedAssets`). 지금은 하나증권빌딩(코람코더원리츠, 2026-06-09 매각 보도) 1곳. 나머지 건물은 하나씩 확인하지 않았어.
+- **배당 달력**: DART 에는 배당락일이 없어서 달력·"매달 모았다면"은 야후 배당락일 기록(`periods`, 11/15까지)을 계속 써. DART 결산기별 값은 `periods_dart` 에 따로 들어가. 배당락일 기록을 새로 받는 자동 작업은 없어.
+- **뉴스**: 2026-11-28~29 에 언론사 RSS 제목을 자동 수집했다가 11-30 에 없앴어(헤럴드 저작권 규약: 비영리·정보서비스 이용 금지, 한경 약관 19조: 사전 허락 없는 자동 수집 금지). **기사 수집을 다시 켜지 마.** 지난 커밋 기록에는 제목이 남아 있어.
 - 국내 리츠 8개는 배당이 "데이터 없음"(야후 배당 건수가 결산 횟수와 안 맞으면 합계를 안 냄). DART 키가 생기면 채워질 수 있어.
 - 리츠 11개는 자회사·해외 건물로 갖고 있어서 `assets.json` 에 건물이 없어.
 - 해외 리츠 10개 = S&P 500 안의 리츠 중 시가총액 상위 10개. Public Storage 본사는 2026년 2월 이전 발표를 반영해 Frisco, Texas.
@@ -98,7 +102,6 @@ reits-investment/
 ├─ scripts/
 │   ├─ update_prices.py    ★ 시세 자동 갱신 (Actions 가 실행)
 │   ├─ fetch_dividends.py  ★ 국내 리츠 배당 (Actions 가 실행)
-│   ├─ fetch_news.py       ★ 부동산 뉴스 제목, 언론사 RSS (Actions 가 1시간마다 실행)
 │   ├─ build_public.py     키 없이 받는 데이터로 전체 다시 만들기 (손으로 실행. --etf-only 는 ETF 만)
 │   ├─ etf_confirmed.json  사이트에 넣는 리츠 ETF 목록
 │   ├─ _util.py            스크립트 공통 도구 (API 호출, JSON 저장, meta 기록)
@@ -113,6 +116,7 @@ reits-investment/
 
 ## 5. 꼭 알아야 하는 공통 함수 (`js/common.js`, 전부 `Common.` 으로 시작)
 
+- 거래 멈춤·판 건물: `tradingHalt(product)` → `{kind, since}` 또는 null, `haltText(product)` → 화면 글, `ownedAssets(assets, reit_profiles)` → 지금 가진 건물만. `tradingHalt` 를 쓰는 화면은 `loadAll` 에 `history` 를 꼭 넣기
 - 데이터: `loadData(name)`, `loadAll([names])` → 없으면 null. `prices` 를 못 읽으면 `prices_fallback` 을 대신 읽고 `isFallback: true` 를 붙여.
 - `buildProducts(data)` → 상품 배열. 상품 한 개의 값:
   `key, id, type("reit"|"etf"|"global"), name, assetType, price(원), priceDate, priceKind("현재가"|"종가"), priceTime, changePct, yearlyChangePct, priceLocal(달러), currency, country, hq, hqLat, hqLng, hqNote, history, marketCap, dpsAnnual, dpsBasis, priceYield(주가 기준 배당수익률 %), capitalYield, capitalYieldAnnualized, pNav(직접 계산), pNavReported, navMillionWon, waleYears, assetCount`
