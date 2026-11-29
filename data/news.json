@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-29T18:54:40+09:00",
+  "as_of": "2026-11-29T19:53:42+09:00",
   "source": "언론사 부동산 RSS (한국경제·헤럴드경제, 제목·링크만)",
   "feeds": [
     {
@@ -260,6 +260,14 @@
       "link": "https://www.hankyung.com/article/202611274667i",
       "source": "한국경제",
       "published": "2026-11-27T13:52:42+09:00"
+    },
+    {
+      "id": "dd1937843c64",
+      "category": "commercial",
+      "title": "GS, 15조 데이터센터 첫삽…허태수 \"글로벌 AI허브로\"",
+      "link": "https://www.hankyung.com/article/2026112972551",
+      "source": "한국경제",
+      "published": "2026-11-29T18:10:19+09:00"
     },
     {
       "id": "00e458219fa3",
