@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-29T12:58:06+09:00",
+  "as_of": "2026-11-29T14:06:42+09:00",
   "source": "언론사 부동산 RSS (한국경제·헤럴드경제, 제목·링크만)",
   "feeds": [
     {
@@ -21,6 +21,22 @@
   ],
   "note": "제목·언론사·시간·링크만 저장해요. 기사 본문과 의견은 각 언론사의 것이에요.",
   "items": [
+    {
+      "id": "4a778dda18b1",
+      "category": "residential",
+      "title": "“집값이 많이 올랐더라” 이윤진, 당근에서 압구정 구축 매입…서울 아파트 직거래 비중 ‘연중 최고’",
+      "link": "https://biz.heraldcorp.com/article/10952859",
+      "source": "헤럴드경제",
+      "published": "2026-11-29T14:03:38+09:00"
+    },
+    {
+      "id": "04b90608cc69",
+      "category": "residential",
+      "title": "“로봇이 순찰 도는 아파트” 세종 스마트시티, 미래도시 첫 주거단지 공급 [르포] [부동산360]",
+      "link": "https://biz.heraldcorp.com/article/10952830",
+      "source": "헤럴드경제",
+      "published": "2026-11-29T13:00:00+09:00"
+    },
     {
       "id": "dd8022b082d8",
       "category": "residential",
@@ -244,22 +260,6 @@
       "link": "https://biz.heraldcorp.com/article/10951346",
       "source": "헤럴드경제",
       "published": "2026-11-27T10:01:47+09:00"
-    },
-    {
-      "id": "16333136058d",
-      "category": "residential",
-      "title": "고양시 1호 미래타운 앞 첫 한신더휴…‘고양 한신더휴 퍼스트원’ 27일 견본주택 오픈",
-      "link": "https://biz.heraldcorp.com/article/10951316",
-      "source": "헤럴드경제",
-      "published": "2026-11-27T09:48:36+09:00"
-    },
-    {
-      "id": "b9e30b0eab94",
-      "category": "residential",
-      "title": "두산에너빌리티, 경북 영주 '트리븐 가흥' 765가구 분양",
-      "link": "https://www.hankyung.com/article/202611274054i",
-      "source": "한국경제",
-      "published": "2026-11-27T09:39:12+09:00"
     },
     {
       "id": "b5f0380b5323",
