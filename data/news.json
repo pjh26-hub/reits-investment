@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-29T10:06:24+09:00",
+  "as_of": "2026-11-29T11:14:57+09:00",
   "source": "언론사 부동산 RSS (한국경제·헤럴드경제, 제목·링크만)",
   "feeds": [
     {
@@ -21,6 +21,14 @@
   ],
   "note": "제목·언론사·시간·링크만 저장해요. 기사 본문과 의견은 각 언론사의 것이에요.",
   "items": [
+    {
+      "id": "dc17e1ca8981",
+      "category": "residential",
+      "title": "낡은 벽지 바꾸고 아이들 공부방 정비…HS화성, 취약가구 주거환경 개선",
+      "link": "https://www.hankyung.com/article/202611296677i",
+      "source": "한국경제",
+      "published": "2026-11-29T10:46:08+09:00"
+    },
     {
       "id": "a24621077e61",
       "category": "residential",
@@ -252,14 +260,6 @@
       "link": "https://www.hankyung.com/article/202611274001i",
       "source": "한국경제",
       "published": "2026-11-27T09:29:10+09:00"
-    },
-    {
-      "id": "2bc95c542a10",
-      "category": "residential",
-      "title": "“집값도 비싼데 전세마저 없다” 서울→경기 순유출 4.3만명, 열 달 만에 작년 기록 깼다 [부동산360]",
-      "link": "https://biz.heraldcorp.com/article/10951211",
-      "source": "헤럴드경제",
-      "published": "2026-11-27T09:14:23+09:00"
     },
     {
       "id": "b4f0b6d1708d",
