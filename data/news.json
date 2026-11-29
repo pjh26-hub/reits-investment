@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-29T19:53:42+09:00",
+  "as_of": "2026-11-29T20:50:53+09:00",
   "source": "언론사 부동산 RSS (한국경제·헤럴드경제, 제목·링크만)",
   "feeds": [
     {
@@ -260,6 +260,22 @@
       "link": "https://www.hankyung.com/article/202611274667i",
       "source": "한국경제",
       "published": "2026-11-27T13:52:42+09:00"
+    },
+    {
+      "id": "843ff7af240f",
+      "category": "commercial",
+      "title": "단둥 호텔 내달 4일까지 예약 불가…김정은 방중설 확산",
+      "link": "https://biz.heraldcorp.com/article/10953040",
+      "source": "헤럴드경제",
+      "published": "2026-11-29T20:19:05+09:00"
+    },
+    {
+      "id": "2f274e347927",
+      "category": "commercial",
+      "title": "김정은·시진핑, 다음달 만나나…中 단둥 호텔 예약 막혀",
+      "link": "https://www.hankyung.com/article/2026112974057",
+      "source": "한국경제",
+      "published": "2026-11-29T20:13:37+09:00"
     },
     {
       "id": "dd1937843c64",
