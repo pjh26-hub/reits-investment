@@ -24,6 +24,9 @@ API 키는 GitHub Secrets 에만 있고, 브라우저(화면)는 이 스크립�
      price_kind("종가"), 전체 updatedAt
   5) data/history.json(1년 그래프)에 종가를 한 점씩 붙이고 1년보다 오래된 점은 뺀다.
      국내는 마지막 점 이후 빈 거래일을 같은 API(그날 전체 시세)로 채운다. 미국은 채우지 못한다.
+  6) data/ohlcv/{종목코드}.json(리츠 상세 화면의 캔들 차트)에 시가·고가·저가·종가·거래량을 하루 한 줄씩 붙인다. (2026-11-30부터)
+       국내만. 거래가 없던 날(시가 0)은 넣지 않는다. 파일이 없는 종목은 그때 1년치를 같은 API(종목코드+기간 조회)로 한 번에 받고,
+       history.json 의 그 종목 기록도 같은 공식 종가로 바꾼다. (야후 약관이 자동 수집을 금지해서 야후는 쓰지 않는다)
 
 가짜 값 금지 (HANDOFF_PROMPT.md 2장)
   - 어떤 종목을 못 받으면 그 종목은 직전 값을 그대로 두고 "stale": true 로 표시한다. 값을 지어내지 않는다.
@@ -43,6 +46,7 @@ API 키는 GitHub Secrets 에만 있고, 브라우저(화면)는 이 스크립�
   금융위원회 시세  공공데이터포털 15094808·15094806 오픈API 명세(swagger) — 2026-11-14 확인
                    응답 body.items.item: srtnCd(단축코드), itmsNm, basDt(YYYYMMDD), clpr(종가), vs(전일 대비),
                    fltRt(등락률), mrktTotAmt(시가총액), lstgStCnt(상장주식수, 주식) / stLstgCnt·nav·bssIdxIdxNm(ETF)
+                   mkp(시가), hipr(고가), lopr(저가), trqu(거래량), trPrc(거래대금) — 두 API 공통, 2026-11-30 명세에서 확인
   Finnhub          finnhub.io/docs/api  (/quote: c 현재가, d 전일대비, dp 등락률, pc 전일 종가, t 시각)
   환율             api.frankfurter.dev/v2/rates?base=USD&quotes=KRW  → [{"date","base","quote","rate"}]
 """
@@ -54,7 +58,7 @@ import os
 import time
 
 from _util import (
-    ETF_URL, KST, STOCK_URL, Stop, _SECRETS, data_go_kr_all, find_latest_base_date, get_data_go_kr_key,
+    DATA_DIR, ETF_URL, KST, STOCK_URL, Stop, _SECRETS, data_go_kr_all, find_latest_base_date, get_data_go_kr_key,
     has_key, load_env, load_json, norm_code, now_kst, peek, run, save_json, to_date, to_number, update_meta,
 )
 
@@ -75,7 +79,8 @@ US_OPEN, US_CLOSE = dt.time(9, 30), dt.time(16, 0)        # 미국 정규장 (�
 # 1년 그래프(data/history.json): 종가를 하루 한 점씩 붙이고, 1년보다 오래된 점은 뺀다
 HISTORY_DAYS = 366
 HISTORY_GAP_LIMIT = 45             # 국내 빈 구간을 채우는 최대 일수 (이보다 길면 API 호출이 너무 많아 채우지 않음)
-HISTORY_SOURCE = "야후 파이낸스(2026-11-13까지, 비공식) + 그 뒤 종가: 금융위원회 시세(국내) · Finnhub(미국)"
+HISTORY_SOURCE = "국내: 금융위원회 시세(공공데이터포털) · 해외: 야후 파이낸스(2026-11-13까지, 비공식) 그 뒤 Finnhub"
+OHLCV_SOURCE = "금융위원회 주식시세정보·증권상품시세정보 (공공데이터포털)"
 
 # 직전 파일과 비교할 때 보는 값 (시각만 바뀐 것은 "변동 없음")
 COMPARE_FIELDS = ("price", "dailyChangePct", "yearlyChangePct", "price_kind", "base_date", "close_local", "fx_rate", "stale")
@@ -211,6 +216,7 @@ def update_kr(items, market, latest_ymd):
             "dailyChangePct": to_number(row.get("fltRt")),
             "yearlyChangePct": yearly,
             "year_ago": {"date": year_date, "close": year_close} if year_close else None,
+            "volume": to_number(row.get("trqu")), "trade_value": to_number(row.get("trPrc")),
             "market_cap": to_number(row.get("mrktTotAmt")),
             "listed_shares": shares if shares else item.get("listed_shares"),
             "listed_shares_date": to_date(row.get("basDt")) if shares else item.get("listed_shares_date"),
@@ -362,6 +368,106 @@ def update_history(items, market, history):
 
 
 # ---------------------------------------------------------------------------
+# 캔들 차트 (data/ohlcv/{종목코드}.json)
+# ---------------------------------------------------------------------------
+def ohlcv_row(day, row):
+    """금융위원회 시세 한 줄 → [날짜, 시, 고, 저, 종, 거래량]. 거래가 없던 날(시가 0)이나 빈 값은 None"""
+    values = [to_number((row or {}).get(k)) for k in ("mkp", "hipr", "lopr", "clpr")]
+    volume = to_number((row or {}).get("trqu"))
+    if volume is None or any(not v or v <= 0 for v in values):
+        return None
+    return [day] + [round(v) for v in values] + [int(volume)]
+
+
+def save_ohlcv(code, rows):
+    """한 종목 파일 저장 (한 줄에 하루씩 — 커밋에서 바뀐 날만 보이게)"""
+    folder = DATA_DIR / "ohlcv"
+    folder.mkdir(exist_ok=True)
+    head = {"id": code, "currency": "KRW", "as_of": rows[-1][0], "source": OHLCV_SOURCE}
+    body = ",\n".join("  " + json.dumps(r, ensure_ascii=False) for r in rows)
+    text = json.dumps(head, ensure_ascii=False)[:-1] + ', "rows": [\n' + body + "\n]}\n"
+    (folder / f"{code}.json").write_text(text, encoding="utf-8")
+
+
+def fetch_year(key, item):
+    """한 종목의 최근 1년 일별 시세 → (캔들 줄, 종가 점). 종가 점에는 거래가 없던 날도 들어간다(거래 멈춤을 알아보려고)"""
+    end = dt.date.fromisoformat(item["base_date"])
+    begin = end - dt.timedelta(days=HISTORY_DAYS)
+    url = ETF_URL if item.get("type") == "etf" else STOCK_URL
+    query = {"serviceKey": key, "resultType": "json", "likeSrtnCd": item["id"],
+             "beginBasDt": ymd(begin), "endBasDt": ymd(end + dt.timedelta(days=1))}      # endBasDt 는 '그날 앞까지'
+    candles, closes = {}, {}
+    for row in data_go_kr_all(url, query, f"1년 시세({item['name']})", page_size=1000):
+        day = to_date(row.get("basDt"))
+        if norm_code(row.get("srtnCd")) != item["id"] or not day:
+            continue
+        close = to_number(row.get("clpr"))
+        if close and close > 0:
+            closes[day] = round(close)
+        candle = ohlcv_row(day, row)
+        if candle:
+            candles[day] = candle
+    return [candles[d] for d in sorted(candles)], [[d, closes[d]] for d in sorted(closes)]
+
+
+def backfill(items, key, history, dry_run=False):
+    """캔들 파일이 없는 국내 종목의 1년치를 받는다 → 바뀐 종목 수. 한 종목이 실패해도 시세 갱신은 계속한다"""
+    by_id = {h.get("id"): h for h in (history or {}).get("items", [])}
+    made = 0
+    for item in items:
+        path = DATA_DIR / "ohlcv" / f"{item['id']}.json"
+        if item.get("type") not in KR_TYPES or not item.get("base_date") or path.exists():
+            continue
+        try:
+            candles, closes = fetch_year(key, item)
+        except Stop as e:
+            print(f"  [건너뜀] {item['name']} 1년 시세: {str(e).splitlines()[0]}")
+            continue
+        if len(candles) >= 5 and not dry_run:
+            save_ohlcv(item["id"], candles)
+        if len(candles) >= 5:
+            made += 1
+        h = by_id.get(item["id"])
+        if h is not None and len(closes) >= 0.8 * len(h.get("points") or []) and not dry_run:
+            h["points"] = closes                       # 야후에서 받았던 예전 기록을 공식 종가로 바꾼다
+        time.sleep(0.2)
+    return made
+
+
+def update_ohlcv(items, market, dry_run=False):
+    """이미 있는 국내 캔들 파일에 빈 거래일을 붙인다 → 바뀐 종목 수"""
+    changed = 0
+    for item in items:
+        path = DATA_DIR / "ohlcv" / f"{item['id']}.json"
+        if item.get("type") not in KR_TYPES or item.get("stale") or not item.get("base_date") or not path.exists():
+            continue
+        data = json.loads(path.read_text(encoding="utf-8"))
+        rows = {r[0]: r for r in data.get("rows") or []}
+        if not rows:
+            continue
+        last = max(rows)
+        start, end = dt.date.fromisoformat(last) + dt.timedelta(days=1), dt.date.fromisoformat(item["base_date"])
+        if start > end or (end - start).days > HISTORY_GAP_LIMIT:
+            continue
+        added = 0
+        d = start
+        while d <= end:
+            if d.weekday() < 5:
+                row = ohlcv_row(d.isoformat(), market.rows(ymd(d)).get(item["id"]))
+                if row:
+                    rows[row[0]] = row
+                    added += 1
+            d += dt.timedelta(days=1)
+        if not added:
+            continue
+        changed += 1
+        cut = (dt.date.fromisoformat(max(rows)) - dt.timedelta(days=HISTORY_DAYS)).isoformat()
+        if not dry_run:
+            save_ohlcv(item["id"], [rows[k] for k in sorted(rows) if k >= cut])
+    return changed
+
+
+# ---------------------------------------------------------------------------
 # 저장
 # ---------------------------------------------------------------------------
 def set_output(name, value):
@@ -437,7 +543,17 @@ def main():
     if history_changed:
         print(f"  1년 그래프: {history_changed}개 종목에 종가를 붙였어요.")
 
-    if snapshot(items) == before and not history_changed and not args.dry_run:
+    ohlcv_changed = update_ohlcv(items, market, args.dry_run) if market else 0
+    if ohlcv_changed:
+        print(f"  캔들 차트: {ohlcv_changed}개 종목에 하루치를 붙였어요.")
+    if market:
+        made = backfill(items, market.key, history, args.dry_run)
+        if made:
+            print(f"  캔들 차트: {made}개 종목의 1년치를 공식 시세로 새로 받았어요.")
+            ohlcv_changed += made
+            history_changed += made
+
+    if snapshot(items) == before and not history_changed and not ohlcv_changed and not args.dry_run:
         print("\n[완료] 직전 파일과 시세가 같아서 저장하지 않았어요.")
         return
 
@@ -466,8 +582,8 @@ def main():
         extra = {k: v for k, v in history.items() if k not in ("as_of", "source", "items")}
         save_json("history", last_day, HISTORY_SOURCE, history["items"], **extra)
         update_meta("history", HISTORY_SOURCE, KR_SOURCE_URL, last_day, len(history["items"]),
-                    "최근 1년 종가 기록(그래프용). 2026-11-13까지는 야후 파이낸스에서 며칠 간격으로 솎아 낸 값, "
-                    "그 뒤는 자동 갱신이 종가를 하루 한 점씩 붙인 값. 해외 리츠는 달러 기준.")
+                    "최근 1년 종가 기록(그래프용). 국내는 금융위원회 시세의 일별 종가, "
+                    "해외는 2026-11-13까지 야후 파이낸스(비공식)에서 며칠 간격으로 솎아 낸 달러 값.")
         print(f"[성공] data/history.json 저장 (마지막 날 {last_day})")
 
 

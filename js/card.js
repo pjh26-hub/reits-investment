@@ -431,6 +431,10 @@
 
   function start() {
     Common.initPage({ active: "card", sources: ["reits", "prices", "dividends", "metrics"] });
+    // 리츠 상세 화면의 "이미지 카드 만들기"에서 온 경우: ?id=종목코드&target=타깃
+    var fromTarget = /[?&]target=(\w+)/.exec(window.location.search);
+    if (fromTarget && TEMPLATES[fromTarget[1]]) { state.target = fromTarget[1]; }
+    state.productKey = Common.getQueryId() || state.productKey;
     renderTargets();
     Common.loadAll(["reits", "metrics", "prices", "dividends", "history", "meta"]).then(function (data) {
       state.products = Common.buildProducts(data);

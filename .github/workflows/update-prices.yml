@@ -54,6 +54,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/prices.json data/history.json data/meta.json
+          if [ -d data/ohlcv ]; then git add data/ohlcv; fi     # 캔들 차트 파일 (아직 없으면 건너뜀)
           if git diff --cached --quiet; then
             echo "바뀐 시세가 없어서 커밋하지 않아요."
             exit 0

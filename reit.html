@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>리츠 자세히 보기 | 리츠 투자</title>
-  <meta name="description" content="리츠 한 종목의 운용사, 가진 건물과 비율, 숫자, 공시·리포트 자료를 한 화면에서">
-  <link rel="stylesheet" href="css/style.css?v=20261128d">
+  <meta name="description" content="리츠 한 종목의 마케팅 보드(타깃·광고 시안·포지셔닝 맵)와 차트, 배당, 가진 건물, 공시 자료를 한 화면에서">
+  <link rel="stylesheet" href="css/style.css?v=20261130b">
   <!-- 가진 건물 지도: 국내 리츠는 카카오맵(js/common.js 가 불러옴), 해외 리츠는 Leaflet + OpenStreetMap -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <style>
@@ -14,7 +14,6 @@
     .reit-back:hover { color: var(--color-text); }
     .reit-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
     .reit-amc-line { margin-top: var(--space-2); font-size: var(--fs-sm); color: var(--color-text-sub); }
-    .reit-price-box { display: grid; gap: var(--space-4); grid-template-columns: 1fr; }
     .reit-price { font-size: var(--fs-mobile-hero); font-weight: 800; letter-spacing: var(--tracking-hero); line-height: 1.1; }
     @media (min-width: 720px) { .reit-price { font-size: var(--fs-hero); } }
     .reit-change { font-size: var(--fs-md); font-weight: 700; }
@@ -99,86 +98,479 @@
     /* 자료 링크 카드 */
     .reit-doc { display: flex; flex-direction: column; gap: var(--space-2); }
     .reit-doc .btn { align-self: flex-start; }
+
+    /* ------------------------------------------------------------------
+       판(board) 배치: 탭 + 패널. 넓은 화면은 3칸, 중간은 2칸, 폰은 1칸
+       ------------------------------------------------------------------ */
+    .reit-wide { max-width: var(--max-width-wide); padding-top: var(--space-4); }
+    .reit-has-ticker .site-header .container, .reit-has-ticker .site-footer .container { max-width: var(--max-width-wide); }
+    .reit-top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); }
+    .reit-id { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+    .reit-logo { flex: none; display: grid; place-items: center; width: var(--dim-48); height: var(--dim-48); border-radius: var(--radius-sm); background: var(--color-primary); color: var(--color-on-primary); font-size: var(--fs-lg); font-weight: 800; }
+    .reit-id .page-title { margin: 0; font-size: var(--fs-lg); }
+    .reit-id .reit-price { font-size: var(--fs-price); }
+    .reit-id .reit-price-sub { margin-top: 0; }
+    .reit-stats { display: flex; gap: var(--space-5); flex: 1 1 0; min-width: min(100%, var(--dim-320)); overflow-x: auto; scrollbar-width: none; padding: var(--space-1) 0; }
+    .reit-stats::-webkit-scrollbar { display: none; }
+    .reit-stat { flex: none; display: flex; flex-direction: column; gap: var(--dim-2); padding-right: var(--space-5); border-right: var(--dim-1) solid var(--color-line); white-space: nowrap; }
+    .reit-stat:last-child { border-right: 0; }
+    .reit-stat-k { font-size: var(--fs-xs); color: var(--color-text-sub); }
+    .reit-stat-v { font-size: var(--fs-sm); font-weight: 700; display: flex; align-items: center; gap: var(--space-2); }
+    .reit-stat-v.is-point { color: var(--color-primary); }
+    .reit-range { position: relative; display: inline-block; width: var(--dim-68); height: var(--dim-3); border-radius: var(--dim-999); background: var(--color-line); }
+    .reit-range i { position: absolute; top: 50%; width: var(--dim-8); height: var(--dim-8); border-radius: 50%; background: var(--color-good); transform: translate(-50%, -50%); }
+    .reit-switch { width: auto; max-width: var(--dim-250); min-height: var(--dim-36); padding: 0 var(--space-3); font-size: var(--fs-sm); }
+    .reit-crumb { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-3); }
+
+    .reit-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+    .reit-tabs { display: flex; gap: var(--space-1); overflow-x: auto; scrollbar-width: none; }
+    .reit-tabs::-webkit-scrollbar { display: none; }
+    .reit-tab { flex: none; min-height: var(--dim-44); padding: 0 var(--space-4); border: 0; border-radius: var(--dim-999); background: transparent; color: var(--color-text-sub); font-size: var(--fs-md); font-weight: 700; cursor: pointer; }
+    .reit-tab:hover { color: var(--color-text); }
+    .reit-tab.is-active { background: var(--color-surface-2); color: var(--color-text); }
+    .reit-edit-wrap { position: relative; flex: none; }
+    .reit-edit-btn { min-height: var(--dim-36); padding: 0 var(--space-3); border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--color-text-sub); font-size: var(--fs-sm); font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .reit-edit-btn:hover { color: var(--color-text); background: var(--color-surface-2); }
+    .reit-edit-box { position: absolute; z-index: 30; right: 0; top: 100%; display: grid; gap: var(--space-2); width: var(--dim-250); padding: var(--space-4); border: var(--dim-1) solid var(--color-line); border-radius: var(--radius); background: var(--color-surface-2); box-shadow: 0 var(--dim-8) var(--dim-20) var(--color-tooltip-shadow); }
+    .reit-edit-title { font-size: var(--fs-sm); font-weight: 800; }
+    .reit-edit-row { display: flex; align-items: center; gap: var(--space-2); font-size: var(--fs-sm); cursor: pointer; }
+    @media (max-width: 639px) { .reit-edit-wrap { display: none; } .reit-tab { padding: 0 var(--space-3); font-size: var(--fs-sm); } }
+
+    .reit-board { display: grid; gap: var(--space-3); grid-template-columns: minmax(0, 1fr); align-items: start; }
+    .reit-col { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+    @media (min-width: 900px) { .reit-board { grid-template-columns: repeat(2, minmax(0, 1fr)); } .reit-col--last { grid-column: 1 / -1; } }
+    @media (min-width: 1240px) {
+      .reit-board { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.2fr) minmax(0, 1fr); }
+      .reit-board--2 { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+      .reit-col--last { grid-column: auto; }
+    }
+    .reit-board--docs { grid-template-columns: minmax(0, 1fr); }
+    /* 좁은 화면: 누구에게 → 시안 → 투표 → 차트 순서로 (칸을 풀고 패널 순서를 직접 정한다) */
+    @media (max-width: 899px) {
+      .reit-board[data-board="mk"] > .reit-col { display: contents; }
+      [data-panel="who"] { order: 1; } [data-panel="studio"] { order: 2; } [data-panel="vote"] { order: 3; }
+      [data-board="mk"] .reit-chart-slot { order: 4; min-width: 0; } [data-panel="map"] { order: 5; } [data-panel="cal"] { order: 6; }
+      [data-panel="swot"] { order: 7; } [data-panel="fourp"] { order: 8; }
+    }
+    @media (min-width: 900px) and (max-width: 1239px) {
+      .reit-board[data-board="mk"] > .reit-col--last { order: -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    }
+    .reit-chart-slot:empty { display: none; }
+    .reit-panel { min-width: 0; border: var(--dim-1) solid var(--color-line); border-radius: var(--radius); background: var(--color-surface); }
+    .reit-panel.is-off { display: none; }
+    .reit-panel.is-dragging { opacity: 0.45; }
+    .reit-panel-head { display: flex; align-items: center; gap: var(--space-2); min-height: var(--dim-48); padding: 0 var(--space-4); border-bottom: var(--dim-1) solid var(--color-line); }
+    .reit-panel-title { flex: none; padding: var(--space-1) var(--space-3); border-radius: var(--dim-10); background: var(--color-surface-2); font-size: var(--fs-sm); font-weight: 700; letter-spacing: 0; }
+    .reit-panel-sub { min-width: 0; font-size: var(--fs-xs); color: var(--color-text-sub); }
+    .reit-grip { display: none; border: 0; padding: var(--space-1); background: transparent; color: var(--color-text-sub); font-size: var(--fs-sm); line-height: 1; cursor: grab; }
+    @media (min-width: 900px) and (hover: hover) { .reit-grip { display: inline-block; } }
+    .reit-panel-body { padding: var(--space-4); }
+    .reit-panel-body > * + * { margin-top: var(--space-3); }
+    .reit-panel-body .stack > * + * { margin-top: var(--space-3); }
+    .reit-panel .card { background: var(--color-surface-2); padding: var(--space-4); }
+    .reit-panel .grid-2, .reit-panel .grid-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--dim-250)), 1fr)); }
+    .reit-panel .card-title { font-size: var(--fs-md); }
+    .reit-panel .translated { font-size: var(--fs-md); }
+    .reit-panel .reit-cal { grid-template-columns: repeat(auto-fill, minmax(var(--dim-68), 1fr)); }
+    .reit-panel .reit-pie-wrap { grid-template-columns: minmax(0, 1fr); }
+    .reit-top .label-risk { font-size: var(--fs-sm); padding: var(--dim-2) var(--space-2); }
+    .reit-daily-wrap { max-height: var(--dim-360); overflow: auto; }
+    .reit-daily { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+    .reit-daily th { position: sticky; top: 0; background: var(--color-surface); color: var(--color-text-sub); font-size: var(--fs-xs); font-weight: 600; }
+    .reit-daily th, .reit-daily td { padding: var(--space-2); border-bottom: var(--dim-1) solid var(--color-line); text-align: right; white-space: nowrap; }
+    .reit-daily th:first-child, .reit-daily td:first-child { text-align: left; white-space: normal; }
+
+    /* 차트 패널 */
+    .reit-seg { display: inline-flex; padding: var(--dim-3); border-radius: var(--dim-10); background: var(--color-surface-2); }
+    .reit-seg--wide { display: flex; }
+    .reit-seg-btn { min-height: var(--dim-30); padding: 0 var(--space-3); border: 0; border-radius: var(--dim-8); background: transparent; color: var(--color-text-sub); font-size: var(--fs-xs); font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .reit-seg--wide .reit-seg-btn { flex: 1 1 0; min-height: var(--dim-36); padding: 0 var(--space-1); white-space: normal; line-height: 1.2; }
+    .reit-seg-btn:hover { color: var(--color-text); }
+    .reit-seg-btn.is-active { background: var(--color-line); color: var(--color-text); }
+    .reit-ct-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+    .reit-ma { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); }
+    .reit-ma-label { font-size: var(--fs-xs); color: var(--color-text-sub); }
+    .reit-ma-btn { display: inline-flex; align-items: center; gap: var(--space-1); min-height: var(--dim-28); padding: 0 var(--space-2); border: 0; border-radius: var(--dim-8); background: transparent; color: var(--color-text-sub); font-size: var(--fs-xs); opacity: 0.5; cursor: pointer; }
+    .reit-ma-btn.is-active { opacity: 1; color: var(--color-text); }
+    .reit-ma-dot { width: var(--dim-8); height: var(--dim-8); border-radius: 50%; }
+    .reit-ct-read { display: flex; flex-wrap: wrap; align-content: flex-start; gap: var(--dim-2) var(--space-3); margin-top: var(--space-3); min-height: var(--dim-40); font-size: var(--fs-xs); color: var(--color-text-sub); }
+    .reit-ct-read b { color: var(--color-text); font-weight: 700; }
+    .reit-ct-plot { width: 100%; min-height: var(--dim-360); margin-top: var(--space-2); touch-action: pan-y; }
+    .reit-ct-plot img, .reit-ct-plot canvas, .reit-ct-plot svg { max-width: none; }
+    .reit-ct-src { margin-top: var(--space-2); }
+    .reit-chart-links { flex: none; margin-left: auto; }
+    .reit-now { font-size: var(--fs-xs); font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .reit-tv-box { height: var(--dim-480); }
+    .reit-tv-box .source-note { text-align: left; }
+    @media (max-width: 639px) { .reit-panel[data-panel="chart"] .reit-panel-head { flex-wrap: wrap; padding: var(--space-2) var(--space-4); } }
+    .reit-ct-src a { color: var(--color-text-sub); }
+
+    /* 마케팅 패널 (접두어 mk-) */
+    .mk-who-list { display: grid; gap: var(--space-2); }
+    .mk-who-row { display: grid; gap: var(--space-2); width: 100%; padding: var(--space-3); border: var(--dim-1) solid transparent; border-radius: var(--radius-sm); background: var(--color-surface-2); color: inherit; text-align: left; cursor: pointer; }
+    .mk-who-row:hover { border-color: var(--color-line); }
+    .mk-who-row.is-active { border-color: var(--color-primary); background: var(--color-primary-soft); }
+    .mk-who-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-size: var(--fs-md); }
+    .mk-who-score { margin-left: auto; font-size: var(--fs-lg); font-weight: 800; }
+    .mk-tag { padding: var(--dim-2) var(--space-2); border-radius: var(--dim-6); background: var(--color-primary); color: var(--color-on-primary); font-size: var(--fs-xxs); font-weight: 700; }
+    .mk-bar { display: block; height: var(--dim-6); border-radius: var(--dim-999); background: var(--color-line); overflow: hidden; }
+    .mk-bar i { display: block; height: 100%; border-radius: var(--dim-999); background: var(--color-primary); }
+    .mk-who-why { font-size: var(--fs-xs); line-height: 1.5; color: var(--color-text-sub); }
+    .mk-persona { display: grid; gap: var(--space-2); margin-bottom: 0; }
+    .mk-persona > div { display: grid; grid-template-columns: var(--dim-90) minmax(0, 1fr); gap: var(--space-2); font-size: var(--fs-sm); }
+    .mk-persona dt { color: var(--color-text-sub); }
+    .mk-persona dd { margin: 0; font-weight: 700; }
+
+    .mk-studio { display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 1fr); }
+    .mk-stage { display: grid; place-items: center; min-height: var(--dim-480); padding: var(--space-4); border-radius: var(--radius); background: radial-gradient(var(--dim-480) var(--dim-320) at 30% 0%, var(--color-hero-blue-glow), transparent 70%), var(--color-bg); }
+    .mk-stage.is-blocked { outline: var(--dim-2) solid var(--color-risk); }
+    .mk-side { display: grid; gap: var(--space-2); align-content: start; }
+    .mk-side .chip { min-height: var(--dim-30); padding: 0 var(--space-3); font-size: var(--fs-xs); }
+    .mk-side .field-label { margin: var(--space-1) 0 0; }
+    .mk-edit { min-height: var(--dim-68); font-weight: 700; }
+    .mk-phone { position: relative; display: flex; flex-direction: column; gap: var(--space-2); width: 100%; max-width: var(--dim-300); padding: var(--space-3); border: var(--dim-1) solid var(--color-line); border-radius: var(--dim-28); background: var(--color-surface); box-shadow: 0 var(--dim-8) var(--dim-32) var(--color-tooltip-shadow); }
+    .mk-acc { display: flex; align-items: center; gap: var(--space-2); font-size: var(--fs-xs); color: var(--color-text-sub); }
+    .mk-acc b { color: var(--color-text); }
+    .mk-ava { flex: none; display: inline-grid; place-items: center; width: var(--dim-28); height: var(--dim-28); border-radius: 50%; background: var(--color-primary); color: var(--color-on-primary); font-size: var(--fs-xs); font-weight: 800; }
+    .mk-feed-img { display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-2); min-height: var(--dim-320); padding: var(--space-4); border-radius: var(--radius-sm); background: linear-gradient(160deg, var(--color-primary) 0%, var(--color-primary-soft) 55%, var(--color-bg) 100%); }
+    .mk-feed-kicker { margin-bottom: auto; font-size: var(--fs-xs); font-weight: 700; }
+    .mk-feed-head, .mk-story-head { font-size: var(--fs-section); font-weight: 800; line-height: 1.35; letter-spacing: var(--tracking-card); }
+    .mk-sub { font-size: var(--fs-sm); font-weight: 600; line-height: 1.45; }
+    .mk-legal { display: block; font-size: var(--fs-xxs); line-height: 1.45; color: var(--color-text-sub); font-weight: 500; }
+    .mk-feed-img .mk-legal, .mk-phone--story .mk-legal { color: var(--color-text); opacity: 0.8; }
+    .mk-feed-cta { display: flex; justify-content: space-between; padding: var(--space-2) var(--space-3); border-radius: var(--dim-8); background: var(--color-surface-2); font-size: var(--fs-xs); font-weight: 700; }
+    .mk-feed-icons { font-size: var(--fs-md); letter-spacing: var(--tracking-step); color: var(--color-text-sub); }
+    .mk-phone--story { min-height: var(--dim-480); max-width: var(--dim-250); padding: var(--space-4); background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-primary-soft) 45%, var(--color-primary) 140%); }
+    .mk-story-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-1); }
+    .mk-story-bar i { height: var(--dim-3); border-radius: var(--dim-999); background: var(--color-text); opacity: 0.35; }
+    .mk-story-bar i:first-child { opacity: 1; }
+    .mk-phone--story .mk-acc { margin-bottom: auto; }
+    .mk-cta { align-self: center; margin-top: var(--space-2); padding: var(--space-2) var(--space-5); border-radius: var(--dim-999); background: var(--color-text); color: var(--color-bg); font-size: var(--fs-sm); font-weight: 800; }
+    .mk-phone--chat { background: var(--color-label); }
+    .mk-chat-date { text-align: center; font-size: var(--fs-xxs); color: var(--color-text-sub); }
+    .mk-chat-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-2); }
+    .mk-chat-name { font-size: var(--fs-xs); color: var(--color-text-sub); }
+    .mk-bubble { width: fit-content; margin-top: var(--space-1); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); background: var(--color-surface-2); font-size: var(--fs-sm); }
+    .mk-card { margin-top: var(--space-2); border-radius: var(--radius-sm); background: var(--color-surface-2); overflow: hidden; }
+    .mk-card-img { display: flex; align-items: flex-end; min-height: var(--dim-160); padding: var(--space-3); background: linear-gradient(160deg, var(--color-gold), var(--color-accent)); color: var(--color-bg); font-size: var(--fs-lg); font-weight: 800; line-height: 1.35; }
+    .mk-card-body { display: grid; gap: var(--space-2); padding: var(--space-3); font-size: var(--fs-sm); }
+    .mk-card-btn { padding: var(--space-2); border-radius: var(--dim-8); background: var(--color-line); text-align: center; font-size: var(--fs-xs); font-weight: 700; }
+    .mk-ooh { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: var(--dim-480); }
+    .mk-ooh-sky { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-2); width: 100%; height: var(--dim-90); opacity: 0.6; }
+    .mk-ooh-sky i { flex: 1; background: var(--color-surface-2); border-radius: var(--dim-6) var(--dim-6) 0 0; }
+    .mk-ooh-sky i:nth-child(1) { height: 55%; } .mk-ooh-sky i:nth-child(2) { height: 92%; } .mk-ooh-sky i:nth-child(3) { height: 40%; } .mk-ooh-sky i:nth-child(4) { height: 76%; } .mk-ooh-sky i:nth-child(5) { height: 60%; }
+    .mk-ooh-screen { z-index: 1; display: grid; gap: var(--space-2); width: 100%; padding: var(--space-5); border: var(--dim-6) solid var(--color-line); border-radius: var(--radius-sm); background: linear-gradient(135deg, var(--color-primary-soft), var(--color-primary)); box-shadow: 0 0 var(--dim-40) var(--color-hero-blue-glow); }
+    .mk-ooh-place { font-size: var(--fs-xs); font-weight: 700; }
+    .mk-ooh-head { font-size: var(--fs-mobile-page); font-weight: 800; line-height: 1.3; }
+    .mk-ooh-screen .mk-legal { color: var(--color-text); opacity: 0.85; }
+    .mk-ooh-pole { width: var(--dim-20); height: var(--dim-56); background: var(--color-line); }
+    .mk-check { padding: var(--space-3); border-radius: var(--radius-sm); background: var(--color-surface-2); font-size: var(--fs-xs); line-height: 1.7; }
+    .mk-check ul { margin: var(--space-1) 0 0; padding: 0; list-style: none; }
+    .mk-check-title { font-size: var(--fs-sm); font-weight: 800; }
+    .mk-check .is-pass { color: var(--color-good); }
+    .mk-check li.is-pass { color: var(--color-text-sub); }
+    .mk-check .is-fail { color: var(--color-risk); font-weight: 700; }
+
+    .mk-vote-q { font-size: var(--fs-md); font-weight: 800; }
+    .mk-vote-row { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); width: 100%; min-height: var(--dim-68); padding: var(--space-3); border: var(--dim-1) solid var(--color-line); border-radius: var(--radius-sm); background: transparent; color: inherit; text-align: left; overflow: hidden; cursor: pointer; }
+    .mk-vote-row:hover { border-color: var(--color-text-sub); }
+    .mk-vote-row.is-win { border-color: var(--color-primary); }
+    .mk-vote-fill { position: absolute; inset: 0 auto 0 0; background: var(--color-primary-soft); transition: width 0.25s; }
+    .mk-vote-k, .mk-vote-t, .mk-vote-n { position: relative; }
+    .mk-vote-k { font-size: var(--fs-lg); font-weight: 800; color: var(--color-primary); }
+    .mk-vote-t { font-size: var(--fs-sm); font-weight: 700; line-height: 1.45; }
+    .mk-vote-n { display: flex; flex-direction: column; align-items: flex-end; font-weight: 800; }
+    .mk-vote-n small { font-size: var(--fs-xxs); font-weight: 500; color: var(--color-text-sub); }
+
+    .mk-axes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+    .mk-select { min-height: var(--dim-40); padding: 0 var(--space-3); font-size: var(--fs-sm); }
+    .mk-map-wrap { position: relative; }
+    .mk-map-svg { display: block; width: 100%; height: auto; }
+    .mk-grid { stroke: var(--color-label); stroke-width: 1; }
+    .mk-mid { stroke: var(--color-text-sub); stroke-width: 1; stroke-dasharray: 4 4; opacity: 0.6; }
+    .mk-tick { fill: var(--color-text-sub); font-size: var(--fs-xxs); }
+    .mk-axis { fill: var(--color-text-sub); font-size: var(--fs-xs); font-weight: 700; }
+    /* 좁은 화면에서는 그림이 작아지므로 글자를 키운다 */
+    @media (max-width: 639px) { .mk-tick, .mk-axis { font-size: var(--fs-lg); } .mk-me-label { font-size: var(--fs-section) !important; } .mk-dot { r: 8; } .mk-pt.is-me .mk-dot { r: 13; } }
+    .mk-hit { fill: transparent; }
+    .mk-dot { fill: var(--chart-other); stroke: var(--color-surface); stroke-width: 2; }
+    .mk-pt.is-same .mk-dot { fill: var(--color-text); }
+    .mk-pt.is-me .mk-dot { fill: var(--color-primary); }
+    .mk-pt.is-over .mk-dot { stroke: var(--color-gold); }
+    .mk-pt:hover .mk-dot, .mk-pt:focus-visible .mk-dot { stroke: var(--color-text); }
+    .mk-me-label { fill: var(--color-text); font-size: var(--fs-sm); font-weight: 800; paint-order: stroke; stroke: var(--color-surface); stroke-width: 4; pointer-events: none; }
+    .mk-legend { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin: 0; padding: 0; list-style: none; font-size: var(--fs-xs); color: var(--color-text-sub); }
+    .mk-legend li { display: inline-flex; align-items: center; gap: var(--space-1); }
+    .mk-legend i { flex: none; width: var(--dim-10); height: var(--dim-10); border-radius: 50%; background: var(--chart-other); }
+    .mk-legend i.is-me, .mk-legend i.is-div { background: var(--color-primary); }
+    .mk-legend i.is-same { background: var(--color-text); }
+    .mk-legend i.is-over { background: transparent; border: var(--dim-2) solid var(--color-gold); }
+    .mk-legend i.is-mom { background: var(--color-gold); }
+    .mk-say { font-size: var(--fs-sm); line-height: 1.6; }
+    .mk-table summary { font-size: var(--fs-xs); color: var(--color-text-sub); cursor: pointer; }
+
+    .mk-cal { display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fill, minmax(var(--dim-68), 1fr)); }
+    .mk-cal-cell { display: flex; flex-direction: column; gap: var(--dim-2); min-height: var(--dim-68); padding: var(--space-2); border: var(--dim-1) solid var(--color-line); border-radius: var(--radius-sm); font-size: var(--fs-xxs); line-height: 1.35; }
+    .mk-cal-cell.is-div { border-color: var(--color-primary); background: var(--color-primary-soft); }
+    .mk-cal-cell.is-now .mk-cal-m { color: var(--color-text); }
+    .mk-cal-m { font-weight: 700; color: var(--color-text-sub); }
+    .mk-cal-t { font-weight: 700; color: var(--color-primary); }
+    .mk-cal-s { font-weight: 700; color: var(--color-gold); }
+
+    .mk-swot { display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--dim-180)), 1fr)); }
+    .mk-swot-cell { padding: var(--space-3); border-radius: var(--radius-sm); background: var(--color-surface-2); border-top: var(--dim-3) solid var(--color-line); }
+    .mk-swot--s { border-top-color: var(--color-good); }
+    .mk-swot--w { border-top-color: var(--color-risk); }
+    .mk-swot--o { border-top-color: var(--color-primary); }
+    .mk-swot--t { border-top-color: var(--color-gold); }
+    .mk-swot-k { font-size: var(--fs-sm); color: var(--color-text-sub); }
+    .mk-swot-k b { color: var(--color-text); font-size: var(--fs-md); }
+    .mk-swot ul { margin: var(--space-2) 0 0; padding-left: var(--indent-list); font-size: var(--fs-xs); line-height: 1.6; }
+    .mk-4p { display: grid; gap: var(--space-3); margin: 0; }
+    .mk-4p > div { display: grid; grid-template-columns: var(--dim-90) minmax(0, 1fr); gap: var(--space-3); }
+    .mk-4p dt { display: flex; flex-direction: column; font-size: var(--fs-sm); }
+    .mk-4p dt span { font-size: var(--fs-xxs); color: var(--color-text-sub); }
+    .mk-4p dd { margin: 0; font-size: var(--fs-sm); line-height: 1.55; overflow-wrap: anywhere; }
+
+    /* 광고 발표 자료 한 장 */
+    .reit-bar { flex-wrap: wrap; }
+    .reit-tabs { flex: 1 1 auto; min-width: 0; }
+    .reit-brief-btn { min-height: var(--dim-40); }
+    .brief { position: fixed; z-index: 55; inset: 0; display: grid; place-items: center; padding: var(--space-4); background: var(--color-tooltip-shadow); -webkit-backdrop-filter: blur(var(--dim-6)); backdrop-filter: blur(var(--dim-6)); overflow: auto; }
+    .brief-box { width: min(100%, var(--max-width)); padding: var(--space-4); border: var(--dim-1) solid var(--color-line); border-radius: var(--radius); background: var(--color-surface); }
+    .brief-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+    .brief-title { margin-right: var(--space-3); font-size: var(--fs-md); font-weight: 800; }
+    .brief-targets { flex: 1 1 auto; }
+    .brief-gap { width: var(--space-3); }
+    .brief-canvas { display: block; width: 100%; height: auto; margin: var(--space-3) 0; border-radius: var(--radius-sm); background: var(--color-bg); }
+    .brief-open { overflow: hidden; }
+
+    /* 화면 아래 전광판 (PC 에서만) */
+    .reit-ticker { display: none; }
+    @media (min-width: 900px) {
+      .reit-ticker:not(.is-hidden) { position: fixed; z-index: 35; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: var(--space-4); height: var(--dim-40); padding: 0 var(--space-4); border-top: var(--dim-1) solid var(--color-line); background: var(--color-footer-bg); font-size: var(--fs-xs); }
+      .reit-has-ticker .site-footer { padding-bottom: var(--dim-40); }
+    }
+    .reit-tick-label { flex: none; font-weight: 800; }
+    .reit-tick-date { flex: none; color: var(--color-text-sub); }
+    .reit-tick-view { flex: 1; min-width: 0; overflow: hidden; }
+    .reit-tick-run { display: inline-flex; white-space: nowrap; animation: reit-tick 70s linear infinite; }
+    .reit-tick-view:hover .reit-tick-run, .reit-tick-run:focus-within { animation-play-state: paused; }
+    .reit-tick { margin-right: var(--space-5); color: var(--color-text-sub); text-decoration: none; }
+    .reit-tick b { color: var(--color-text); font-weight: 700; }
+    .reit-tick:hover { color: var(--color-text); }
+    @keyframes reit-tick { to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) { .reit-tick-run { animation: none; } .reit-tick-view { overflow-x: auto; scrollbar-width: none; } .reit-tick-copy { display: none; } }
   </style>
 </head>
-<body>
+<body class="reit-has-ticker">
   <header id="site-header"></header>
 
-  <main class="container section stack" id="reit-main">
-    <div>
-      <a class="reit-back" href="index.html">← 리츠 목록으로</a>
-    </div>
+  <main class="container section stack reit-wide" id="reit-main">
     <p class="notice" id="reit-loading" role="status">리츠 정보를 불러오는 중이에요...</p>
-    <!-- 아래 내용은 js/reit.js 가 data/*.json 을 읽어서 채운다 -->
+    <!-- 아래 내용은 js/reit.js(정보) · js/reit-chart.js(차트) · js/reit-marketing.js(마케팅) · js/reit-board.js(탭·패널) 가 채운다 -->
     <div class="stack is-hidden" id="reit-body">
-      <div>
-        <div class="chapter"><span class="chapter-tag">DETAIL</span><span class="chapter-name">리츠 자세히 보기</span></div>
-        <div class="reit-head"><h1 class="page-title" id="reit-name">리츠 자세히 보기</h1><span class="badge" id="reit-badge"></span><span id="reit-fav-slot"></span></div>
-        <p class="reit-amc-line" id="reit-amc-line"></p>
-        <p class="lead" id="reit-summary"></p>
+      <div class="reit-crumb">
+        <a class="reit-back" href="index.html">← 리츠 목록으로</a>
+        <select class="select reit-switch" id="reit-switch" aria-label="다른 리츠 보기"></select>
+      </div>
+
+      <div class="reit-top">
+        <div class="reit-id">
+          <span class="reit-logo" id="reit-logo" aria-hidden="true"></span>
+          <div>
+            <div class="reit-head"><h1 class="page-title" id="reit-name">리츠 자세히 보기</h1><span class="badge" id="reit-badge"></span><span id="reit-fav-slot"></span></div>
+            <p class="reit-price" id="reit-price"></p>
+            <p class="reit-price-sub" id="reit-price-sub"></p>
+          </div>
+        </div>
+        <div class="reit-stats" id="reit-stats" tabindex="0" role="group" aria-label="한눈에 보는 숫자"></div>
+        <span class="label-risk">원금 손실 가능</span>
       </div>
       <div class="warn-box is-hidden" id="reit-status" role="alert"></div>
 
-      <section class="card reit-price-box" aria-label="가격">
-        <div>
-          <p class="reit-price" id="reit-price"></p>
-          <p class="reit-price-sub" id="reit-price-sub"></p>
-          <p class="reit-price-sub"><span class="label-risk">원금 손실 가능</span></p>
+      <div class="reit-bar">
+        <div class="reit-tabs" id="reit-tabs" role="tablist" aria-label="화면 고르기"></div>
+        <button type="button" class="btn btn-primary reit-brief-btn" id="reit-brief">발표 자료 한 장</button>
+        <div class="reit-edit-wrap">
+          <button type="button" class="reit-edit-btn" id="reit-edit" aria-expanded="false">패널 편집 ▾</button>
+          <div class="reit-edit-box is-hidden" id="reit-edit-box"></div>
         </div>
-        <div class="reit-chart" id="reit-chart"></div>
-      </section>
-      <div class="reit-actions" id="reit-actions"></div>
+      </div>
 
-      <!-- 배당 달력: 지난 1년 몇 월에 배당이 나왔나 (번호는 js 가 보이는 섹션 순서대로 매김) -->
-      <section class="stack is-hidden" id="reit-div-sec" aria-label="배당 달력">
-        <h2 class="sec-title"><span class="sec-no">01</span> 배당은 언제 나왔나요</h2>
-        <div class="card" id="reit-div"></div>
-        <p class="source-note" id="reit-div-note"></p>
-      </section>
+      <!-- ① 마케팅 보드 -->
+      <div class="reit-board" data-board="mk">
+       <div class="reit-col">
+        <div class="reit-chart-slot" data-chart-slot></div>
+        <section class="reit-panel" data-panel="map" data-title="포지셔닝 맵" aria-label="포지셔닝 맵">
+          <header class="reit-panel-head"><button type="button" class="reit-grip" aria-label="포지셔닝 맵 패널 옮기기" tabindex="-1">⋮⋮</button><h2 class="reit-panel-title">포지셔닝 맵</h2><span class="reit-panel-sub">경쟁 상품 사이에서 우리 자리</span></header>
+          <div class="reit-panel-body">
+            <div class="stack" id="mk-map"></div>
+          </div>
+        </section>
+        <section class="reit-panel" data-panel="cal" data-title="캠페인 달력" aria-label="캠페인 달력">
+          <header class="reit-panel-head"><button type="button" class="reit-grip" aria-label="캠페인 달력 패널 옮기기" tabindex="-1">⋮⋮</button><h2 class="reit-panel-title">캠페인 달력</h2><span class="reit-panel-sub">언제 말할까</span></header>
+          <div class="reit-panel-body">
+            <div class="stack" id="mk-cal"></div>
+          </div>
+        </section>
+       </div>
+       <div class="reit-col">
+        <section class="reit-panel" data-panel="studio" data-title="광고 시안실" aria-label="광고 시안실">
+          <header class="reit-panel-head"><button type="button" class="reit-grip" aria-label="광고 시안실 패널 옮기기" tabindex="-1">⋮⋮</button><h2 class="reit-panel-title">광고 시안실</h2><span class="reit-panel-sub">어디서 · 어떻게 말할까</span></header>
+          <div class="reit-panel-body">
+            <div class="stack" id="mk-studio"></div>
+          </div>
+        </section>
+        <section class="reit-panel" data-panel="vote" data-title="A/B 문구 투표" aria-label="A/B 문구 투표">
+          <header class="reit-panel-head"><button type="button" class="reit-grip" aria-label="A/B 문구 투표 패널 옮기기" tabindex="-1">⋮⋮</button><h2 class="reit-panel-title">A/B 문구 투표</h2><span class="reit-panel-sub">어느 쪽이 더 끌릴까</span></header>
+          <div class="reit-panel-body">
+            <div class="stack" id="mk-vote"></div>
+          </div>
+        </section>
+       </div>
+       <div class="reit-col reit-col--last">
+        <section class="reit-panel" data-panel="who" data-title="누구에게 말할까" aria-label="누구에게 말할까">
+          <header class="reit-panel-head"><button type="button" class="reit-grip" aria-label="누구에게 말할까 패널 옮기기" tabindex="-1">⋮⋮</button><h2 class="reit-panel-title">누구에게 말할까</h2><span class="reit-panel-sub">타깃 3종 메시지 점수</span></header>
+          <div class="reit-panel-body">
+            <div class="stack" id="mk-who"></div>
+          </div>
+        </section>
+        <section class="reit-panel" data-panel="swot" data-title="SWOT" aria-label="SWOT">
+          <header class="reit-panel-head"><button type="button" class="reit-grip" aria-label="SWOT 패널 옮기기" tabindex="-1">⋮⋮</button><h2 class="reit-panel-title">SWOT</h2><span class="reit-panel-sub">데이터로 뽑은 강점 · 약점</span></header>
+          <div class="reit-panel-body">
+            <div class="stack" id="mk-swot"></div>
+          </div>
+        </section>
+        <section class="reit-panel" data-panel="fourp" data-title="4P" aria-label="4P">
+          <header class="reit-panel-head"><button type="button" class="reit-grip" aria-label="4P 패널 옮기기" tabindex="-1">⋮⋮</button><h2 class="reit-panel-title">4P</h2><span class="reit-panel-sub">마케팅 믹스 한 장</span></header>
+          <div class="reit-panel-body">
+            <div class="stack" id="mk-4p"></div>
+          </div>
+        </section>
+       </div>
+      </div>
 
-      <!-- 매달 모았다면: 지난 1년 실제 종가로 계산한 기록 -->
-      <section class="stack is-hidden" id="reit-sim-sec" aria-label="매달 모았다면">
-        <h2 class="sec-title"><span class="sec-no">02</span> 매달 커피값으로 모았다면</h2>
-        <div class="card" id="reit-sim"></div>
-        <p class="source-note" id="reit-sim-note"></p>
-      </section>
+      <!-- ② 리츠 정보 -->
+      <div class="reit-board is-hidden" data-board="info">
+       <div class="reit-col">
+        <div class="reit-chart-slot" data-chart-slot></div>
+        <section class="reit-panel is-hidden" data-panel="daily" data-title="일별 시세" aria-label="일별 시세">
+          <header class="reit-panel-head"><button type="button" class="reit-grip" aria-label="일별 시세 패널 옮기기" tabindex="-1">⋮⋮</button><h2 class="reit-panel-title">일별 시세</h2></header>
+          <div class="reit-panel-body">
+            <div class="reit-daily-wrap" id="reit-daily" tabindex="0" role="group" aria-label="일별 시세 표"></div>
+            <p class="source-note" id="reit-daily-note"></p>
+          </div>
+        </section>
+       </div>
+       <div class="reit-col">
+        <section class="reit-panel is-hidden" data-panel="div" data-title="배당 달력" id="reit-div-sec" aria-label="배당 달력">
+          <header class="reit-panel-head"><button type="button" class="reit-grip" aria-label="배당 달력 패널 옮기기" tabindex="-1">⋮⋮</button><h2 class="reit-panel-title">배당 달력</h2><span class="reit-panel-sub">배당은 언제 나왔나요</span></header>
+          <div class="reit-panel-body">
+            <div id="reit-div"></div>
+            <p class="source-note" id="reit-div-note"></p>
+          </div>
+        </section>
+        <section class="reit-panel is-hidden" data-panel="sim" data-title="매달 커피값으로 모았다면" id="reit-sim-sec" aria-label="매달 커피값으로 모았다면">
+          <header class="reit-panel-head"><button type="button" class="reit-grip" aria-label="매달 커피값으로 모았다면 패널 옮기기" tabindex="-1">⋮⋮</button><h2 class="reit-panel-title">매달 커피값으로 모았다면</h2></header>
+          <div class="reit-panel-body">
+            <div id="reit-sim"></div>
+            <p class="source-note" id="reit-sim-note"></p>
+          </div>
+        </section>
+       </div>
+       <div class="reit-col reit-col--last">
+        <section class="reit-panel" data-panel="about" data-title="어떤 리츠인가요" aria-label="어떤 리츠인가요">
+          <header class="reit-panel-head"><button type="button" class="reit-grip" aria-label="어떤 리츠인가요 패널 옮기기" tabindex="-1">⋮⋮</button><h2 class="reit-panel-title">어떤 리츠인가요</h2></header>
+          <div class="reit-panel-body">
+            <p class="reit-asset-note" id="reit-summary"></p>
+            <div id="reit-amc"></div>
+            <div class="reit-actions" id="reit-actions"></div>
+          </div>
+        </section>
+        <section class="reit-panel is-hidden" data-panel="numbers" data-title="숫자를 생활 언어로" id="reit-numbers-sec" aria-label="숫자를 생활 언어로">
+          <header class="reit-panel-head"><button type="button" class="reit-grip" aria-label="숫자를 생활 언어로 패널 옮기기" tabindex="-1">⋮⋮</button><h2 class="reit-panel-title">숫자를 생활 언어로</h2></header>
+          <div class="reit-panel-body">
+            <div class="grid" id="reit-numbers"></div>
+          </div>
+        </section>
+       </div>
+      </div>
 
-      <section class="stack" aria-label="운용사">
-        <h2 class="sec-title"><span class="sec-no">01</span> 누가 운용하나요</h2>
-        <div class="card" id="reit-amc"></div>
-      </section>
+      <!-- ③ 가진 건물 -->
+      <div class="reit-board reit-board--2 is-hidden" data-board="bldg">
+       <div class="reit-col">
+        <section class="reit-panel" data-panel="where" data-title="어디에 있나요" aria-label="어디에 있나요">
+          <header class="reit-panel-head"><button type="button" class="reit-grip" aria-label="어디에 있나요 패널 옮기기" tabindex="-1">⋮⋮</button><h2 class="reit-panel-title">어디에 있나요</h2><span class="reit-panel-sub">가진 건물과 지도</span></header>
+          <div class="reit-panel-body">
+            <div class="reit-map is-hidden" id="reit-map" role="application" aria-label="가진 건물 지도"></div>
+            <p class="source-note is-hidden" id="reit-map-note"></p>
+            <div class="grid grid-2" id="reit-assets"></div>
+            <p class="source-note" id="reit-assets-note"></p>
+          </div>
+        </section>
+       </div>
+       <div class="reit-col">
+        <section class="reit-panel" data-panel="mix" data-title="무엇을 가지고 있나요" aria-label="무엇을 가지고 있나요">
+          <header class="reit-panel-head"><button type="button" class="reit-grip" aria-label="무엇을 가지고 있나요 패널 옮기기" tabindex="-1">⋮⋮</button><h2 class="reit-panel-title">무엇을 가지고 있나요</h2><span class="reit-panel-sub">비율</span></header>
+          <div class="reit-panel-body">
+            <div class="is-hidden" id="reit-mix">
+              <div class="chip-row is-hidden" id="reit-mix-tabs" role="group" aria-label="비율 기준 고르기"></div>
+              <div class="reit-pie-wrap" id="reit-pie-wrap"></div>
+              <p class="source-note" id="reit-mix-note"></p>
+            </div>
+            <p class="notice is-hidden" id="reit-mix-empty"></p>
+          </div>
+        </section>
+       </div>
+      </div>
 
-      <section class="stack" aria-label="가진 부동산">
-        <h2 class="sec-title"><span class="sec-no">02</span> 무엇을 가지고 있나요</h2>
-        <div class="card is-hidden" id="reit-mix">
-          <div class="chip-row is-hidden" id="reit-mix-tabs" role="group" aria-label="비율 기준 고르기"></div>
-          <div class="reit-pie-wrap" id="reit-pie-wrap"></div>
-          <p class="source-note" id="reit-mix-note"></p>
-        </div>
-        <p class="notice is-hidden" id="reit-mix-empty"></p>
-        <div class="reit-map is-hidden" id="reit-map" role="application" aria-label="가진 건물 지도"></div>
-        <p class="source-note is-hidden" id="reit-map-note"></p>
-        <div class="grid grid-2" id="reit-assets"></div>
-        <p class="source-note" id="reit-assets-note"></p>
-      </section>
+      <!-- ④ 자료 -->
+      <div class="reit-board reit-board--docs is-hidden" data-board="docs">
+       <div class="reit-col">
+        <section class="reit-panel" data-panel="docs" data-title="자료 더 보기" aria-label="자료 더 보기">
+          <header class="reit-panel-head"><button type="button" class="reit-grip" aria-label="자료 더 보기 패널 옮기기" tabindex="-1">⋮⋮</button><h2 class="reit-panel-title">자료 더 보기</h2><span class="reit-panel-sub">리포트 · 공시 · 뉴스</span></header>
+          <div class="reit-panel-body">
+            <div class="grid grid-2" id="reit-docs"></div>
+            <p class="source-note" id="reit-docs-note">증권사 리포트는 한경 컨센서스에서 PDF로 받을 수 있어요. 리포트는 저작권이 있어서 이 사이트에 파일을 올리지 않고 링크로만 안내해요. 리포트의 투자의견·목표주가는 작성한 증권사의 의견이고, 이 사이트의 의견이 아니에요.</p>
+          </div>
+        </section>
+       </div>
+      </div>
 
-      <section class="stack is-hidden" id="reit-numbers-sec" aria-label="숫자로 보기">
-        <h2 class="sec-title"><span class="sec-no">03</span> 숫자를 생활 언어로</h2>
-        <div class="grid grid-3" id="reit-numbers"></div>
-      </section>
-
-      <section class="stack" aria-label="더 알아보기">
-        <h2 class="sec-title"><span class="sec-no" id="reit-docs-no">04</span> 자료 더 보기</h2>
-        <div class="grid grid-2" id="reit-docs"></div>
-        <p class="source-note" id="reit-docs-note">증권사 리포트는 한경 컨센서스에서 PDF로 받을 수 있어요. 리포트는 저작권이 있어서 이 사이트에 파일을 올리지 않고 링크로만 안내해요. 리포트의 투자의견·목표주가는 작성한 증권사의 의견이고, 이 사이트의 의견이 아니에요.</p>
+      <!-- 차트 패널은 하나. 탭을 바꾸면 그 탭의 차트 자리(data-chart-slot)로 옮겨진다 -->
+      <section class="reit-panel reit-price-box" data-panel="chart" data-title="차트" aria-label="차트">
+        <header class="reit-panel-head"><h2 class="reit-panel-title">차트</h2><span class="reit-panel-sub" id="reit-chart-sub"></span><span class="reit-chart-links" id="reit-chart-links"></span></header>
+        <div class="reit-panel-body"><div class="reit-chart" id="reit-chart"></div></div>
       </section>
     </div>
   </main>
 
+  <!-- 광고 발표 자료 한 장 (js/reit-brief.js 가 캔버스에 그린다) -->
+  <div class="brief is-hidden" id="brief" role="dialog" aria-modal="true" aria-label="광고 발표 자료 한 장">
+    <div class="brief-box">
+      <div class="brief-bar">
+        <h2 class="brief-title">광고 발표 자료 한 장</h2>
+        <div class="chip-row brief-targets" id="brief-targets"></div>
+        <button type="button" class="btn btn-primary" id="brief-download" disabled>PNG로 받기</button>
+        <button type="button" class="btn btn-ghost" id="brief-close">닫기</button>
+      </div>
+      <canvas class="brief-canvas" id="brief-canvas" width="1920" height="1080"></canvas>
+      <p class="source-note" id="brief-msg" role="status"></p>
+    </div>
+  </div>
+
+  <div class="reit-ticker is-hidden" id="reit-ticker" role="region" aria-label="리츠 전광판"></div>
   <footer id="site-footer"></footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="js/common.js?v=20261130"></script>
-  <script src="js/reit.js?v=20261130"></script>
+  <!-- 캔들 차트: TradingView Lightweight Charts 4.2.3 (Apache License 2.0). 못 불러오면 선 그래프로 대신한다 -->
+  <script src="https://unpkg.com/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js" integrity="sha384-stKllnUqA9AD0gsKCuUtf5XlqAW7PwIgDagoNsTWkjkBmJ/GZ/uHTgEBxdLV2VSK" crossorigin="anonymous"></script>
+  <script src="js/common.js?v=20261130b"></script>
+  <script src="js/reit-chart.js?v=20261130b"></script>
+  <script src="js/reit-board.js?v=20261130b"></script>
+  <script src="js/reit-marketing.js?v=20261130b"></script>
+  <script src="js/reit-brief.js?v=20261130b"></script>
+  <script src="js/reit.js?v=20261130b"></script>
 </body>
 </html>

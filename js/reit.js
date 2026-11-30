@@ -1,8 +1,14 @@
 /* ==========================================================================
-   js/reit.js — 리츠 상세 화면 (reit.html?id=종목코드)
+   js/reit.js — 리츠 상세 화면 (reit.html?id=종목코드, &tab=mk|info|bldg|docs)
+     화면 뼈대는 탭 4개(마케팅 보드 · 리츠 정보 · 가진 건물 · 자료)와 패널이다 (2026-11-30)
+     이 파일은 데이터를 읽어 '리츠 정보·건물·자료' 패널을 채우고, 나머지는 아래 파일이 맡는다
+       js/reit-board.js      탭, 패널 옮기기·숨기기, 머리 요약 줄, 일별 시세, 전광판
+       js/reit-chart.js      캔들 차트 (data/ohlcv/{종목코드}.json). 못 그리면 이 파일의 선 그래프(renderChart)
+       js/reit-marketing.js  마케팅 보드
+       js/reit-brief.js      발표 자료 한 장 (PNG)
 
    보여주는 것
-     머리                   가격 + 그래프([1개월][3개월][1년], 훑으면 그날 종가), ♥ 관심 리츠
+     머리                   이름, 가격, ♥ 관심 리츠, 한눈에 보는 숫자
      배당 달력              지난 1년 몇 월에 배당이 나왔나 (data/dividends.json, 배당락일 기준)
      매달 모았다면          지난 1년 실제 종가로 매달 커피값·1만 원·5만 원씩 1주 단위로 모은 기록 (국내 리츠·ETF)
      01 누가 운용하나요     운용사(자산관리회사) 이름·종류·홈페이지, 리츠 홈페이지, 한 줄 소개 (data/reit_profiles.json)
@@ -28,6 +34,8 @@
   var DART_URL = "https://dart.fss.or.kr/dsab007/main.do";                // 공시 통합검색 (종목코드가 미리 들어감)
   var MOLIT_URL = "https://reits.molit.go.kr/";                           // 국토교통부 리츠정보시스템
   var SEC_URL = "https://www.sec.gov/cgi-bin/browse-edgar";              // 미국 SEC 공시 (티커로 찾기)
+  var NAVER_STOCK_URL = "https://m.stock.naver.com/domestic/stock/";                        // 지금 시세는 네이버페이 증권으로 나가서 본다
+  var NAVER_NEWS_URL = "https://search.naver.com/search.naver?where=news&sort=1&query=";   // 최신순 검색 화면으로 나가기만 한다
   var REPORT_YEARS = 2;                                                   // 리포트 검색 기간: 최근 2년
   var PIE_MAX_SLICES = 6;                                                 // 6칸 넘으면 작은 것은 "기타"로 묶는다
   var PIE_COLORS = ["--chart-1", "--chart-2", "--chart-3", "--chart-4", "--chart-5", "--chart-6"];
@@ -60,9 +68,9 @@
     document.title = p.name + " 자세히 보기 | 리츠 투자";
     $("reit-name").textContent = p.name;
     $("reit-badge").textContent = kindLabel(p);
-    $("reit-amc-line").textContent = "운용: " + (prof && prof.amc && prof.amc.name ? prof.amc.name : Common.NA) +
-      (p.id ? " · 종목코드 " + p.id : "");
+    $("reit-logo").textContent = p.name.slice(0, 1);
     $("reit-summary").textContent = prof && prof.summary ? prof.summary : "";
+    $("reit-summary").classList.toggle("is-hidden", !(prof && prof.summary));
 
     var note = prof && prof.status_note;
     if (note && note.text) {
@@ -79,10 +87,8 @@
     var change = Common.formatChange(p.changePct);
     $("reit-price").innerHTML = (isNum(p.price) ? esc(Common.formatWon(p.price)) : '<span class="na">' + Common.NA + "</span>") +
       (change.text ? ' <span class="reit-change ' + change.cls + '">' + esc(change.text) + "</span>" : "");
-    $("reit-price-sub").textContent = "1주 가격" + (p.priceDate ? " · " + Common.formatPriceBasis(p) + " (실시간 아님)" : "") +
+    $("reit-price-sub").textContent = (p.id ? p.id + " · " : "") + "1주 가격" + (p.priceDate ? " · " + Common.formatPriceBasis(p) + " (실시간 아님)" : "") +
       (p.type === "global" && isNum(p.priceLocal) ? " · " + Common.formatUsd(p.priceLocal) + "를 원으로 바꾼 값" : "");
-
-    renderChart("1y");
 
     $("reit-actions").innerHTML = '<a class="btn btn-primary" href="compare.html?ids=' + encodeURIComponent(p.key) + '">적금과 비교하기</a>' +
       (p.type !== "etf" ? '<a class="btn btn-ghost" href="map.html">지도에서 찾아보기</a>' : "");
@@ -225,15 +231,66 @@
     return { source: d.periods_source || state.dividendSource || Common.NA, asOf: d.periods_as_of || state.dividendAsOf || null };
   }
 
+  /** 배당이 평소와 다르게 큰가 (직전 종가의 20% 초과) */
+  function isSpecial(d) {
+    var r = dividendShare(d);
+    return !!(r && r.share > SPECIAL_SHARE);
+  }
+
+  /** 지난 1년 배당 → { start, end, list, months(1~12 중 나온 달), total }. 기록을 받은 날 뒤는 배당이 있었는지 모르므로 빼고 말한다 */
+  function recentDividends() {
+    var p = state.product;
+    var origin = dividendOrigin();
+    var end = p.priceDate || isoDay(new Date());
+    if (origin.asOf && origin.asOf < end) { end = origin.asOf; }
+    var start = monthsBefore(end, 12);
+    var list = dividendPeriods().filter(function (d) { return d.period_end > start && d.period_end <= end; });
+    var months = {};
+    list.forEach(function (d) { months[Number(d.period_end.slice(5, 7))] = true; });
+    return { start: start, end: end, list: list, months: Object.keys(months).map(Number).sort(function (a, b) { return a - b; }),
+      total: list.reduce(function (s, d) { return s + d.dps; }, 0) };
+  }
+
+  /** 차트 패널. 국내: 캔들(없으면 선 그래프). 해외: TradingView 위젯(15분 늦은 시세) ↔ 저장된 1년 그래프 */
+  function renderMainChart(ohlcv, divs) {
+    var p = state.product;
+    var links = $("reit-chart-links");
+    if (p.type === "global") {
+      var show = function (kind) {
+        links.innerHTML = [["live", "15분 늦은 차트"], ["saved", "저장된 1년 그래프"]].map(function (o) {
+          return '<button type="button" class="reit-seg-btn' + (o[0] === kind ? " is-active" : "") + '" data-chart="' + o[0] + '" aria-pressed="' + (o[0] === kind) + '">' + o[1] + "</button>";
+        }).join("");
+        if (kind === "live") { ReitChart.mountLive($("reit-chart"), p.id); } else { renderChart("1y"); }
+      };
+      links.className = "reit-seg reit-chart-links";
+      links.addEventListener("click", function (event) {
+        var b = event.target.closest("[data-chart]");
+        if (b) { show(b.getAttribute("data-chart")); }
+      });
+      $("reit-chart-sub").textContent = "미국 시장 시세";
+      show("live");
+      return;
+    }
+    if (!Common.tradingHalt(p)) {
+      links.innerHTML = '<a class="reit-now" href="' + NAVER_STOCK_URL + encodeURIComponent(p.id) + '/total" target="_blank" rel="noopener noreferrer">지금 시세 보기 ↗</a>';
+    }
+    if (ReitChart.mount({ box: $("reit-chart"), ohlcv: ohlcv, money: money, dividends: divs, word: dividendWord() })) {
+      $("reit-chart-sub").textContent = "최근 1년 실제 시세 · 노란 점은 " + dividendWord() + " 날짜";
+    } else {
+      $("reit-chart-sub").textContent = "최근 1년 종가";
+      renderChart("1y");
+    }
+  }
+
   function renderDividends() {
     var p = state.product;
     var word = dividendWord();
     var all = dividendPeriods();
     var origin = dividendOrigin();
-    var end = p.priceDate || isoDay(new Date());
-    if (origin.asOf && origin.asOf < end) { end = origin.asOf; }      // 기록을 받은 날 뒤는 배당이 있었는지 모르므로 빼고 말한다
-    var start = monthsBefore(end, 12);
-    var recent = all.filter(function (d) { return d.period_end > start && d.period_end <= end; });
+    var span = recentDividends();
+    var end = span.end;
+    var start = span.start;
+    var recent = span.list;
     var byMonth = {};
     recent.forEach(function (d) {
       var m = Number(d.period_end.slice(5, 7));
@@ -267,10 +324,12 @@
       }).join("") +
       (all.length ? '<div class="reit-cal" role="list" aria-label="' + esc(word) + ' 달력">' + grid + "</div>" : "") +
       (recent.length ? '<ul class="reit-div-list">' + recent.slice().reverse().map(function (d) {
-        return "<li>" + esc(Common.formatDate(d.period_end)) + " · 1주당 " + esc(money(d.dps)) + "</li>";
+        return "<li>" + esc(Common.formatDate(d.period_end)) + " · 1주당 " + esc(money(d.dps)) +
+          (d.pay_date ? " · 지급일 " + esc(Common.formatDate(d.pay_date)) : "") + "</li>";
       }).join("") + "</ul>" : "");
     $("reit-div-note").textContent = all.length
-      ? "날짜는 " + (basis || "배당락일 기준") + "이에요. 이 날짜 전까지 주식을 가지고 있어야 " + word + "을 받고, 돈이 실제로 들어오는 날(지급일)은 이보다 늦어요. " +
+      ? "날짜는 " + (basis || "배당락일 기준") + "이에요. " + (/기준일/.test(basis) ? "이날 주주 명부에 이름이 있어야(보통 2영업일 전까지 사야) " : "이 날짜 전까지 주식을 가지고 있어야 ") + word +
+        "을 받고, 돈이 실제로 들어오는 날(지급일)은 이보다 늦어요. " +
         "지난 기록이라 앞으로도 같은 달·같은 금액이 나온다는 뜻은 아니에요. 금액은 세금 떼기 전이에요." +
         (p.type === "global" ? " 해외 리츠는 달러 금액이에요." : "") + " 출처: " + origin.source +
         (origin.asOf ? ", " + Common.formatDate(origin.asOf) + "까지 받은 기록" : "") + "."
@@ -387,19 +446,6 @@
       (r.dividendsUntil ? dividendWord() + "은 " + Common.formatDate(r.dividendsUntil) + "까지 받은 기록만 더했어요. " : "") +
       "수수료·세금은 빼지 않았어요. 지난 기록일 뿐 앞으로도 같다는 뜻이 아니고, 원금 손실이 날 수 있어요.";
     $("reit-sim-sec").classList.remove("is-hidden");
-  }
-
-  // ---------------------------------------------------------------------
-  // 보이는 섹션 번호를 01, 02, ... 차례로 다시 매긴다 (종목마다 없는 섹션이 있어서)
-  // ---------------------------------------------------------------------
-  function renumberSections() {
-    var n = 0;
-    Array.prototype.forEach.call(document.querySelectorAll("#reit-body section .sec-no"), function (el) {
-      var sec = el.closest("section");
-      if (sec.classList.contains("is-hidden")) { return; }
-      n += 1;
-      el.textContent = (n < 10 ? "0" : "") + n;
-    });
   }
 
   function renderFav() {
@@ -647,7 +693,6 @@
     if (prof.holdings_count_note) { notes.push(prof.holdings_count_note + "."); }
     if (prof.holdings_note) { notes.push(prof.holdings_note); }
     $("reit-assets-note").textContent = notes.join(" ");
-    drawMap();
   }
 
   function mapPoints() {
@@ -819,6 +864,8 @@
       cards.push(docCard(p.type === "global" ? "회사 홈페이지 (IR 자료)" : "리츠 홈페이지 (IR 자료)",
         (p.type === "global" ? "회사가" : "운용사가") + " 올리는 실적 발표 자료, 주주서한, 배당 안내를 볼 수 있어요.", prof.homepage, "홈페이지 열기"));
     }
+    cards.push(docCard("최신 뉴스", p.name + " 이름으로 네이버 뉴스를 최신순으로 찾아봐요. 기사 내용과 의견은 각 언론사의 것이에요.",
+      NAVER_NEWS_URL + encodeURIComponent(p.name), "네이버 뉴스에서 보기"));
     $("reit-docs").innerHTML = cards.join("");
     if (p.type !== "reit") {
       // ETF·해외 리츠는 한경 리포트 링크가 없으니 안내 문구도 바꾼다
@@ -826,7 +873,6 @@
         ? "SEC 공시와 회사 자료는 영어 원문이에요. 이 사이트는 링크로만 안내하고, 그 안의 의견은 이 사이트의 의견이 아니에요."
         : "ETF 구성 종목·보수는 운용사 홈페이지의 상품 페이지에서 확인할 수 있어요. 이 사이트는 링크로만 안내해요.";
     }
-    if (!$("reit-numbers-sec").classList.contains("is-hidden")) { $("reit-docs-no").textContent = "04"; }
   }
 
   // ---------------------------------------------------------------------
@@ -838,12 +884,14 @@
   }
 
   function start() {
-    Common.initPage({ active: "index", sources: ["reits", "assets", "prices", "metrics", "dividends", "reit_profiles", "global_properties", "assumptions"] });
+    Common.initPage({ active: "index", sources: ["reits", "assets", "prices", "history", "metrics", "dividends", "reit_profiles", "global_properties", "assumptions"] });
     var id = Common.getQueryId();
     if (!id) { showMissing("어떤 리츠를 볼지 정해지지 않았어요."); return; }
-    Common.loadAll(["reits", "metrics", "prices", "dividends", "history", "assets", "reit_profiles", "global_properties", "assumptions"]).then(function (data) {
+    var hasCandles = /^\d/.test(id);          // 캔들 파일은 국내 종목(코드가 숫자로 시작)만 있다
+    Common.loadAll(["reits", "metrics", "prices", "dividends", "history", "assets", "reit_profiles", "global_properties", "assumptions", "meta"].concat(hasCandles ? ["ohlcv/" + id] : [])).then(function (data) {
       Common.applyAssumptions(data.assumptions);
-      var product = Common.buildProducts(data).filter(function (p) { return p.key === id || p.id === id; })[0];
+      var products = Common.buildProducts(data);
+      var product = products.filter(function (p) { return p.key === id || p.id === id; })[0];
       if (!product) { showMissing("이 종목(" + id + ")의 정보를 찾지 못했어요."); return; }
       state.product = product;
       state.profile = Common.findById((data.reit_profiles && data.reit_profiles.items) || [], product.id);
@@ -860,10 +908,31 @@
       renderMix();
       $("reit-loading").classList.add("is-hidden");
       $("reit-body").classList.remove("is-hidden");
-      renderAssets();          // 지도는 화면에 보인 뒤 그려야 크기가 맞는다
-      if (product.type !== "etf") { renderNumbers(); } else { $("reit-docs-no").textContent = "03"; }
+      renderAssets();
+      if (product.type !== "etf") { renderNumbers(); }
       renderDocs();
-      renumberSections();
+
+      // 탭·패널, 차트, 마케팅 보드
+      var ohlcv = data["ohlcv/" + id];
+      var rows = ReitChart.validRows(ohlcv);
+      var divs = dividendPeriods();
+      var recent = recentDividends();
+      ReitMarketing.init({
+        product: product, products: products, assets: state.assets, profile: state.profile, global: state.global,
+        meta: Common.metaForPrices(data.meta, data.prices), rows: rows, money: money, word: dividendWord(),
+        recent: recent.list, months: recent.months, total: recent.total, specials: recent.list.filter(isSpecial)
+      });
+      ReitBoard.renderStats(ReitMarketing.headStats(), rows, money);
+      ReitBoard.renderDaily(rows, money, ohlcv && ohlcv.source);
+      ReitBoard.renderSwitch(products, product);
+      ReitBoard.renderTicker(products, product);
+      var mapDrawn = false;
+      ReitBoard.onOpen(function (tab) {
+        if (tab === "bldg" && !mapDrawn) { mapDrawn = true; drawMap(); }      // 지도는 화면에 보인 뒤 그려야 크기가 맞는다
+      });
+      ReitBoard.init();
+      ReitBrief.init();
+      renderMainChart(ohlcv, divs);
     });
     // 그래프 기간, 모을 돈, ♥ 버튼
     document.getElementById("reit-chart").addEventListener("click", function (event) {
