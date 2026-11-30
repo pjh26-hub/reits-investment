@@ -1,811 +1,993 @@
 {
-  "as_of": "2026-11-15",
-  "source": "야후 파이낸스 (비공식 · 거래소 시세 지연 제공)",
+  "as_of": "2026-11-30",
+  "source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원) · 리츠 ETF·해외 리츠 등은 야후 파이낸스(비공식, 2026-11-15까지)",
   "items": [
     {
       "id": "365550",
       "name": "ESR켄달스퀘어리츠",
       "corp_code": null,
-      "dps_annual": 278.0,
-      "dps_basis": "최근 1년 배당 2건 합계(2025-11-27 139원, 2026-05-28 139원). 리츠정보시스템 기준 연 2회 결산과 건수가 일치",
+      "dps_annual": null,
+      "dps_basis": "최근 1년 배당 1건(2026-05-31 139원)이 리츠정보시스템 기준 결산 횟수(2)와 맞지 않아 합계를 내지 않음",
       "period_months": 6,
       "latest_period_end": null,
       "periods": [
         {
-          "period_end": "2026-05-28",
-          "dps": 139.0,
-          "from": "배당락일 기준",
+          "period_end": "2026-05-31",
+          "dps": 139,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-09-11",
           "rcept_no": null
         },
         {
-          "period_end": "2025-11-27",
-          "dps": 139.0,
-          "from": "배당락일 기준",
+          "period_end": "2025-11-30",
+          "dps": 139,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-03-13",
           "rcept_no": null
         },
         {
-          "period_end": "2025-05-29",
-          "dps": 137.0,
-          "from": "배당락일 기준",
+          "period_end": "2025-05-31",
+          "dps": 137,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-09-12",
           "rcept_no": null
         },
         {
-          "period_end": "2024-11-28",
-          "dps": 135.24255,
-          "from": "배당락일 기준",
+          "period_end": "2024-11-30",
+          "dps": 137,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-03-14",
           "rcept_no": null
         }
-      ]
+      ],
+      "periods_source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)",
+      "periods_as_of": "2026-11-30",
+      "source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)"
     },
     {
       "id": "432320",
       "name": "KB스타리츠",
       "corp_code": null,
-      "dps_annual": 260.0,
-      "dps_basis": "최근 1년 배당 2건 합계(2026-05-07 170원, 2026-11-05 90원). 리츠정보시스템 기준 연 2회 결산과 건수가 일치",
+      "dps_annual": 260,
+      "dps_basis": "최근 1년 배당 2건 합계(2026-05-08 170원, 2026-11-06 90원). 리츠정보시스템 기준 연 2회 결산과 건수가 일치",
       "period_months": 6,
       "latest_period_end": null,
       "periods": [
         {
-          "period_end": "2026-11-05",
-          "dps": 90.0,
-          "from": "배당락일 기준",
+          "period_end": "2026-11-06",
+          "dps": 90,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-11-20",
           "rcept_no": null
         },
         {
-          "period_end": "2026-05-07",
-          "dps": 170.0,
-          "from": "배당락일 기준",
+          "period_end": "2026-05-08",
+          "dps": 170,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-05-22",
           "rcept_no": null
         },
         {
-          "period_end": "2025-07-30",
-          "dps": 156.03957,
-          "from": "배당락일 기준",
+          "period_end": "2025-07-31",
+          "dps": 170,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-11-07",
           "rcept_no": null
         },
         {
-          "period_end": "2025-01-24",
-          "dps": 165.21837,
-          "from": "배당락일 기준",
+          "period_end": "2025-01-31",
+          "dps": 180,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-04-30",
           "rcept_no": null
         }
-      ]
+      ],
+      "periods_source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)",
+      "periods_as_of": "2026-11-30",
+      "source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)"
     },
     {
       "id": "400760",
       "name": "NH올원리츠",
       "corp_code": null,
-      "dps_annual": 300.0,
-      "dps_basis": "최근 1년 배당 2건 합계(2025-12-29 150원, 2026-06-29 150원). 리츠정보시스템 기준 연 2회 결산과 건수가 일치",
+      "dps_annual": 300,
+      "dps_basis": "최근 1년 배당 2건 합계(2025-12-31 150원, 2026-06-30 150원). 리츠정보시스템 기준 연 2회 결산과 건수가 일치",
       "period_months": 6,
       "latest_period_end": null,
       "periods": [
         {
-          "period_end": "2026-06-29",
-          "dps": 150.0,
-          "from": "배당락일 기준",
+          "period_end": "2026-06-30",
+          "dps": 150,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-09-30",
           "rcept_no": null
         },
         {
-          "period_end": "2025-12-29",
-          "dps": 150.0,
-          "from": "배당락일 기준",
+          "period_end": "2025-12-31",
+          "dps": 150,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-03-31",
           "rcept_no": null
         },
         {
-          "period_end": "2025-06-27",
-          "dps": 166.3584,
-          "from": "배당락일 기준",
+          "period_end": "2025-06-30",
+          "dps": 170,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-09-30",
           "rcept_no": null
         },
         {
-          "period_end": "2024-12-27",
-          "dps": 195.71576,
-          "from": "배당락일 기준",
+          "period_end": "2024-12-31",
+          "dps": 200,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-03-31",
           "rcept_no": null
         }
-      ]
+      ],
+      "periods_source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)",
+      "periods_as_of": "2026-11-30",
+      "source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)"
     },
     {
       "id": "338100",
       "name": "NH프라임리츠",
       "corp_code": null,
-      "dps_annual": 1462.0,
-      "dps_basis": "최근 1년 배당 2건 합계(2025-11-27 625원, 2026-05-28 837원). 리츠정보시스템 기준 연 2회 결산과 건수가 일치",
+      "dps_annual": null,
+      "dps_basis": "최근 1년 배당 1건(2026-05-31 837원)이 리츠정보시스템 기준 결산 횟수(2)와 맞지 않아 합계를 내지 않음",
       "period_months": 6,
       "latest_period_end": null,
       "periods": [
         {
-          "period_end": "2026-05-28",
-          "dps": 837.0,
-          "from": "배당락일 기준",
+          "period_end": "2026-05-31",
+          "dps": 837,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-08-28",
           "rcept_no": null
         },
         {
-          "period_end": "2025-11-27",
-          "dps": 625.0,
-          "from": "배당락일 기준",
+          "period_end": "2025-11-30",
+          "dps": 625,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-02-27",
           "rcept_no": null
         },
         {
-          "period_end": "2025-05-29",
-          "dps": 126.0,
-          "from": "배당락일 기준",
+          "period_end": "2025-05-31",
+          "dps": 126,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-08-29",
           "rcept_no": null
         },
         {
-          "period_end": "2024-11-28",
-          "dps": 518.0,
-          "from": "배당락일 기준",
+          "period_end": "2024-11-30",
+          "dps": 518,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-02-28",
           "rcept_no": null
         }
-      ]
+      ],
+      "periods_source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)",
+      "periods_as_of": "2026-11-30",
+      "source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)"
     },
     {
       "id": "395400",
       "name": "SK리츠",
       "corp_code": null,
-      "dps_annual": 274.0,
-      "dps_basis": "최근 1년 배당 4건 합계(2025-12-29 66원, 2026-03-30 68원, 2026-06-29 68원, 2026-09-29 72원). 리츠정보시스템 기준 연 4회 결산과 건수가 일치",
+      "dps_annual": 274,
+      "dps_basis": "최근 1년 배당 4건 합계(2025-12-31 66원, 2026-03-31 68원, 2026-06-30 68원, 2026-09-30 72원). 리츠정보시스템 기준 연 4회 결산과 건수가 일치",
       "period_months": 3,
       "latest_period_end": null,
       "periods": [
         {
-          "period_end": "2026-09-29",
-          "dps": 72.0,
-          "from": "배당락일 기준",
+          "period_end": "2026-09-30",
+          "dps": 72,
+          "from": "배당기준일 기준",
+          "pay_date": null,
           "rcept_no": null
         },
         {
-          "period_end": "2026-06-29",
-          "dps": 68.0,
-          "from": "배당락일 기준",
+          "period_end": "2026-06-30",
+          "dps": 68,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-09-28",
           "rcept_no": null
         },
         {
-          "period_end": "2026-03-30",
-          "dps": 68.0,
-          "from": "배당락일 기준",
+          "period_end": "2026-03-31",
+          "dps": 68,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-06-26",
           "rcept_no": null
         },
         {
-          "period_end": "2025-12-29",
-          "dps": 66.0,
-          "from": "배당락일 기준",
+          "period_end": "2025-12-31",
+          "dps": 66,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-03-31",
           "rcept_no": null
         },
         {
-          "period_end": "2025-09-29",
-          "dps": 66.0,
-          "from": "배당락일 기준",
+          "period_end": "2025-09-30",
+          "dps": 66,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-12-31",
           "rcept_no": null
         },
         {
-          "period_end": "2025-06-27",
-          "dps": 66.0,
-          "from": "배당락일 기준",
+          "period_end": "2025-06-30",
+          "dps": 66,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-10-17",
           "rcept_no": null
         },
         {
-          "period_end": "2025-03-28",
-          "dps": 70.0,
-          "from": "배당락일 기준",
+          "period_end": "2025-03-31",
+          "dps": 70,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-06-30",
           "rcept_no": null
         },
         {
-          "period_end": "2024-12-27",
-          "dps": 66.0,
-          "from": "배당락일 기준",
+          "period_end": "2024-12-31",
+          "dps": 66,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-03-31",
           "rcept_no": null
         }
-      ]
+      ],
+      "periods_source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)",
+      "periods_as_of": "2026-11-30",
+      "source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)"
     },
     {
       "id": "0030R0",
       "name": "대신밸류리츠",
       "corp_code": null,
       "dps_annual": null,
-      "dps_basis": "최근 1년 배당 3건(2025-11-27 73원, 2026-02-26 73원, 2026-05-28 73원)이 리츠정보시스템 기준 결산 횟수(4)와 맞지 않아 합계를 내지 않음",
+      "dps_basis": "최근 1년 배당 3건(2026-02-28 73원, 2026-05-31 73원, 2026-11-23 73원)이 리츠정보시스템 기준 결산 횟수(4)와 맞지 않아 합계를 내지 않음",
       "period_months": 3,
       "latest_period_end": null,
       "periods": [
         {
-          "period_end": "2026-05-28",
-          "dps": 73.0,
-          "from": "배당락일 기준",
+          "period_end": "2026-11-23",
+          "dps": 73,
+          "from": "배당기준일 기준",
+          "pay_date": null,
           "rcept_no": null
         },
         {
-          "period_end": "2026-02-26",
-          "dps": 73.0,
-          "from": "배당락일 기준",
+          "period_end": "2026-05-31",
+          "dps": 73,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-08-27",
           "rcept_no": null
         },
         {
-          "period_end": "2025-11-27",
-          "dps": 73.0,
-          "from": "배당락일 기준",
+          "period_end": "2026-02-28",
+          "dps": 73,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-05-29",
           "rcept_no": null
         },
         {
-          "period_end": "2025-08-28",
-          "dps": 73.0,
-          "from": "배당락일 기준",
+          "period_end": "2025-08-31",
+          "dps": 73,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-11-26",
+          "rcept_no": null
+        },
+        {
+          "period_end": "2025-05-31",
+          "dps": 98,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-08-26",
           "rcept_no": null
         }
-      ]
+      ],
+      "periods_source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)",
+      "periods_as_of": "2026-11-30",
+      "source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)"
     },
     {
       "id": "377190",
       "name": "디앤디플랫폼리츠",
       "corp_code": null,
-      "dps_annual": 330.0,
-      "dps_basis": "최근 1년 배당 2건 합계(2026-03-30 120원, 2026-09-29 210원). 리츠정보시스템 기준 연 2회 결산과 건수가 일치",
+      "dps_annual": 330,
+      "dps_basis": "최근 1년 배당 2건 합계(2026-03-31 120원, 2026-09-30 210원). 리츠정보시스템 기준 연 2회 결산과 건수가 일치",
       "period_months": 6,
       "latest_period_end": null,
       "periods": [
         {
-          "period_end": "2026-09-29",
-          "dps": 210.0,
-          "from": "배당락일 기준",
+          "period_end": "2026-09-30",
+          "dps": 210,
+          "from": "배당기준일 기준",
+          "pay_date": null,
           "rcept_no": null
         },
         {
-          "period_end": "2026-03-30",
-          "dps": 120.0,
-          "from": "배당락일 기준",
+          "period_end": "2026-03-31",
+          "dps": 120,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-06-24",
           "rcept_no": null
         },
         {
-          "period_end": "2025-09-29",
-          "dps": 120.0,
-          "from": "배당락일 기준",
+          "period_end": "2025-09-30",
+          "dps": 120,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-12-30",
           "rcept_no": null
         },
         {
-          "period_end": "2025-03-28",
-          "dps": 126.0,
-          "from": "배당락일 기준",
+          "period_end": "2025-03-31",
+          "dps": 126,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-06-25",
           "rcept_no": null
         }
-      ]
+      ],
+      "periods_source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)",
+      "periods_as_of": "2026-11-30",
+      "source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)"
     },
     {
       "id": "330590",
       "name": "롯데리츠",
       "corp_code": null,
-      "dps_annual": 262.0,
-      "dps_basis": "최근 1년 배당 2건 합계(2026-03-24 123원, 2026-10-02 139원). 리츠정보시스템 기준 연 2회 결산과 건수가 일치",
+      "dps_annual": 262,
+      "dps_basis": "최근 1년 배당 2건 합계(2026-03-25 123원, 2026-10-06 139원). 리츠정보시스템 기준 연 2회 결산과 건수가 일치",
       "period_months": 6,
       "latest_period_end": null,
       "periods": [
         {
-          "period_end": "2026-10-02",
-          "dps": 139.0,
-          "from": "배당락일 기준",
+          "period_end": "2026-10-06",
+          "dps": 139,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-10-20",
           "rcept_no": null
         },
         {
-          "period_end": "2026-03-24",
-          "dps": 123.0,
-          "from": "배당락일 기준",
+          "period_end": "2026-03-25",
+          "dps": 123,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-04-10",
           "rcept_no": null
         },
         {
-          "period_end": "2025-09-25",
-          "dps": 117.0,
-          "from": "배당락일 기준",
+          "period_end": "2025-09-26",
+          "dps": 117,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-10-15",
           "rcept_no": null
         },
         {
-          "period_end": "2024-12-27",
-          "dps": 112.0,
-          "from": "배당락일 기준",
+          "period_end": "2024-12-31",
+          "dps": 112,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-03-28",
           "rcept_no": null
         }
-      ]
+      ],
+      "periods_source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)",
+      "periods_as_of": "2026-11-30",
+      "source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)"
     },
     {
       "id": "357430",
       "name": "마스턴프리미어리츠",
       "corp_code": null,
       "dps_annual": null,
-      "dps_basis": "최근 1년 배당 0건(없음)이 리츠정보시스템 기준 결산 횟수(2)와 맞지 않아 합계를 내지 않음",
+      "dps_basis": "최근 1년 배당 1건(2026-03-31 46원)이 리츠정보시스템 기준 결산 횟수(2)와 맞지 않아 합계를 내지 않음",
       "period_months": 6,
       "latest_period_end": null,
       "periods": [
         {
-          "period_end": "2025-09-29",
-          "dps": 96.0,
-          "from": "배당락일 기준",
+          "period_end": "2026-03-31",
+          "dps": 46,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-07-08",
           "rcept_no": null
         },
         {
-          "period_end": "2025-03-28",
-          "dps": 61.0,
-          "from": "배당락일 기준",
+          "period_end": "2025-03-31",
+          "dps": 61,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-07-03",
           "rcept_no": null
         }
-      ]
+      ],
+      "periods_source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)",
+      "periods_as_of": "2026-11-30",
+      "source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)"
     },
     {
       "id": "396690",
       "name": "미래에셋글로벌리츠",
       "corp_code": null,
-      "dps_annual": null,
-      "dps_basis": "최근 1년 배당 1건(2026-03-30 130원)이 리츠정보시스템 기준 결산 횟수(2)와 맞지 않아 합계를 내지 않음",
+      "dps_annual": 185.66,
+      "dps_basis": "최근 1년 배당 2건 합계(2026-03-31 129.656원, 2026-09-30 56원). 리츠정보시스템 기준 연 2회 결산과 건수가 일치",
       "period_months": 6,
       "latest_period_end": null,
       "periods": [
         {
-          "period_end": "2026-03-30",
-          "dps": 130.0,
-          "from": "배당락일 기준",
+          "period_end": "2026-09-30",
+          "dps": 56,
+          "from": "배당기준일 기준",
+          "pay_date": null,
           "rcept_no": null
         },
         {
-          "period_end": "2025-09-29",
-          "dps": 135.0,
-          "from": "배당락일 기준",
+          "period_end": "2026-03-31",
+          "dps": 129.656,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-07-01",
           "rcept_no": null
         },
         {
-          "period_end": "2025-03-28",
-          "dps": 142.0,
-          "from": "배당락일 기준",
+          "period_end": "2025-09-30",
+          "dps": 135.135,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-12-31",
+          "rcept_no": null
+        },
+        {
+          "period_end": "2025-03-31",
+          "dps": 141.847,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-07-08",
           "rcept_no": null
         }
-      ]
+      ],
+      "periods_source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)",
+      "periods_as_of": "2026-11-30",
+      "source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)"
     },
     {
       "id": "357250",
       "name": "미래에셋맵스리츠",
       "corp_code": null,
-      "dps_annual": 232.0,
-      "dps_basis": "최근 1년 배당 2건 합계(2025-11-27 112원, 2026-05-28 120원). 리츠정보시스템 기준 연 2회 결산과 건수가 일치",
+      "dps_annual": null,
+      "dps_basis": "최근 1년 배당 1건(2026-05-31 120원)이 리츠정보시스템 기준 결산 횟수(2)와 맞지 않아 합계를 내지 않음",
       "period_months": 6,
       "latest_period_end": null,
       "periods": [
         {
-          "period_end": "2026-05-28",
-          "dps": 120.0,
-          "from": "배당락일 기준",
+          "period_end": "2026-05-31",
+          "dps": 120,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-09-04",
           "rcept_no": null
         },
         {
-          "period_end": "2025-11-27",
-          "dps": 112.0,
-          "from": "배당락일 기준",
+          "period_end": "2025-11-30",
+          "dps": 112.004,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-03-05",
           "rcept_no": null
         },
         {
-          "period_end": "2025-05-29",
-          "dps": 137.0,
-          "from": "배당락일 기준",
+          "period_end": "2025-05-31",
+          "dps": 136.977,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-09-05",
           "rcept_no": null
         },
         {
-          "period_end": "2024-11-28",
-          "dps": 132.0,
-          "from": "배당락일 기준",
+          "period_end": "2024-11-30",
+          "dps": 132,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-03-07",
           "rcept_no": null
         }
-      ]
+      ],
+      "periods_source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)",
+      "periods_as_of": "2026-11-30",
+      "source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)"
     },
     {
       "id": "448730",
       "name": "삼성FN리츠",
       "corp_code": null,
       "dps_annual": null,
-      "dps_basis": "최근 1년 배당 3건(2026-01-29 69원, 2026-04-29 69원, 2026-07-30 69원)이 리츠정보시스템 기준 결산 횟수(4)와 맞지 않아 합계를 내지 않음",
+      "dps_basis": "최근 1년 배당 3건(2026-01-31 68.677원, 2026-04-30 68.677원, 2026-07-31 68.677원)이 리츠정보시스템 기준 결산 횟수(4)와 맞지 않아 합계를 내지 않음",
       "period_months": 3,
       "latest_period_end": null,
       "periods": [
         {
-          "period_end": "2026-07-30",
-          "dps": 69.0,
-          "from": "배당락일 기준",
+          "period_end": "2026-07-31",
+          "dps": 68.677,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-10-26",
           "rcept_no": null
         },
         {
-          "period_end": "2026-04-29",
-          "dps": 69.0,
-          "from": "배당락일 기준",
+          "period_end": "2026-04-30",
+          "dps": 68.677,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-08-04",
           "rcept_no": null
         },
         {
-          "period_end": "2026-01-29",
-          "dps": 69.0,
-          "from": "배당락일 기준",
+          "period_end": "2026-01-31",
+          "dps": 68.677,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-04-28",
           "rcept_no": null
         },
         {
-          "period_end": "2025-10-30",
-          "dps": 69.0,
-          "from": "배당락일 기준",
+          "period_end": "2025-10-31",
+          "dps": 68.677,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-01-26",
           "rcept_no": null
         },
         {
-          "period_end": "2025-07-30",
-          "dps": 69.0,
-          "from": "배당락일 기준",
+          "period_end": "2025-07-31",
+          "dps": 68.677,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-10-28",
           "rcept_no": null
         },
         {
-          "period_end": "2025-04-29",
-          "dps": 69.0,
-          "from": "배당락일 기준",
+          "period_end": "2025-04-30",
+          "dps": 68.677,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-07-30",
           "rcept_no": null
         },
         {
-          "period_end": "2025-01-24",
-          "dps": 73.0,
-          "from": "배당락일 기준",
+          "period_end": "2025-01-31",
+          "dps": 72.574,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-04-30",
           "rcept_no": null
         }
-      ]
+      ],
+      "periods_source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)",
+      "periods_as_of": "2026-11-30",
+      "source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)"
     },
     {
       "id": "481850",
       "name": "신한글로벌액티브리츠",
       "corp_code": null,
-      "dps_annual": 164.0,
-      "dps_basis": "최근 1년 배당 2건 합계(2026-02-26 130원, 2026-08-28 34원). 리츠정보시스템 기준 연 2회 결산과 건수가 일치",
+      "dps_annual": 164,
+      "dps_basis": "최근 1년 배당 2건 합계(2026-02-28 130원, 2026-08-31 34원). 리츠정보시스템 기준 연 2회 결산과 건수가 일치",
       "period_months": 6,
       "latest_period_end": null,
       "periods": [
         {
-          "period_end": "2026-08-28",
-          "dps": 34.0,
-          "from": "배당락일 기준",
+          "period_end": "2026-08-31",
+          "dps": 34,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-12-04",
           "rcept_no": null
         },
         {
-          "period_end": "2026-02-26",
-          "dps": 130.0,
-          "from": "배당락일 기준",
+          "period_end": "2026-02-28",
+          "dps": 130,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-05-29",
           "rcept_no": null
         },
         {
-          "period_end": "2025-02-27",
-          "dps": 127.0,
-          "from": "배당락일 기준",
+          "period_end": "2025-08-31",
+          "dps": 127,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-12-05",
+          "rcept_no": null
+        },
+        {
+          "period_end": "2025-02-28",
+          "dps": 127,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-05-30",
           "rcept_no": null
         }
-      ]
+      ],
+      "periods_source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)",
+      "periods_as_of": "2026-11-30",
+      "source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)"
     },
     {
       "id": "404990",
       "name": "신한서부티엔디리츠",
       "corp_code": null,
-      "dps_annual": 267.0,
-      "dps_basis": "최근 1년 배당 2건 합계(2025-12-29 132원, 2026-09-11 135원). 리츠정보시스템 기준 연 2회 결산과 건수가 일치",
+      "dps_annual": null,
+      "dps_basis": "최근 1년 배당 1건(2025-12-31 133원)이 리츠정보시스템 기준 결산 횟수(2)와 맞지 않아 합계를 내지 않음",
       "period_months": 6,
       "latest_period_end": null,
       "periods": [
         {
-          "period_end": "2026-09-11",
-          "dps": 135.0,
-          "from": "배당락일 기준",
+          "period_end": "2025-12-31",
+          "dps": 133,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-03-27",
           "rcept_no": null
         },
         {
-          "period_end": "2025-12-29",
-          "dps": 132.0,
-          "from": "배당락일 기준",
+          "period_end": "2025-06-30",
+          "dps": 130,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-09-26",
           "rcept_no": null
         },
         {
-          "period_end": "2025-06-27",
-          "dps": 130.0,
-          "from": "배당락일 기준",
-          "rcept_no": null
-        },
-        {
-          "period_end": "2024-12-27",
-          "dps": 130.0,
-          "from": "배당락일 기준",
+          "period_end": "2024-12-31",
+          "dps": 130,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-03-28",
           "rcept_no": null
         }
-      ]
+      ],
+      "periods_source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)",
+      "periods_as_of": "2026-11-30",
+      "source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)"
     },
     {
       "id": "293940",
       "name": "신한알파리츠",
       "corp_code": null,
-      "dps_annual": 361.0,
-      "dps_basis": "최근 1년 배당 2건 합계(2025-12-12 179원, 2026-06-11 182원). 리츠정보시스템 기준 연 2회 결산과 건수가 일치",
+      "dps_annual": 361,
+      "dps_basis": "최근 1년 배당 2건 합계(2025-12-15 179원, 2026-06-12 182원). 리츠정보시스템 기준 연 2회 결산과 건수가 일치",
       "period_months": 6,
       "latest_period_end": null,
       "periods": [
         {
-          "period_end": "2026-06-11",
-          "dps": 182.0,
-          "from": "배당락일 기준",
+          "period_end": "2026-12-14",
+          "dps": 184,
+          "from": "배당기준일 기준",
+          "pay_date": null,
           "rcept_no": null
         },
         {
-          "period_end": "2025-12-12",
-          "dps": 179.0,
-          "from": "배당락일 기준",
+          "period_end": "2026-06-12",
+          "dps": 182,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-06-29",
           "rcept_no": null
         },
         {
-          "period_end": "2025-03-28",
-          "dps": 173.0,
-          "from": "배당락일 기준",
+          "period_end": "2025-12-15",
+          "dps": 179,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-12-30",
+          "rcept_no": null
+        },
+        {
+          "period_end": "2025-03-31",
+          "dps": 173,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-06-27",
           "rcept_no": null
         }
-      ]
+      ],
+      "periods_source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)",
+      "periods_as_of": "2026-11-30",
+      "source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)"
     },
     {
       "id": "088260",
       "name": "이리츠코크렙",
       "corp_code": null,
-      "dps_annual": 349.0,
-      "dps_basis": "최근 1년 배당 2건 합계(2025-12-29 176원, 2026-06-29 173원). 리츠정보시스템 기준 연 2회 결산과 건수가 일치",
+      "dps_annual": null,
+      "dps_basis": "최근 1년 배당 1건(2025-12-31 176원)이 리츠정보시스템 기준 결산 횟수(2)와 맞지 않아 합계를 내지 않음",
       "period_months": 6,
       "latest_period_end": null,
       "periods": [
         {
-          "period_end": "2026-06-29",
-          "dps": 173.0,
-          "from": "배당락일 기준",
+          "period_end": "2025-12-31",
+          "dps": 176,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-03-31",
           "rcept_no": null
         },
         {
-          "period_end": "2025-12-29",
-          "dps": 176.0,
-          "from": "배당락일 기준",
+          "period_end": "2025-06-30",
+          "dps": 174,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-09-30",
           "rcept_no": null
         },
         {
-          "period_end": "2025-06-27",
-          "dps": 174.0,
-          "from": "배당락일 기준",
-          "rcept_no": null
-        },
-        {
-          "period_end": "2024-12-27",
-          "dps": 176.0,
-          "from": "배당락일 기준",
+          "period_end": "2024-12-31",
+          "dps": 176,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-03-28",
           "rcept_no": null
         }
-      ]
+      ],
+      "periods_source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)",
+      "periods_as_of": "2026-11-30",
+      "source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)"
     },
     {
       "id": "350520",
       "name": "이지스레지던스리츠",
       "corp_code": null,
-      "dps_annual": 300.0,
-      "dps_basis": "최근 1년 배당 2건 합계(2025-12-29 150원, 2026-06-29 150원). 리츠정보시스템 기준 연 2회 결산과 건수가 일치",
+      "dps_annual": 300,
+      "dps_basis": "최근 1년 배당 2건 합계(2025-12-31 150원, 2026-06-30 150원). 리츠정보시스템 기준 연 2회 결산과 건수가 일치",
       "period_months": 6,
       "latest_period_end": null,
       "periods": [
         {
-          "period_end": "2026-06-29",
-          "dps": 150.0,
-          "from": "배당락일 기준",
+          "period_end": "2026-06-30",
+          "dps": 150,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-10-15",
           "rcept_no": null
         },
         {
-          "period_end": "2025-12-29",
-          "dps": 150.0,
-          "from": "배당락일 기준",
+          "period_end": "2025-12-31",
+          "dps": 150,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-04-07",
           "rcept_no": null
         },
         {
-          "period_end": "2025-06-27",
-          "dps": 150.0,
-          "from": "배당락일 기준",
+          "period_end": "2025-06-30",
+          "dps": 150,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-10-20",
           "rcept_no": null
         },
         {
-          "period_end": "2024-12-27",
-          "dps": 150.0,
-          "from": "배당락일 기준",
+          "period_end": "2024-12-31",
+          "dps": 150,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-04-11",
           "rcept_no": null
         }
-      ]
+      ],
+      "periods_source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)",
+      "periods_as_of": "2026-11-30",
+      "source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)"
     },
     {
       "id": "334890",
       "name": "이지스밸류플러스리츠",
       "corp_code": null,
-      "dps_annual": 332.0,
-      "dps_basis": "최근 1년 배당 2건 합계(2025-12-04 172원, 2026-06-04 160원). 리츠정보시스템 기준 연 2회 결산과 건수가 일치",
+      "dps_annual": null,
+      "dps_basis": "최근 1년 배당 3건(2025-12-05 171.866원, 2026-06-05 160.073원, 2026-08-31 161원)이 리츠정보시스템 기준 결산 횟수(2)와 맞지 않아 합계를 내지 않음",
       "period_months": 6,
       "latest_period_end": null,
       "periods": [
         {
-          "period_end": "2026-06-04",
-          "dps": 160.0,
-          "from": "배당락일 기준",
+          "period_end": "2026-12-04",
+          "dps": 161,
+          "from": "배당기준일 기준",
+          "pay_date": null,
           "rcept_no": null
         },
         {
-          "period_end": "2025-12-04",
-          "dps": 172.0,
-          "from": "배당락일 기준",
+          "period_end": "2026-08-31",
+          "dps": 161,
+          "from": "배당기준일 기준",
+          "pay_date": null,
           "rcept_no": null
         },
         {
-          "period_end": "2025-06-04",
-          "dps": 170.55945,
-          "from": "배당락일 기준",
+          "period_end": "2026-06-05",
+          "dps": 160.073,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-06-23",
           "rcept_no": null
         },
         {
-          "period_end": "2024-12-03",
-          "dps": 603.3664,
-          "from": "배당락일 기준",
+          "period_end": "2025-12-05",
+          "dps": 171.866,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-12-24",
+          "rcept_no": null
+        },
+        {
+          "period_end": "2025-06-05",
+          "dps": 172.83,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-06-19",
+          "rcept_no": null
+        },
+        {
+          "period_end": "2024-12-04",
+          "dps": 611.935,
+          "from": "배당기준일 기준",
+          "pay_date": "2024-12-24",
           "rcept_no": null
         }
-      ]
+      ],
+      "periods_source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)",
+      "periods_as_of": "2026-11-30",
+      "source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)"
     },
     {
       "id": "348950",
       "name": "제이알글로벌리츠",
       "corp_code": null,
       "dps_annual": null,
-      "dps_basis": "최근 1년 배당 1건(2025-12-29 115원)이 리츠정보시스템 기준 결산 횟수(알 수 없음)와 맞지 않아 합계를 내지 않음",
+      "dps_basis": "최근 1년 배당 0건(없음)이 리츠정보시스템 기준 결산 횟수(알 수 없음)와 맞지 않아 합계를 내지 않음",
       "period_months": null,
       "latest_period_end": null,
       "periods": [
         {
-          "period_end": "2025-12-29",
-          "dps": 115.0,
-          "from": "배당락일 기준",
+          "period_end": "2025-06-30",
+          "dps": 115,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-10-15",
           "rcept_no": null
         },
         {
-          "period_end": "2025-06-27",
-          "dps": 115.0,
-          "from": "배당락일 기준",
-          "rcept_no": null
-        },
-        {
-          "period_end": "2024-12-27",
-          "dps": 195.0,
-          "from": "배당락일 기준",
+          "period_end": "2024-12-31",
+          "dps": 195,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-04-07",
           "rcept_no": null
         }
-      ]
+      ],
+      "periods_source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)",
+      "periods_as_of": "2026-11-30",
+      "source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)"
     },
     {
       "id": "145270",
       "name": "케이탑리츠",
       "corp_code": null,
-      "dps_annual": null,
-      "dps_basis": "최근 1년 배당 0건(없음)이 리츠정보시스템 기준 결산 횟수(1)와 맞지 않아 합계를 내지 않음",
+      "dps_annual": 50,
+      "dps_basis": "최근 1년 배당 1건 합계(2025-12-31 50원). 리츠정보시스템 기준 연 1회 결산과 건수가 일치",
       "period_months": 12,
       "latest_period_end": null,
       "periods": [
         {
-          "period_end": "2024-12-27",
-          "dps": 68.0,
-          "from": "배당락일 기준",
+          "period_end": "2025-12-31",
+          "dps": 50,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-04-17",
+          "rcept_no": null
+        },
+        {
+          "period_end": "2024-12-31",
+          "dps": 68,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-04-16",
           "rcept_no": null
         }
-      ]
+      ],
+      "periods_source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)",
+      "periods_as_of": "2026-11-30",
+      "source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)"
     },
     {
       "id": "417310",
       "name": "코람코더원리츠",
       "corp_code": null,
       "dps_annual": null,
-      "dps_basis": "최근 1년 배당 3건(2025-11-27 94원, 2026-05-28 114원, 2026-08-28 8974원)이 리츠정보시스템 기준 결산 횟수(4)와 맞지 않아 합계를 내지 않음",
+      "dps_basis": "최근 1년 배당 2건(2026-05-31 114원, 2026-08-31 8974원)이 리츠정보시스템 기준 결산 횟수(4)와 맞지 않아 합계를 내지 않음",
       "period_months": 3,
       "latest_period_end": null,
       "periods": [
         {
-          "period_end": "2026-08-28",
-          "dps": 8974.0,
-          "from": "배당락일 기준",
+          "period_end": "2026-08-31",
+          "dps": 8974,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-11-13",
           "rcept_no": null
         },
         {
-          "period_end": "2026-05-28",
-          "dps": 114.0,
-          "from": "배당락일 기준",
+          "period_end": "2026-05-31",
+          "dps": 114,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-08-31",
           "rcept_no": null
         },
         {
-          "period_end": "2025-11-27",
-          "dps": 94.0,
-          "from": "배당락일 기준",
+          "period_end": "2025-08-31",
+          "dps": 72,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-11-27",
           "rcept_no": null
         },
         {
-          "period_end": "2025-08-28",
-          "dps": 72.0,
-          "from": "배당락일 기준",
+          "period_end": "2025-05-31",
+          "dps": 94,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-08-28",
           "rcept_no": null
         },
         {
-          "period_end": "2025-05-29",
-          "dps": 94.0,
-          "from": "배당락일 기준",
+          "period_end": "2025-02-28",
+          "dps": 94,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-05-29",
           "rcept_no": null
         },
         {
-          "period_end": "2025-02-27",
-          "dps": 94.0,
-          "from": "배당락일 기준",
-          "rcept_no": null
-        },
-        {
-          "period_end": "2024-11-28",
-          "dps": 95.0,
-          "from": "배당락일 기준",
+          "period_end": "2024-11-30",
+          "dps": 95,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-02-27",
           "rcept_no": null
         }
-      ]
+      ],
+      "periods_source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)",
+      "periods_as_of": "2026-11-30",
+      "source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)"
     },
     {
       "id": "357120",
       "name": "코람코라이프인프라리츠",
       "corp_code": null,
-      "dps_annual": 327.0,
-      "dps_basis": "최근 1년 배당 2건 합계(2025-11-27 164원, 2026-08-28 163원). 리츠정보시스템 기준 연 2회 결산과 건수가 일치",
+      "dps_annual": null,
+      "dps_basis": "최근 1년 배당 1건(2026-08-31 163원)이 리츠정보시스템 기준 결산 횟수(2)와 맞지 않아 합계를 내지 않음",
       "period_months": 6,
       "latest_period_end": null,
       "periods": [
         {
-          "period_end": "2026-08-28",
-          "dps": 163.0,
-          "from": "배당락일 기준",
+          "period_end": "2026-08-31",
+          "dps": 163,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-09-11",
           "rcept_no": null
         },
         {
-          "period_end": "2025-11-27",
-          "dps": 164.0,
-          "from": "배당락일 기준",
+          "period_end": "2025-11-30",
+          "dps": 164,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-03-06",
           "rcept_no": null
         },
         {
-          "period_end": "2025-05-29",
-          "dps": 163.0,
-          "from": "배당락일 기준",
+          "period_end": "2025-05-31",
+          "dps": 163,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-08-29",
           "rcept_no": null
         },
         {
-          "period_end": "2024-11-28",
-          "dps": 249.0,
-          "from": "배당락일 기준",
+          "period_end": "2024-11-30",
+          "dps": 249,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-02-28",
           "rcept_no": null
         }
-      ]
+      ],
+      "periods_source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)",
+      "periods_as_of": "2026-11-30",
+      "source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)"
     },
     {
       "id": "451800",
       "name": "한화리츠",
       "corp_code": null,
       "dps_annual": null,
-      "dps_basis": "최근 1년 배당 1건(2026-04-29 135원)이 리츠정보시스템 기준 결산 횟수(2)와 맞지 않아 합계를 내지 않음",
+      "dps_basis": "최근 1년 배당 1건(2026-04-30 135원)이 리츠정보시스템 기준 결산 횟수(2)와 맞지 않아 합계를 내지 않음",
       "period_months": 6,
       "latest_period_end": null,
       "periods": [
         {
-          "period_end": "2026-04-29",
-          "dps": 135.0,
-          "from": "배당락일 기준",
+          "period_end": "2026-04-30",
+          "dps": 135,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-07-31",
           "rcept_no": null
         },
         {
-          "period_end": "2025-10-30",
-          "dps": 135.0,
-          "from": "배당락일 기준",
+          "period_end": "2025-10-31",
+          "dps": 135,
+          "from": "배당기준일 기준",
+          "pay_date": "2026-01-30",
           "rcept_no": null
         },
         {
-          "period_end": "2025-04-29",
-          "dps": 135.0,
-          "from": "배당락일 기준",
+          "period_end": "2025-04-30",
+          "dps": 135,
+          "from": "배당기준일 기준",
+          "pay_date": "2025-08-07",
           "rcept_no": null
         }
-      ]
+      ],
+      "periods_source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)",
+      "periods_as_of": "2026-11-30",
+      "source": "금융위원회 주식배당정보 (공공데이터포털, 한국예탁결제원)"
     },
     {
       "id": "WELL",
@@ -842,7 +1024,9 @@
           "from": "배당락일 기준(달러)",
           "rcept_no": null
         }
-      ]
+      ],
+      "periods_source": "야후 파이낸스 (비공식 · 거래소 시세 지연 제공)",
+      "periods_as_of": "2026-11-15"
     },
     {
       "id": "PLD",
@@ -879,7 +1063,9 @@
           "from": "배당락일 기준(달러)",
           "rcept_no": null
         }
-      ]
+      ],
+      "periods_source": "야후 파이낸스 (비공식 · 거래소 시세 지연 제공)",
+      "periods_as_of": "2026-11-15"
     },
     {
       "id": "EQIX",
@@ -916,7 +1102,9 @@
           "from": "배당락일 기준(달러)",
           "rcept_no": null
         }
-      ]
+      ],
+      "periods_source": "야후 파이낸스 (비공식 · 거래소 시세 지연 제공)",
+      "periods_as_of": "2026-11-15"
     },
     {
       "id": "AMT",
@@ -953,7 +1141,9 @@
           "from": "배당락일 기준(달러)",
           "rcept_no": null
         }
-      ]
+      ],
+      "periods_source": "야후 파이낸스 (비공식 · 거래소 시세 지연 제공)",
+      "periods_as_of": "2026-11-15"
     },
     {
       "id": "SPG",
@@ -990,7 +1180,9 @@
           "from": "배당락일 기준(달러)",
           "rcept_no": null
         }
-      ]
+      ],
+      "periods_source": "야후 파이낸스 (비공식 · 거래소 시세 지연 제공)",
+      "periods_as_of": "2026-11-15"
     },
     {
       "id": "DLR",
@@ -1027,7 +1219,9 @@
           "from": "배당락일 기준(달러)",
           "rcept_no": null
         }
-      ]
+      ],
+      "periods_source": "야후 파이낸스 (비공식 · 거래소 시세 지연 제공)",
+      "periods_as_of": "2026-11-15"
     },
     {
       "id": "PSA",
@@ -1064,7 +1258,9 @@
           "from": "배당락일 기준(달러)",
           "rcept_no": null
         }
-      ]
+      ],
+      "periods_source": "야후 파이낸스 (비공식 · 거래소 시세 지연 제공)",
+      "periods_as_of": "2026-11-15"
     },
     {
       "id": "O",
@@ -1149,7 +1345,9 @@
           "from": "배당락일 기준(달러)",
           "rcept_no": null
         }
-      ]
+      ],
+      "periods_source": "야후 파이낸스 (비공식 · 거래소 시세 지연 제공)",
+      "periods_as_of": "2026-11-15"
     },
     {
       "id": "VMRK",
@@ -1186,7 +1384,9 @@
           "from": "배당락일 기준(달러)",
           "rcept_no": null
         }
-      ]
+      ],
+      "periods_source": "야후 파이낸스 (비공식 · 거래소 시세 지연 제공)",
+      "periods_as_of": "2026-11-15"
     },
     {
       "id": "VTR",
@@ -1223,7 +1423,9 @@
           "from": "배당락일 기준(달러)",
           "rcept_no": null
         }
-      ]
+      ],
+      "periods_source": "야후 파이낸스 (비공식 · 거래소 시세 지연 제공)",
+      "periods_as_of": "2026-11-15"
     },
     {
       "id": "329200",
@@ -1306,7 +1508,9 @@
           "from": "분배락일 기준",
           "rcept_no": null
         }
-      ]
+      ],
+      "periods_source": "야후 파이낸스 (비공식 · 거래소 시세 지연 제공)",
+      "periods_as_of": "2026-11-15"
     },
     {
       "id": "476800",
@@ -1389,7 +1593,9 @@
           "from": "분배락일 기준",
           "rcept_no": null
         }
-      ]
+      ],
+      "periods_source": "야후 파이낸스 (비공식 · 거래소 시세 지연 제공)",
+      "periods_as_of": "2026-11-15"
     },
     {
       "id": "0086B0",
@@ -1472,7 +1678,9 @@
           "from": "분배락일 기준",
           "rcept_no": null
         }
-      ]
+      ],
+      "periods_source": "야후 파이낸스 (비공식 · 거래소 시세 지연 제공)",
+      "periods_as_of": "2026-11-15"
     }
   ]
 }
