@@ -1,7 +1,7 @@
 {
   "as_of": "2026-11-28",
   "source": "리츠별 운용사·홈페이지·요약: 증권신고서·운용사 홈페이지·언론 보도 (항목별 sources)",
-  "_설명": "리츠 상세 화면(reit.html)이 읽는 파일. 사람이 직접 확인해서 쓴다. amc: 운용 주체(name, kind, url=운용사 홈페이지, source_url=확인한 곳). homepage: 리츠 자체 홈페이지. summary: 한 줄 소개(보도·공시 기준). holdings: 리츠정보시스템 지도(assets.json)에 건물이 없는 리츠만, 보도·공시로 확인한 대표 자산. status_note: 기업회생 등 꼭 알려야 하는 상태. 확인하지 못한 값은 null 로 둔다(화면에 '데이터 없음'). 포트폴리오 비율 그래프는 assets.json 의 연면적으로 계산하고, 이 파일에는 비율을 적지 않는다.",
+  "_설명": "리츠 상세 화면(reit.html)이 읽는 파일. 사람이 직접 확인해서 쓴다. amc: 운용 주체(name, kind, url=운용사 홈페이지, source_url=확인한 곳). homepage: 리츠 자체 홈페이지. summary: 한 줄 소개(보도·공시 기준). holdings: 리츠정보시스템 지도(assets.json)에 건물이 없는 리츠만, 보도·공시로 확인한 대표 자산. status_note: 기업회생 등 꼭 알려야 하는 상태. intro: 상세 화면 첫 카드(assets 무엇을 갖고 있나, income 어디서 수익이 나나, risk 주의할 점)의 문장, intro.sources: 그 문장의 근거 [{label, url}] (기사·공시·공식 홈페이지, https 만). 확인하지 못한 값은 null 로 둔다(화면에 '데이터 없음'). 포트폴리오 비율 그래프는 assets.json 의 연면적으로 계산하고, 이 파일에는 비율을 적지 않는다.",
   "items": [
     {
       "id": "365550",
@@ -9,7 +9,13 @@
       "intro": {
         "assets": "수도권 물류센터에 투자해요. 대표 자산은 고양 물류센터예요.",
         "income": "보도에 따르면 쿠팡이 고양 물류센터를 통째로 빌려 써요.",
-        "risk": "고양 물류센터 임대 계약이 바뀌면 그 건물의 수입이 달라질 수 있어요."
+        "risk": "고양 물류센터 임대 계약이 바뀌면 그 건물의 수입이 달라질 수 있어요.",
+        "sources": [
+          {
+            "label": "딜사이트 2023.12",
+            "url": "https://dealsite.co.kr/articles/114166"
+          }
+        ]
       },
       "amc": {
         "name": "켄달스퀘어리츠운용",
@@ -39,8 +45,22 @@
       "name": "KB스타리츠",
       "intro": {
         "assets": "벨기에·영국 오피스에 투자하고 국내 오피스에도 투자를 넓혔어요.",
-        "income": "2023년 운용사 설명에 따르면 벨기에 재무부가 노스갤럭시타워를 빌려 썼어요.",
-        "risk": "노스갤럭시타워의 임대 계약이 바뀌면 임대수입이 달라질 수 있어요."
+        "income": "2022년 보도에 따르면 벨기에 재무부가 노스갤럭시타워의 99.65%를 빌려 쓰고 있었어요. 2023년 운용사 설명으로는 임대료 수익의 90% 이상이 이 건물에서 나와요.",
+        "risk": "노스갤럭시타워의 임대 계약이 바뀌면 임대수입이 달라질 수 있어요.",
+        "sources": [
+          {
+            "label": "파이낸셜뉴스 2022.08",
+            "url": "https://www.fnnews.com/news/202208221338460267"
+          },
+          {
+            "label": "딜사이트 2023.05",
+            "url": "https://dealsite.co.kr/articles/103247"
+          },
+          {
+            "label": "머니투데이방송 2024.03",
+            "url": "https://news.mtn.co.kr/news-detail/2024030416130659862"
+          }
+        ]
       },
       "amc": {
         "name": "KB자산운용",
@@ -81,8 +101,18 @@
       "name": "NH올원리츠",
       "intro": {
         "assets": "오피스와 상업시설 등 여러 유형에 나눠 투자해요.",
-        "income": null,
-        "risk": "오피스와 상업시설의 임대 상황이 각각 수익에 영향을 줄 수 있어요."
+        "income": "여러 건물의 임대료가 수익원이에요. 2025년 5월 보도에 따르면 하이트진로가 서초사옥 12개 층을 2032년 6월까지 통째로 빌려 쓰고, 매달 10억6000만원을 내요(매년 2.5% 인상).",
+        "risk": "오피스와 상업시설의 임대 상황이 각각 수익에 영향을 줄 수 있어요.",
+        "sources": [
+          {
+            "label": "딜사이트 2025.05",
+            "url": "https://dealsite.co.kr/articles/141759"
+          },
+          {
+            "label": "NH농협리츠운용 홈페이지",
+            "url": "https://www.nhreits.com/"
+          }
+        ]
       },
       "amc": {
         "name": "NH농협리츠운용",
@@ -103,7 +133,13 @@
         "assets": "서울 대형 오피스 여러 곳에 지분과 수익증권을 통해 투자해요.",
         "income": "투자한 오피스의 수익을 지분과 수익증권을 통해 나눠 받는 구조예요.",
         "risk": "투자한 오피스의 수익이 줄면 나눠 받는 금액도 줄 수 있어요.",
-        "indirect": true
+        "indirect": true,
+        "sources": [
+          {
+            "label": "NH농협리츠운용 홈페이지",
+            "url": "https://www.nhreits.com/"
+          }
+        ]
       },
       "amc": {
         "name": "NH농협리츠운용",
@@ -124,7 +160,17 @@
       "intro": {
         "assets": "SK서린빌딩·종로타워·SK에너지 주유소 등 여러 유형의 부동산을 보유해요.",
         "income": "보도에 따르면 SK 계열사가 사옥과 주유소 등을 사용해요.",
-        "risk": "계열사가 사용하는 부동산의 계약이 바뀌면 임대수입에 영향을 줄 수 있어요."
+        "risk": "계열사가 사용하는 부동산의 계약이 바뀌면 임대수입에 영향을 줄 수 있어요.",
+        "sources": [
+          {
+            "label": "딜사이트 2024.12",
+            "url": "https://dealsite.co.kr/articles/132613"
+          },
+          {
+            "label": "딜사이트 2021.06",
+            "url": "https://dealsite.co.kr/articles/75745"
+          }
+        ]
       },
       "amc": {
         "name": "SK리츠운용",
@@ -144,7 +190,17 @@
       "intro": {
         "assets": "서울 을지로의 대신파이낸셜그룹 본사 대신343이 기초자산이에요.",
         "income": "상장 당시 대신 계열사가 대신343을 책임 임차하는 구조였어요.",
-        "risk": "대표 자산의 임대 계약이 바뀌면 임대수입이 달라질 수 있어요."
+        "risk": "대표 자산의 임대 계약이 바뀌면 임대수입이 달라질 수 있어요.",
+        "sources": [
+          {
+            "label": "딜사이트 2025.06",
+            "url": "https://dealsite.co.kr/articles/143317"
+          },
+          {
+            "label": "JLL 보도자료 2025.06",
+            "url": "https://www.jll.com/ko-kr/newsroom/jll-korea-wins-asset-management-contract-for-daeshin-financial-groups"
+          }
+        ]
       },
       "amc": {
         "name": "대신자산신탁",
@@ -173,8 +229,22 @@
       "name": "디앤디플랫폼리츠",
       "intro": {
         "assets": "오피스와 물류센터에 투자해요. 대표 자산으로 용인 백암 물류센터가 있어요.",
-        "income": null,
-        "risk": "자산 매각 검토 보도가 있어 현재 보유 목록은 최신 공시로 확인하는 게 좋아요."
+        "income": "보유한 오피스·물류센터의 임대료가 수익원이에요. 2022년 보도에 따르면 파스토가 용인 백암 물류센터 2센터를 10년 동안 통째로 빌릴 예정이었어요. 2024년에는 명동N빌딩을 사는 리츠의 우선주에 706억원을 투자했다는 보도도 있어요.",
+        "risk": "자산 매각 검토 보도가 있어 현재 보유 목록은 최신 공시로 확인하는 게 좋아요.",
+        "sources": [
+          {
+            "label": "이코노미스트 2022.06",
+            "url": "https://economist.co.kr/article/view/ecn202206270057"
+          },
+          {
+            "label": "뉴스토마토 2024.08",
+            "url": "https://newstomato.com/ReadNews.aspx?no=1238589"
+          },
+          {
+            "label": "딜사이트 2025.04",
+            "url": "https://dealsite.co.kr/articles/140304"
+          }
+        ]
       },
       "amc": {
         "name": "디앤디인베스트먼트",
@@ -218,7 +288,13 @@
       "intro": {
         "assets": "백화점·마트·아울렛과 호텔 등을 보유하고 있어요.",
         "income": "임대료를 받아요. 보도에 따르면 롯데쇼핑이 책임 임차인이에요.",
-        "risk": "주요 임차인이 임대료를 제때 내지 못하면 수익이 줄 수 있어요."
+        "risk": "주요 임차인이 임대료를 제때 내지 못하면 수익이 줄 수 있어요.",
+        "sources": [
+          {
+            "label": "롯데리츠 증권신고서 2025.04 (KIND)",
+            "url": "https://kind.krx.co.kr/external/2025/04/09/000592/20250409001567/10002.htm"
+          }
+        ]
       },
       "sources": [
         "https://kind.krx.co.kr/external/2025/04/09/000592/20250409001567/10002.htm"
@@ -229,8 +305,22 @@
       "name": "마스턴프리미어리츠",
       "intro": {
         "assets": "리츠정보시스템에서 확인한 대표 자산 유형은 오피스예요.",
-        "income": null,
-        "risk": null
+        "income": "프랑스 크리스탈파크 오피스, 프랑스 아마존 물류센터 2곳, 인천 항동 스마트 물류센터 등의 임대료가 수익원이에요(2025년 보도 기준). 2023년 보도에 따르면 크리스탈파크 오피스의 주요 임차인 중 한 곳은 PwC예요.",
+        "risk": "2025년 4월 보도에 따르면 금리가 오르며 프랑스 물류센터 가치가 떨어져 담보인정비율(LTV)이 77.5%까지 올랐다가, 대출 약 70억원을 갚아 65%로 낮췄어요. 빌린 돈의 비중이 크면 자산 가치가 떨어질 때 배당이 흔들릴 수 있어요.",
+        "sources": [
+          {
+            "label": "딜사이트 2023.04",
+            "url": "https://dealsite.co.kr/articles/102047"
+          },
+          {
+            "label": "뉴스토마토 2025.04",
+            "url": "https://newstomato.com/ReadNews.aspx?no=1260070"
+          },
+          {
+            "label": "국토교통부 리츠정보시스템",
+            "url": "https://reits.molit.go.kr/"
+          }
+        ]
       },
       "amc": {
         "name": "마스턴투자운용",
@@ -250,7 +340,13 @@
       "intro": {
         "assets": "상장 당시 미국 휴스턴·탬파·인디애나폴리스 물류센터에 투자했어요.",
         "income": "상장 당시 기초자산에는 아마존·페덱스가 사용하던 물류센터가 포함됐어요.",
-        "risk": "미국 물류센터의 임대 계약이 바뀌면 해당 자산의 수입에 영향을 줄 수 있어요."
+        "risk": "미국 물류센터의 임대 계약이 바뀌면 해당 자산의 수입에 영향을 줄 수 있어요.",
+        "sources": [
+          {
+            "label": "비즈워치 2021.11",
+            "url": "https://news.bizwatch.co.kr/article/market/2021/11/16/0013"
+          }
+        ]
       },
       "amc": {
         "name": "미래에셋자산운용",
@@ -284,8 +380,18 @@
       "name": "미래에셋맵스리츠",
       "intro": {
         "assets": "광교 상업시설 등에 투자해요(보도 기준).",
-        "income": null,
-        "risk": "상업시설에 빈 점포가 늘면 임대수입이 줄 수 있어요."
+        "income": "운용사 자산 소개에 따르면 광교 상업시설은 GS리테일이 2035년 9월까지 통째로 빌리고, 롯데쇼핑이 다시 빌려 롯데아울렛과 롯데시네마를 운영해요.",
+        "risk": "상업시설에 빈 점포가 늘면 임대수입이 줄 수 있어요.",
+        "sources": [
+          {
+            "label": "미래에셋맵스리츠 자산 소개",
+            "url": "https://maps1reit.miraeasset.com/_ENG/dh/asset_gwanggyo"
+          },
+          {
+            "label": "머니투데이방송 2024.01",
+            "url": "https://news.mtn.co.kr/news-detail/2024011715572653627"
+          }
+        ]
       },
       "amc": {
         "name": "미래에셋자산운용",
@@ -303,9 +409,19 @@
       "id": "448730",
       "name": "삼성FN리츠",
       "intro": {
-        "assets": "강남·잠실·여의도권의 오피스를 보유해요(보도 기준).",
-        "income": "보도에 따르면 삼성생명·삼성화재 등 삼성 금융 계열사가 오피스를 사용해요.",
-        "risk": "계열사가 쓰는 오피스의 계약이 바뀌면 임대수입에 영향을 줄 수 있어요."
+        "assets": "서울 강남의 대치타워와 도심의 에스원빌딩 등 오피스를 보유해요(보도 기준).",
+        "income": "2024년 보도에 따르면 대치타워는 삼성생명이 64.8%를 빌려 쓰고, 에스원빌딩은 에스원이 전부 빌려 써요.",
+        "risk": "계열사가 쓰는 오피스의 계약이 바뀌면 임대수입에 영향을 줄 수 있어요.",
+        "sources": [
+          {
+            "label": "딜사이트 2024.03",
+            "url": "https://dealsite.co.kr/articles/120323"
+          },
+          {
+            "label": "딜사이트 2023.04",
+            "url": "https://dealsite.co.kr/articles/102804"
+          }
+        ]
       },
       "amc": {
         "name": "삼성SRA자산운용",
@@ -327,7 +443,17 @@
         "assets": "상장 당시 미국의 개방형 부동산 펀드에 투자했어요.",
         "income": "투자한 펀드의 운용 성과에 따라 수익을 받아요.",
         "risk": "펀드의 환매 조건에 따라 투자금 회수에 시간이 걸릴 수 있어요.",
-        "indirect": true
+        "indirect": true,
+        "sources": [
+          {
+            "label": "이코노미스트 2024.07",
+            "url": "https://economist.co.kr/article/view/ecn202407010001"
+          },
+          {
+            "label": "딜사이트 2025.02",
+            "url": "https://dealsite.co.kr/articles/136903"
+          }
+        ]
       },
       "amc": {
         "name": "신한리츠운용",
@@ -356,8 +482,18 @@
       "name": "신한서부티엔디리츠",
       "intro": {
         "assets": "상장 당시 서부티엔디의 복합쇼핑몰과 호텔을 기초자산으로 삼았어요.",
-        "income": null,
-        "risk": "쇼핑몰과 호텔의 운영 여건이 바뀌면 자산 수익에 영향을 줄 수 있어요."
+        "income": "2023년 보도에 따르면 인천 스퀘어원은 지상 쇼핑몰을 서부티엔디가 통째로 빌리고, 지하 마트는 홈플러스가 빌려 써요. 드래곤시티의 그랜드머큐어 호텔도 서부티엔디가 책임 임차해요.",
+        "risk": "쇼핑몰과 호텔의 운영 여건이 바뀌면 자산 수익에 영향을 줄 수 있어요.",
+        "sources": [
+          {
+            "label": "딜사이트 2023.06",
+            "url": "https://dealsite.co.kr/articles/105679"
+          },
+          {
+            "label": "비즈워치 2021.11",
+            "url": "https://news.bizwatch.co.kr/article/market/2021/11/09/0008"
+          }
+        ]
       },
       "amc": {
         "name": "신한리츠운용",
@@ -376,8 +512,22 @@
       "name": "신한알파리츠",
       "intro": {
         "assets": "판교 크래프톤타워와 용산 더프라임타워 등 수도권 오피스에 투자해요(보도 기준).",
-        "income": null,
-        "risk": "기존 계약이 끝난 뒤 새 임차인을 찾기 어려우면 임대수입이 줄 수 있어요."
+        "income": "여러 오피스의 임대료가 수익원이에요. 2025년 8월 보도에 따르면 그레이츠 판교(옛 크래프톤타워) 면적의 29%를 쓰는 현대제철과 재계약하며 전용면적당 임대료(NOC)가 50% 안팎 올랐어요(2027년 9월부터 5년).",
+        "risk": "기존 계약이 끝난 뒤 새 임차인을 찾기 어려우면 임대수입이 줄 수 있어요.",
+        "sources": [
+          {
+            "label": "비즈워치 2025.08",
+            "url": "https://news.bizwatch.co.kr/article/market/2025/08/20/0013"
+          },
+          {
+            "label": "파이낸셜뉴스 2022.09",
+            "url": "https://www.fnnews.com/news/202209221537091063"
+          },
+          {
+            "label": "딜사이트 2021.10",
+            "url": "https://dealsite.co.kr/articles/79277"
+          }
+        ]
       },
       "amc": {
         "name": "신한리츠운용",
@@ -397,8 +547,14 @@
       "name": "이리츠코크렙",
       "intro": {
         "assets": "이랜드리테일이 운영하는 아울렛과 쇼핑몰이 기초자산이에요(보도 기준).",
-        "income": null,
-        "risk": "이랜드리테일이 운영하는 시설의 계약이 바뀌면 임대수입에 영향을 줄 수 있어요."
+        "income": "2026년 9월 보도에 따르면 아울렛·백화점 5곳 모두 이랜드리테일이 통째로 빌려 써요(책임 임차). 임대료는 소비자물가에 맞춰 매년 1.5~2.5% 오르고, 남은 임대 기간은 평균 약 8.4년이에요.",
+        "risk": "이랜드리테일이 운영하는 시설의 계약이 바뀌면 임대수입에 영향을 줄 수 있어요.",
+        "sources": [
+          {
+            "label": "파이낸셜뉴스 2026.09",
+            "url": "https://fnnews.com/news/202609010803179851"
+          }
+        ]
       },
       "amc": {
         "name": "코람코자산신탁",
@@ -417,8 +573,18 @@
       "name": "이지스레지던스리츠",
       "intro": {
         "assets": "리츠정보시스템에서 확인한 대표 자산 유형은 복합형이에요.",
-        "income": null,
-        "risk": null
+        "income": "2020년 상장 당시 보도에 따르면 펀드를 거쳐 인천 부평더샵 민간임대주택 3578세대에 투자해, 입주자가 내는 임대료가 수익원이에요. 처음 임대료는 주변 시세의 95% 수준이에요.",
+        "risk": "2020년 보도 기준 임대료 인상률이 연 5%로 제한돼 있어, 주변 시세가 크게 올라도 임대수입을 그만큼 올리기 어려울 수 있어요.",
+        "sources": [
+          {
+            "label": "뉴스토마토 2020.07",
+            "url": "https://www.newstomato.com/ReadNews.aspx?no=981064"
+          },
+          {
+            "label": "국토교통부 리츠정보시스템",
+            "url": "https://reits.molit.go.kr/"
+          }
+        ]
       },
       "amc": {
         "name": "이지스자산운용",
@@ -437,8 +603,22 @@
       "name": "이지스밸류플러스리츠",
       "intro": {
         "assets": "리츠정보시스템에서 확인한 대표 자산 유형은 복합형이에요.",
-        "income": null,
-        "risk": null
+        "income": "2020년 상장 당시 보도에 따르면 투자 자산인 서울 중구 태평로빌딩에 19개 회사가 입주해 있고, 삼성생명·CJ대한통운·중국공상은행·보람상조가 면적의 65.1%를 썼어요.",
+        "risk": "2026년 6월 보도에 따르면 운용사가 태평로빌딩 매각을 공식화했어요. 이 빌딩에 들어간 빌린 돈의 만기는 2027년 1월 14일이에요.",
+        "sources": [
+          {
+            "label": "이투데이 2020.06",
+            "url": "https://www.etoday.co.kr/news/view/1902957"
+          },
+          {
+            "label": "딜사이트 2026.06",
+            "url": "https://dealsite.co.kr/articles/163564"
+          },
+          {
+            "label": "국토교통부 리츠정보시스템",
+            "url": "https://reits.molit.go.kr/"
+          }
+        ]
       },
       "amc": {
         "name": "이지스자산운용",
@@ -457,8 +637,22 @@
       "name": "제이알글로벌리츠",
       "intro": {
         "assets": "벨기에 브뤼셀 파이낸스타워와 미국 뉴욕 맨해튼 오피스에 투자했어요.",
-        "income": null,
-        "risk": "기업회생절차 신청과 거래 정지 보도가 있어요. 현재 상태는 최신 공시를 확인해 주세요."
+        "income": "2026년 5월 보도에 따르면 브뤼셀 파이낸스타워는 벨기에 연방정부가 2034년까지 전부 빌려 써요. 뉴욕 498 세븐스 애비뉴는 2022년 보도 기준 미국 노동조합 SEIU가 주요 임차인이에요.",
+        "risk": "기업회생절차 신청과 거래 정지 보도가 있어요. 현재 상태는 최신 공시를 확인해 주세요.",
+        "sources": [
+          {
+            "label": "서울경제 2026.05",
+            "url": "https://www.sedaily.com/article/20042585"
+          },
+          {
+            "label": "딜사이트 2022.12",
+            "url": "https://dealsite.co.kr/articles/95061"
+          },
+          {
+            "label": "비즈워치 2026.04",
+            "url": "https://news.bizwatch.co.kr/article/market/2026/04/30/0045"
+          }
+        ]
       },
       "amc": {
         "name": "제이알투자운용",
@@ -497,8 +691,18 @@
       "name": "케이탑리츠",
       "intro": {
         "assets": "서울 서초빌딩 등 여러 지역의 복합형 부동산을 보유해요.",
-        "income": null,
-        "risk": "건물에 빈 공간이 늘거나 유지비가 늘면 수익에 영향을 줄 수 있어요."
+        "income": "여러 건물의 임대료가 수익원이에요. 2023년 2분기에는 9개 자산에서 임대수익 21억원을 올렸고, 절반 넘게 AJ빌딩·AJ비전타워에서 나왔어요. 같은 해 두 건물의 매각을 추진한다는 보도가 있었어요.",
+        "risk": "건물에 빈 공간이 늘거나 유지비가 늘면 수익에 영향을 줄 수 있어요.",
+        "sources": [
+          {
+            "label": "딜사이트 2023.08",
+            "url": "https://dealsite.co.kr/articles/109131"
+          },
+          {
+            "label": "국토교통부 리츠정보시스템",
+            "url": "https://reits.molit.go.kr/"
+          }
+        ]
       },
       "amc": {
         "name": "해당 없음 (자기관리리츠)",
@@ -518,7 +722,13 @@
       "intro": {
         "assets": "상장 당시 기초자산이던 여의도 하나증권빌딩을 매각했다는 보도가 있어요.",
         "income": "하나증권빌딩 매각 이후의 수익 구조는 확인되지 않았어요.",
-        "risk": "매각 대금을 주주에게 돌려준 뒤 청산 절차를 밟는다는 보도가 있어요. 최신 공시를 확인해 주세요."
+        "risk": "매각 대금을 주주에게 돌려준 뒤 청산 절차를 밟는다는 보도가 있어요. 최신 공시를 확인해 주세요.",
+        "sources": [
+          {
+            "label": "뉴스프리존 2026.07 (서플)",
+            "url": "https://supple.kr/news/cms5axbal004wrffcgth7xi2l"
+          }
+        ]
       },
       "amc": {
         "name": "코람코자산신탁",
@@ -554,8 +764,18 @@
       "name": "코람코라이프인프라리츠",
       "intro": {
         "assets": "주유소 부지에서 출발해 물류센터·오피스·호텔로 자산을 넓혔어요(보도 기준).",
-        "income": null,
-        "risk": "자산 구성이 바뀌면 임대수입이 나오는 곳과 조건도 달라질 수 있어요."
+        "income": "2023년 보도에 따르면 현대오일뱅크 주유소 부지 160여 곳, 대형 가전매장, 쿠팡 물류센터, 드라이브스루 매장 등의 임대료가 수익원이에요. 2026년 11월에는 메리어트 브랜드 호텔 2곳을 열었다는 보도도 있어요.",
+        "risk": "자산 구성이 바뀌면 임대수입이 나오는 곳과 조건도 달라질 수 있어요.",
+        "sources": [
+          {
+            "label": "파이낸셜뉴스 2023.10",
+            "url": "https://www.fnnews.com/news/202310100850234589"
+          },
+          {
+            "label": "이투데이 2026.11 (서플)",
+            "url": "https://supple.kr/news/cmwwt2se1z8pikwp8yo5nfvtj"
+          }
+        ]
       },
       "amc": {
         "name": "코람코자산신탁",
@@ -576,7 +796,17 @@
       "intro": {
         "assets": "장교동 한화빌딩 등 오피스에 투자해요(보도 기준).",
         "income": "보도에 따르면 한화 금융 계열사가 오피스를 사용해요.",
-        "risk": "계열사가 쓰는 오피스의 계약이 바뀌면 임대수입에 영향을 줄 수 있어요."
+        "risk": "계열사가 쓰는 오피스의 계약이 바뀌면 임대수입에 영향을 줄 수 있어요.",
+        "sources": [
+          {
+            "label": "CEO스코어데일리 2023.03",
+            "url": "https://ceoscoredaily.com/page/view/2023030214315934951"
+          },
+          {
+            "label": "CEO스코어데일리 2024.07",
+            "url": "https://ceoscoredaily.com/page/view/2024072910001099848"
+          }
+        ]
       },
       "amc": {
         "name": "한화자산운용",
@@ -596,7 +826,13 @@
       "intro": {
         "assets": "FnGuide 리츠부동산인프라 지수를 기준으로 상장 리츠·인프라 종목에 투자해요.",
         "income": "담은 종목의 가격 변화와 배당이 ETF 수익에 영향을 줘요.",
-        "risk": "담은 리츠와 인프라 종목이 함께 하락하면 ETF 가격도 떨어질 수 있어요."
+        "risk": "담은 리츠와 인프라 종목이 함께 하락하면 ETF 가격도 떨어질 수 있어요.",
+        "sources": [
+          {
+            "label": "미래에셋 TIGER ETF 상품 정보",
+            "url": "https://investments.miraeasset.com/tigeretf/ko/product/search/detail/index.do?ksdFund=KR7329200000"
+          }
+        ]
       },
       "amc": {
         "name": "미래에셋자산운용 (TIGER)",
@@ -614,7 +850,13 @@
       "intro": {
         "assets": "KRX 부동산리츠인프라 지수를 기준으로 국내 상장 리츠·인프라 종목에 투자해요.",
         "income": "담은 종목의 가격 변화와 배당이 ETF 수익에 영향을 줘요.",
-        "risk": "지수에서 비중이 큰 종목의 가격 변동이 ETF 수익에 더 크게 반영될 수 있어요."
+        "risk": "지수에서 비중이 큰 종목의 가격 변동이 ETF 수익에 더 크게 반영될 수 있어요.",
+        "sources": [
+          {
+            "label": "FunETF 상품 정보",
+            "url": "https://www.funetf.co.kr/product/etf/view/KR7476800008"
+          }
+        ]
       },
       "amc": {
         "name": "삼성자산운용 (KODEX)",
@@ -632,7 +874,13 @@
       "intro": {
         "assets": "국내 상장 리츠·인프라 종목 가운데 운용사가 종목과 비중을 고르는 액티브 ETF예요.",
         "income": "운용사가 선택한 종목의 가격 변화와 배당이 ETF 수익에 영향을 줘요.",
-        "risk": "운용사가 고른 종목과 비중에 따라 비교 지수와 다른 수익률이 날 수 있어요."
+        "risk": "운용사가 고른 종목과 비중에 따라 비교 지수와 다른 수익률이 날 수 있어요.",
+        "sources": [
+          {
+            "label": "헤럴드경제 2025.07",
+            "url": "https://www.heraldk.com/article/2025072817000092583"
+          }
+        ]
       },
       "amc": {
         "name": "미래에셋자산운용 (TIGER)",
@@ -649,8 +897,14 @@
       "name": "Welltower",
       "intro": {
         "assets": "시니어 주거시설과 의료시설에 투자해요.",
-        "income": null,
-        "risk": "시니어 주거시설의 입주율이 떨어지면 관련 시설의 수익에 영향이 갈 수 있어요."
+        "income": "시니어 주거시설 입주자에게 받는 이용료와 시설 임대료가 수익원이에요. 2016년에는 매출의 58.5%가 입주자 이용료, 38.5%가 임대료였어요.",
+        "risk": "시니어 주거시설의 입주율이 떨어지면 관련 시설의 수익에 영향이 갈 수 있어요.",
+        "sources": [
+          {
+            "label": "Motley Fool 2017.04",
+            "url": "https://www.fool.com/investing/2017/04/11/heres-how-welltower-inc-makes-most-of-its-money.aspx"
+          }
+        ]
       },
       "amc": {
         "name": "회사 자체",
@@ -671,7 +925,13 @@
       "intro": {
         "assets": "여러 나라의 물류창고에 투자해요.",
         "income": "물류창고를 빌려주고 임대료를 받아요.",
-        "risk": "물류창고를 쓰려는 기업이 줄면 공실이 늘거나 임대료가 낮아질 수 있어요."
+        "risk": "물류창고를 쓰려는 기업이 줄면 공실이 늘거나 임대료가 낮아질 수 있어요.",
+        "sources": [
+          {
+            "label": "Wikipedia: Prologis",
+            "url": "https://en.wikipedia.org/wiki/Prologis"
+          }
+        ]
       },
       "amc": {
         "name": "회사 자체",
@@ -691,8 +951,14 @@
       "name": "Equinix",
       "intro": {
         "assets": "여러 나라에서 데이터센터를 운영해요.",
-        "income": null,
-        "risk": "전력과 냉각에 드는 비용이 늘면 데이터센터 운영비가 커질 수 있어요."
+        "income": "기업에 데이터센터 공간을 빌려주는 코로케이션과, 고객끼리 회선을 직접 잇는 인터커넥션에서 매달 반복 매출이 나와요. 2024년 실적 발표 기준 인터커넥션은 반복 매출의 19%였어요.",
+        "risk": "전력과 냉각에 드는 비용이 늘면 데이터센터 운영비가 커질 수 있어요.",
+        "sources": [
+          {
+            "label": "Equinix 2024년 실적 발표",
+            "url": "https://newsroom.equinix.com/2025-02-12-Equinix-Reports-Strong-Fourth-Quarter-and-Full-Year-2024-Results"
+          }
+        ]
       },
       "amc": {
         "name": "회사 자체",
@@ -713,7 +979,17 @@
       "intro": {
         "assets": "통신 기지국 철탑과 자회사 CoreSite의 데이터센터에 투자해요.",
         "income": "통신사가 장비를 설치할 철탑 공간을 빌려줘요.",
-        "risk": "통신사가 기지국을 통합하거나 계약을 줄이면 철탑 수입에 영향을 줄 수 있어요."
+        "risk": "통신사가 기지국을 통합하거나 계약을 줄이면 철탑 수입에 영향을 줄 수 있어요.",
+        "sources": [
+          {
+            "label": "CoreSite 인수 완료 발표",
+            "url": "https://www.coresite.com/news/american-tower-completes-acquisition-coresite-realty-corporation"
+          },
+          {
+            "label": "Wikipedia: American Tower",
+            "url": "https://en.wikipedia.org/wiki/American_Tower"
+          }
+        ]
       },
       "amc": {
         "name": "회사 자체",
@@ -734,7 +1010,13 @@
       "intro": {
         "assets": "대형 쇼핑몰과 프리미엄 아울렛을 보유해요.",
         "income": "쇼핑몰과 아울렛의 점포 공간을 빌려주고 임대료를 받아요.",
-        "risk": "매장이 빠져나가 빈 점포가 늘면 해당 시설의 임대수입이 줄 수 있어요."
+        "risk": "매장이 빠져나가 빈 점포가 늘면 해당 시설의 임대수입이 줄 수 있어요.",
+        "sources": [
+          {
+            "label": "Wikipedia: Simon Property Group",
+            "url": "https://en.wikipedia.org/wiki/Simon_Property_Group"
+          }
+        ]
       },
       "amc": {
         "name": "회사 자체",
@@ -754,8 +1036,14 @@
       "name": "Digital Realty",
       "intro": {
         "assets": "여러 나라의 데이터센터를 보유해요.",
-        "income": null,
-        "risk": "전력 확보가 늦어지면 새 데이터센터를 제때 운영하기 어려울 수 있어요."
+        "income": "기업에 데이터센터 공간을 빌려주고 임대료를 받아요. 2024년 3분기 매출 약 14.3억 달러 가운데 약 9.6억 달러가 임대료였고, 전기요금 정산분(약 3.1억 달러) 등도 매출에 들어가요.",
+        "risk": "전력 확보가 늦어지면 새 데이터센터를 제때 운영하기 어려울 수 있어요.",
+        "sources": [
+          {
+            "label": "Digital Realty 2024년 3분기 실적 발표",
+            "url": "https://www.nasdaq.com/press-release/digital-realty-reports-third-quarter-2024-results-2024-10-24"
+          }
+        ]
       },
       "amc": {
         "name": "회사 자체",
@@ -776,7 +1064,13 @@
       "intro": {
         "assets": "개인이나 업체가 짐을 맡길 수 있는 셀프 스토리지 창고를 보유해요.",
         "income": "고객이 사용하는 보관 공간의 대여료를 받아요.",
-        "risk": "주변에 보관 시설이 늘면 대여료를 내리거나 빈 공간이 늘 수 있어요."
+        "risk": "주변에 보관 시설이 늘면 대여료를 내리거나 빈 공간이 늘 수 있어요.",
+        "sources": [
+          {
+            "label": "Public Storage 회사 소개",
+            "url": "https://www.publicstorage.com/blog/public-storage/public-storages-history-two-friends-and-an-idea.html"
+          }
+        ]
       },
       "amc": {
         "name": "회사 자체",
@@ -797,7 +1091,13 @@
       "intro": {
         "assets": "상가·물류시설·카지노 등 여러 유형의 부동산에 투자해요.",
         "income": "부동산을 장기 임대해 임대료를 받아요.",
-        "risk": "임차인이 계약대로 임대료를 내기 어려워지면 임대수입이 줄 수 있어요."
+        "risk": "임차인이 계약대로 임대료를 내기 어려워지면 임대수입이 줄 수 있어요.",
+        "sources": [
+          {
+            "label": "Realty Income 보도자료",
+            "url": "https://www.realtyincome.com/investors/press-releases/realty-income-announces-17-billion-sale-leaseback-encore-boston-harbor"
+          }
+        ]
       },
       "amc": {
         "name": "회사 자체",
@@ -818,7 +1118,13 @@
       "intro": {
         "assets": "미국 임대 아파트에 투자해요.",
         "income": "입주자에게 주택을 빌려주고 임대료를 받아요.",
-        "risk": "입주율이 떨어지거나 계약 갱신 때 임대료가 내려가면 임대수입이 줄 수 있어요."
+        "risk": "입주율이 떨어지거나 계약 갱신 때 임대료가 내려가면 임대수입이 줄 수 있어요.",
+        "sources": [
+          {
+            "label": "24/7 Wall St. 회사 정보",
+            "url": "https://247wallst.com/companies/VMRK/"
+          }
+        ]
       },
       "amc": {
         "name": "회사 자체",
@@ -838,8 +1144,18 @@
       "name": "Ventas",
       "intro": {
         "assets": "시니어 주거시설과 의료·연구시설에 투자해요.",
-        "income": null,
-        "risk": "시설 이용 수요가 달라지면 관련 수익에 영향이 갈 수 있어요."
+        "income": "시니어 주거시설 일부는 운영사에 맡겨 운영 성과를 직접 받고, 의료·연구시설과 나머지 시설은 빌려주고 임대료를 받아요.",
+        "risk": "시설 이용 수요가 달라지면 관련 수익에 영향이 갈 수 있어요.",
+        "sources": [
+          {
+            "label": "Ventas 홈페이지",
+            "url": "https://www.ventasreit.com/"
+          },
+          {
+            "label": "Umbrex 회사 프로필",
+            "url": "https://umbrex.com/resources/company-profiles/ventas/"
+          }
+        ]
       },
       "amc": {
         "name": "회사 자체",

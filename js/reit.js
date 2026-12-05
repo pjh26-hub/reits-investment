@@ -478,6 +478,15 @@
     $("reit-intro-risk").textContent = intro.risk || Common.NA;
     $("reit-intro").classList.remove("is-hidden");
 
+    // 위 세 문장의 근거(기사·공시·공식 홈페이지). https 주소만 링크로 건다
+    var src = (intro.sources || []).filter(function (s) { return s && s.label && /^https:\/\//.test(s.url || ""); });
+    if (src.length) {
+      $("reit-intro-sources").innerHTML = "근거: " + src.map(function (s) {
+        return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + "</a>";
+      }).join(" · ");
+      $("reit-intro-sources").classList.remove("is-hidden");
+    }
+
     var details = $("reit-intro-details");
     details.append($("reit-summary"), $("reit-amc"));
     details.classList.remove("is-hidden");
