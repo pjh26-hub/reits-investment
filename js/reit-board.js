@@ -1,7 +1,7 @@
 /* ==========================================================================
    js/reit-board.js — 리츠 상세 화면의 판(board): 탭, 패널 옮기기·숨기기, 아래 전광판, 일별 시세, 머리 요약 줄
 
-   - 탭: 마케팅 보드 / 리츠 정보 / 가진 건물 / 자료. 주소의 ?tab=mk|info|bldg|docs 로 바로 열 수 있다
+   - 탭: 리츠 정보 / 마케팅 보드 / 가진 건물 / 자료. 주소의 ?tab=info|mk|bldg|docs 로 바로 열 수 있다
    - 패널: 왼쪽 위 점(⋮⋮)을 끌어서 옮기고, "패널 편집"에서 숨긴다. 순서는 이 기기(localStorage)에만 저장한다
    - 차트 패널은 하나뿐이라, 마케팅 보드와 리츠 정보 탭을 오갈 때 그 탭의 첫 칸으로 옮겨 다닌다
    ========================================================================== */
@@ -9,8 +9,8 @@ window.ReitBoard = (function () {
   "use strict";
 
   var TABS = [
-    { key: "mk", label: "마케팅 보드" },
     { key: "info", label: "리츠 정보" },
+    { key: "mk", label: "마케팅 보드" },
     { key: "bldg", label: "가진 건물" },
     { key: "docs", label: "자료" }
   ];
@@ -32,12 +32,12 @@ window.ReitBoard = (function () {
   // ---------------------------------------------------------------------
   // 탭
   // ---------------------------------------------------------------------
-  var tab = "mk";
+  var tab = TABS[0].key;
   var openListeners = [];
 
   function queryTab() {
     var m = /[?&]tab=([a-z]+)/.exec(window.location.search);
-    return m && TABS.some(function (t) { return t.key === m[1]; }) ? m[1] : "mk";
+    return m && TABS.some(function (t) { return t.key === m[1]; }) ? m[1] : TABS[0].key;
   }
 
   function renderTabs() {

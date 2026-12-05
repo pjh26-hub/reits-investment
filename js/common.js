@@ -919,7 +919,7 @@ var Common = (function () {
     return kakaoPromise;
   }
 
-  var TOUR_VERSION = "20261130b";   // js/tour.js 를 고치면 바꾼다 (방문자 브라우저가 옛 파일을 쓰지 않게)
+  var TOUR_VERSION = "20261206c";   // js/tour.js 를 고치면 바꾼다 (방문자 브라우저가 옛 파일을 쓰지 않게)
 
   /** 발표 투어 모드: 주소에 ?tour=숫자 가 있을 때만 js/tour.js 를 불러온다 (평소에는 안 불러옴) */
   function loadTour() {

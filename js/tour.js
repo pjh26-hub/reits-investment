@@ -19,18 +19,18 @@
       text: "이 순서는 권유가 아니라 기준 하나로 줄 세운 결과라는 걸 먼저 보여주고, '원금 손실 가능'을 항상 같이 붙여요." },
     { page: "index.html", target: "#home-list > :first-child", title: "실제 시세와 1년 그래프",
       text: "가격은 금융위원회 공공데이터의 전일 종가예요. 평일마다 자동으로 새로 받아 오고, 1주 가격을 커피 몇 잔 값으로 바꿔 보여줘요." },
-    { page: "reit.html", query: "id=330590&tab=mk", target: "[data-panel='who']", title: "리츠마다 마케팅 보드",
-      text: "카드의 '자세히 보기'를 누르면 이 화면이 나와요. 같은 리츠도 누구에게 말하느냐에 따라 앞세울 숫자가 달라서, 타깃 3종의 메시지 점수를 실제 데이터 순위로 계산해요." },
+    { page: "reit.html", query: "id=330590&tab=info", target: "[data-panel='about']", title: "이 리츠는 어떤 리츠인가요?",
+      text: "목록에서 리츠를 고르면 '리츠 정보'가 먼저 열려요. 어떤 자산에 투자하고, 어디서 수익이 나고, 무엇을 주의해야 하는지 한눈에 볼 수 있어요." },
+    { page: "reit.html", query: "id=330590&tab=info", target: "[data-panel='chart']", title: "차트로 가격 흐름 보기",
+      text: "차트에서 최근 1년간 가격이 어떻게 움직였는지 볼 수 있어요. 국내 리츠 시세는 전 영업일 종가까지 표시되고, 차트의 노란 점은 과거 배당 기록이에요." },
+    { page: "reit.html", query: "id=330590&tab=info", target: "#reit-div-sec", title: "배당 기록과 모으기 예시",
+      text: "배당 달력에는 과거 배당 날짜와 1주당 금액이 나와요. 아래 '매달 커피값으로 모았다면'에서는 같은 기간 매달 모았을 때의 손익도 살펴볼 수 있어요." },
+    { page: "reit.html", query: "id=330590&tab=mk", target: "[data-panel='who']", title: "마케팅 보드에서 설명할 대상 고르기",
+      text: "앞에서 살펴본 리츠를 누구에게 어떻게 설명할지 마케팅 보드에서 정해요. 타깃마다 어떤 정보가 눈에 띄는지 실제 데이터로 비교해 보여줘요." },
     { page: "reit.html", query: "id=330590&tab=mk", target: "[data-panel='studio']", title: "광고 시안실",
       text: "타깃과 채널(인스타·카톡·건물 앞 전광판)을 고르면 실제 데이터로 시안이 만들어져요. 쓰면 안 되는 말이나 데이터에 없는 숫자를 넣으면 바로 막아요." },
     { page: "reit.html", query: "id=330590&tab=mk", target: "[data-panel='vote']", title: "A/B 문구 투표",
-      text: "두 문구 중 어느 쪽이 더 끌리는지 그 자리에서 투표해요. 포지셔닝 맵·SWOT·4P·캠페인 달력도 전부 데이터에서 규칙으로 뽑아요." },
-    { page: "reit.html", query: "id=330590&tab=info", target: ".reit-price-box", title: "주장에는 근거를",
-      text: "차트는 최근 1년 실제 시세예요. 일·주·월, 캔들·선, 이동평균선을 바꿔 볼 수 있고 노란 점은 배당락일이에요. 전날 종가까지라 실시간이 아니라고 같이 적어요." },
-    { page: "reit.html", query: "id=330590&tab=info", target: "#reit-div-sec", title: "배당은 언제 나왔나요",
-      text: "지난 1년 동안 몇 월에, 1주당 얼마씩 배당이 나왔는지 달력으로 보여줘요. 날짜는 배당락일 기준이고, 앞으로도 같은 달이라는 뜻은 아니라고 같이 적어요." },
-    { page: "reit.html", query: "id=330590&tab=info", target: "#reit-sim-sec", title: "매달 커피값으로 모았다면",
-      text: "지난 1년 실제 종가로, 매달 커피 한 잔 값씩 1주 단위로 모았다면 지금 얼마인지 계산해요. 손실이 났으면 손실도 그대로 보여줘요." },
+      text: "같은 리츠를 다르게 소개한 두 문구를 보고 더 잘 전달되는 쪽에 투표해요." },
     { page: "map.html", target: ".map-search", title: "자주 가는 그곳, 누가 가지고 있을까",
       text: "학교·회사·자취방 같은 장소를 검색하면 그 근처에 리츠가 가진 건물을 카카오맵에 표시해요." },
     { page: "map.html", target: "#map-kakao:not(.is-hidden), #map-canvas:not(.is-hidden)", title: "건물을 누르면",
@@ -212,7 +212,9 @@
     spot = null;
     box = null;
     target = null;
-    window.history.replaceState(null, "", window.location.pathname);
+    var url = new URL(window.location.href);
+    url.searchParams.delete("tour");
+    window.history.replaceState(null, "", url.pathname + url.search + url.hash);
   }
 
   var first = stepFromUrl();
