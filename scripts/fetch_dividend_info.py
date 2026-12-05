@@ -133,6 +133,8 @@ def merge_item(item, periods, expected, today):
             merged.update(dps_annual=total, dps_basis=basis)
         else:                                          # 새 기록으로 합계를 못 내면, 낡은 합계를 최신인 것처럼 남기지 않는다
             merged.update(dps_annual=None, dps_basis=basis)
+        # 화면의 배당 달력이 합계와 같은 기록을 세도록, 합계에 쓴 결산기 날짜를 남긴다 (합계가 없으면 지운다)
+        merged["annual_periods"] = [p["period_end"] for p in past(periods, today)[:expected]] if total is not None else None
         merged["source"] = SOURCE
     return merged, merged.get("dps_basis") or ""
 

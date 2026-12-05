@@ -245,10 +245,18 @@
     if (origin.asOf && origin.asOf < end) { end = origin.asOf; }
     var start = monthsBefore(end, 12);
     var list = dividendPeriods().filter(function (d) { return d.period_end > start && d.period_end <= end; });
+    // 공식 배당 자료는 날짜가 결산일이라 '딱 1년' 경계에 걸리기 쉽다. 배당 합계에 쓴 결산기(annual_periods)가 있으면
+    // 그 기록을 '최근 1년 치'로 센다 → 배당수익률과 달력의 합계가 같아진다 (scripts/fetch_dividend_info.py)
+    var picked = state.dividend && Array.isArray(state.dividend.annual_periods) ? state.dividend.annual_periods : null;
+    var byCycle = false;
+    if (picked && picked.length) {
+      var chosen = dividendPeriods().filter(function (d) { return picked.indexOf(d.period_end) !== -1; });
+      if (chosen.length === picked.length) { list = chosen; byCycle = true; }
+    }
     var months = {};
     list.forEach(function (d) { months[Number(d.period_end.slice(5, 7))] = true; });
     return { start: start, end: end, list: list, months: Object.keys(months).map(Number).sort(function (a, b) { return a - b; }),
-      total: list.reduce(function (s, d) { return s + d.dps; }, 0) };
+      total: list.reduce(function (s, d) { return s + d.dps; }, 0), byCycle: byCycle };
   }
 
   /** 차트 패널. 국내: 캔들(없으면 선 그래프). 해외: TradingView 위젯(15분 늦은 시세) ↔ 저장된 1년 그래프 */
@@ -306,7 +314,8 @@
     } else if (!recent.length) {
       summary = "지난 1년(" + Common.formatDate(start) + "~" + Common.formatDate(end) + ") 동안 " + word + " 기록이 없어요.";
     } else {
-      summary = "지난 1년 동안 " + months.join("·") + "월에 " + word + "이 나왔어요. " + recent.length + "번, 1주당 합계 " + money(total) + ".";
+      summary = (span.byCycle ? "최근 1년 치(결산 " + recent.length + "번) " : "지난 1년 동안 ") + months.join("·") + "월에 " + word + "이 나왔어요. " +
+        recent.length + "번, 1주당 합계 " + money(total) + ".";
     }
     var grid = "";
     for (var m = 1; m <= 12; m += 1) {
