@@ -12,8 +12,13 @@ scripts/fetch_dividend_info.py — 금융위원회 주식배당정보(한국예�
   2) 주식배당정보(15043284)에서 법인등록번호로 배당 내역을 받는다 (보통주, 같은 종목코드의 ISIN 만)
   3) data/dividends.json 의 국내 리츠 항목에 합친다
        - periods = 배당기준일이 적힌 최근 2년 기록 (pay_date 에 지급일)
-       - 최근 1년 건수가 리츠정보시스템의 연간 결산 횟수와 같을 때만 dps_annual 을 새로 계산한다 (build_public.py 와 같은 규칙)
-       - 받은 기록이 없거나, 지금 있는 기록보다 최근 1년 건수가 2건 이상 적으면 그 종목은 건드리지 않는다
+       - dps_annual = 가장 최근 결산 N번의 배당 합계 (N = 리츠정보시스템의 연간 결산 횟수). 2026-12-06 고침:
+           처음에는 "오늘부터 딱 1년 안"의 건수를 셌는데, 배당기준일이 결산일(5/31, 11/30 같은 날)이라
+           1년 전 같은 날이 경계에 걸려 빠지고, 막 끝난 결산기의 배당은 몇 달 뒤에야 자료에 올라와서 건수가 모자랐다.
+           · 기준일이 오늘보다 뒤인 기록(아직 오지 않은 날)은 빼고 센다
+           · 최근 N번 사이의 간격이 결산 주기와 맞지 않으면(배당 주기가 바뀌었거나 건너뛴 결산기) 합계를 내지 않는다
+           · 가장 최근 기록이 너무 오래됐으면(결산 주기 + 7개월보다 전) 합계를 내지 않는다
+       - 받은 기록이 없거나, 지금 있는 기록에 더 최근 배당이 있는데 공식 자료에는 아직 없으면 그 종목은 건드리지 않는다
        - 리츠 ETF·해외 리츠는 이 API 에 없으므로 그대로 둔다
 
 필요한 키: DATA_GO_KR_KEY (시세와 같은 키). 두 API 모두 공공데이터포털에서 '활용신청'을 해야 한다(자동 승인).
@@ -70,30 +75,58 @@ def to_periods(rows, code, today):
     return [by_day[d] for d in sorted(by_day, reverse=True)]
 
 
-def recent(periods, today):
-    start = (today - dt.timedelta(days=365)).isoformat()
-    return [p for p in periods if start < str(p.get("period_end") or "") <= today.isoformat()]
+MONTH = 30.44            # 한 달을 날짜 수로
+GAP_SHORT, GAP_LONG = 2, 3      # 결산 주기보다 이만큼(개월) 짧거나 길어도 같은 주기로 본다
+STALE_EXTRA = 7          # 가장 최근 기록이 '결산 주기 + 이만큼(개월)'보다 오래되면 최근 1년 값이 아니라고 본다
+
+
+def months_between(a, b):
+    return abs((dt.date.fromisoformat(a) - dt.date.fromisoformat(b)).days) / MONTH
+
+
+def past(periods, today):
+    """기준일이 오늘이거나 그 전인 기록만, 최근 것부터"""
+    return sorted((p for p in periods if str(p.get("period_end") or "") <= today.isoformat()),
+                  key=lambda p: p["period_end"], reverse=True)
 
 
 def annual(periods, expected, today):
-    """최근 1년 합계와 이유. build_public.py 와 같은 문장 모양(화면이 이 모양을 읽어 쉬운 말로 바꾼다)"""
-    last = list(reversed(recent(periods, today)))
-    listing = ", ".join(f"{p['period_end']} {p['dps']:g}원" for p in last) or "없음"
-    if expected and len(last) == expected:
-        return (round(sum(p["dps"] for p in last), 2),
-                f"최근 1년 배당 {len(last)}건 합계({listing}). 리츠정보시스템 기준 연 {expected}회 결산과 건수가 일치")
-    return None, (f"최근 1년 배당 {len(last)}건({listing})이 리츠정보시스템 기준 결산 횟수"
-                  f"({expected if expected else '알 수 없음'})와 맞지 않아 합계를 내지 않음")
+    """가장 최근 결산 N번의 배당 합계와 이유 → (합계 또는 None, 이유 문장)"""
+    done = past(periods, today)
+    if not expected:
+        return None, "리츠정보시스템에 1년 결산 횟수가 없어서 1년 치 합계를 내지 않음"
+    last = done[:expected]
+    listing = ", ".join(f"{p['period_end']} {p['dps']:g}원" for p in reversed(last)) or "없음"
+    if len(last) < expected:
+        return None, f"배당 기록이 {len(last)}건({listing})뿐이라 1년 {expected}번 치 합계를 내지 않음"
+    cycle = 12 / expected
+    age = months_between(last[0]["period_end"], today.isoformat())
+    if age > cycle + STALE_EXTRA:
+        return None, f"가장 최근 배당 기록({last[0]['period_end']})이 오래돼서 최근 1년 합계를 내지 않음"
+    gaps = [months_between(a["period_end"], b["period_end"]) for a, b in zip(last, last[1:])]
+    if any(round(g) < cycle - GAP_SHORT or round(g) > cycle + GAP_LONG for g in gaps):      # 개월 수는 반올림해서 비교
+        shown = ", ".join(f"{g:.0f}개월" for g in gaps)
+        return None, (f"최근 배당 {expected}번({listing}) 사이 간격({shown})이 결산 주기({cycle:.0f}개월)와 맞지 않아 "
+                      "합계를 내지 않음(배당 주기가 바뀌었거나 배당을 건너뛴 결산기가 있을 수 있음)")
+    span = round(sum(gaps))                    # 처음과 마지막 사이. 1년 치면 (12 - 결산 주기)개월쯤
+    if span > 12 - cycle + GAP_LONG:
+        return None, (f"최근 배당 {expected}번({listing})의 처음과 마지막 사이가 {span}개월이라 1년 치가 아니어서 합계를 내지 않음"
+                      "(자료에 빠진 결산기가 있을 수 있음)")
+    return (round(sum(p["dps"] for p in last), 2),
+            f"최근 결산 {expected}번 배당 합계({listing}). 리츠정보시스템 기준 연 {expected}회 결산")
 
 
 def merge_item(item, periods, expected, today):
     """한 종목에 합친 새 항목 → (항목, 설명). 바꾸지 않으면 (None, 이유)"""
     if not periods:
         return None, "받은 배당 기록이 없음"
-    old_count, new_count = len(recent(item.get("periods") or [], today)), len(recent(periods, today))
-    if new_count < old_count - 1:
-        return None, f"최근 1년 기록이 {new_count}건으로 지금({old_count}건)보다 많이 적음"
+    old_done, new_done = past(item.get("periods") or [], today), past(periods, today)
+    if old_done and (not new_done or months_between(old_done[0]["period_end"], new_done[0]["period_end"]) > 1.5
+                     and old_done[0]["period_end"] > new_done[0]["period_end"]):
+        return None, (f"지금 기록에는 {old_done[0]['period_end']} 배당이 있는데 공식 자료의 마지막은 "
+                      f"{new_done[0]['period_end'] if new_done else '없음'}이라 그대로 둠")
     merged = dict(item, periods=periods, periods_source=SOURCE, periods_as_of=today.isoformat())
+    merged.pop("official_note", None)
     if item.get("source") != "OpenDART":              # 합계를 DART 로 구한 종목은 합계를 그대로 둔다
         total, basis = annual(periods, expected, today)
         if total is not None or item.get("dps_annual") is None:
@@ -101,7 +134,7 @@ def merge_item(item, periods, expected, today):
         else:                                          # 새 기록으로 합계를 못 내면, 낡은 합계를 최신인 것처럼 남기지 않는다
             merged.update(dps_annual=None, dps_basis=basis)
         merged["source"] = SOURCE
-    return merged, f"최근 1년 {new_count}건"
+    return merged, merged.get("dps_basis") or ""
 
 
 def main():

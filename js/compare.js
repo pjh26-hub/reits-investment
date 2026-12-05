@@ -126,7 +126,7 @@
     if (Common.tradingHalt(p)) { return "거래가 멈춘 것으로 보여서 계산하지 않았어요"; }
     if (typeof priceOf(p) !== "number") { return "시세를 받지 못했어요"; }
     var m = /최근 1년 배당 (\d+)건.*결산 횟수\(([^)]+)\)/.exec(p.dpsBasis || "");
-    if (!m) { return "최근 1년 배당 기록을 받지 못했어요"; }
+    if (!m) { return p.dpsBasis || "최근 1년 배당 기록을 받지 못했어요"; }
     if (m[1] === "0") { return "지난 1년 동안 배당 기록이 없어요"; }
     return "지난 1년 배당 기록(" + m[1] + "번)이 1년 배당 횟수와 안 맞아 계산하지 않았어요";
   }
