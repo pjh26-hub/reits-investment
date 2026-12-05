@@ -52,6 +52,11 @@
     .reit-sim-fill.is-down { background: var(--color-down); }
     .reit-sim-kv { margin-top: var(--space-3); }
     .reit-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+    .reit-intro { display: grid; gap: var(--space-3); margin: 0; }
+    .reit-intro dt { font-size: var(--fs-sm); font-weight: 700; }
+    .reit-intro dd { margin: 0; color: var(--color-text-sub); }
+    .reit-intro-details summary { cursor: pointer; font-size: var(--fs-sm); font-weight: 700; }
+    .reit-intro-details[open] summary { margin-bottom: var(--space-3); }
     .reit-kv { display: grid; gap: var(--space-2) var(--space-4); grid-template-columns: auto 1fr; font-size: var(--fs-sm); }
     .reit-kv dt { color: var(--color-text-sub); }
     .reit-kv dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
@@ -483,6 +488,14 @@
         <section class="reit-panel" data-panel="about" data-title="어떤 리츠인가요" aria-label="어떤 리츠인가요">
           <header class="reit-panel-head"><button type="button" class="reit-grip" aria-label="어떤 리츠인가요 패널 옮기기" tabindex="-1">⋮⋮</button><h2 class="reit-panel-title">어떤 리츠인가요</h2></header>
           <div class="reit-panel-body">
+            <dl class="reit-intro is-hidden" id="reit-intro">
+              <div><dt id="reit-intro-assets-label">무엇을 갖고 있나요?</dt><dd id="reit-intro-assets"></dd></div>
+              <div><dt>어디서 수익이 나나요?</dt><dd id="reit-intro-income"></dd></div>
+              <div><dt>무엇을 주의해야 하나요?</dt><dd id="reit-intro-risk"></dd></div>
+            </dl>
+            <details class="reit-intro-details is-hidden" id="reit-intro-details">
+              <summary>자세히 보기</summary>
+            </details>
             <p class="reit-asset-note" id="reit-summary"></p>
             <div id="reit-amc"></div>
             <div class="reit-actions" id="reit-actions"></div>
@@ -571,6 +584,6 @@
   <script src="js/reit-board.js?v=20261130b"></script>
   <script src="js/reit-marketing.js?v=20261130b"></script>
   <script src="js/reit-brief.js?v=20261130b"></script>
-  <script src="js/reit.js?v=20261130b"></script>
+  <script src="js/reit.js?v=20261206b"></script>
 </body>
 </html>

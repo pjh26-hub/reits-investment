@@ -453,8 +453,30 @@
   }
 
   // ---------------------------------------------------------------------
-  // 01 운용사
+  // 01 리츠 소개와 운용사
   // ---------------------------------------------------------------------
+  function renderIntro() {
+    var intro = state.profile && state.profile.intro;
+    if (!intro) { return; }
+
+    if (state.product.type === "etf") {
+      $("reit-intro-assets-label").textContent = "무엇에 투자하나요?";
+    } else if (intro.indirect) {
+      $("reit-intro-assets-label").textContent = "어떤 자산에 투자하나요?";
+    }
+    $("reit-intro-assets").textContent = intro.assets || Common.NA;
+    $("reit-intro-income").textContent = intro.income || Common.NA;
+    $("reit-intro-risk").textContent = intro.risk || Common.NA;
+    $("reit-intro").classList.remove("is-hidden");
+
+    var details = $("reit-intro-details");
+    details.append($("reit-summary"), $("reit-amc"));
+    details.classList.remove("is-hidden");
+
+    var chartSlot = document.querySelector('[data-board="info"] [data-chart-slot]');
+    chartSlot.before(details.closest(".reit-panel"));
+  }
+
   function renderAmc() {
     var p = state.product;
     var prof = state.profile || {};
@@ -905,6 +927,7 @@
       renderDividends();
       renderSim("coffee");
       renderAmc();
+      renderIntro();
       renderMix();
       $("reit-loading").classList.add("is-hidden");
       $("reit-body").classList.remove("is-hidden");
